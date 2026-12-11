@@ -398,7 +398,8 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 		if errors.Is(err, ErrEventAlreadyProcessed) {
 			cli.Log.Debugf("Ignoring message %s from %s: %v", info.ID, info.SourceString(), err)
 			continue
-		} else if errors.Is(err, signalerror.ErrOldCounter) {
+		} else if errors.Is(err, signalerror.ErrOldCounter) && info.Chat == types.StatusBroadcastJID {
+			// Other old counter errors fall through to the retry receipt below, or the message is lost.
 			cli.Log.Warnf("Ignoring message %s from %s: %v", info.ID, info.SourceString(), err)
 			continue
 		} else if err != nil && encType == "msmsg" && info.Chat == types.MetaAISideChatJID {
