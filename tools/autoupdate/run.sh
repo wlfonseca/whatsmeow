@@ -184,7 +184,7 @@ write_report() {
 		echo "- Upstream: $UPSTREAM_REF @ ${UPSTREAM_SHA:0:9} (proto v$UPSTREAM_PROTO_REV), $UPSTREAM_NEW commit(s) novos desde a base"
 		echo "- Nossos commits reaplicados: ${#OURS[@]}"
 		echo "- Fork: branch \`$BRANCH\` ${fork_sha:+@ ${fork_sha:0:12}}"
-		echo "- Meowbot: ${meow_sha:+branch \`auto/whatsmeow-$REV\` @ ${meow_sha:0:12}}${meow_sha:-não alterado}"
+		if [[ -n "$meow_sha" ]]; then echo "- Meowbot: branch \`auto/whatsmeow-$REV\` @ ${meow_sha:0:12}"; else echo "- Meowbot: não alterado"; fi
 		echo "- Resultado: **$status**"
 		echo
 		echo "## .proto regenerados (${#GEN_PROTOS[@]})"
