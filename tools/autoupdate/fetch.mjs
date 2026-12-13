@@ -71,6 +71,10 @@ export function splitModules(bundle) {
 
 // Mesma normalização do waweb-watch: o empacotador alterna `(function…})` e `function…}` entre variantes.
 export const normalize = body => body.replace(/[\s()]+/g, "")
+const transpiled = body => /asyncToGeneratorRuntime|babelHelpers\.asyncToGenerator/.test(body)
+const sha = body => crypto.createHash("sha256").update(normalize(body)).digest("hex")
+// Sem async transpilado primeiro; empate pelo hash.
+const preferVariant = (a, b) => (transpiled(a) - transpiled(b)) || (sha(a) < sha(b) ? -1 : sha(a) > sha(b) ? 1 : 0)
 
 const html = await get("https://web.whatsapp.com/", PAGE_HEADERS)
 const revision = revisionOf(html)
@@ -89,10 +93,15 @@ const tmp = `${dir}.partial`
 fs.rmSync(tmp, {recursive: true, force: true})
 fs.mkdirSync(path.join(tmp, "modules"), {recursive: true})
 
-// Segunda leitura da página: o servidor varia o conjunto de scripts entre respostas.
-const html2 = await get("https://web.whatsapp.com/", PAGE_HEADERS)
+// O servidor varia o conjunto de scripts entre respostas: a união de várias leituras dá a cobertura.
+const PAGE_READS = Number(process.env.WAWEB_PAGE_READS || 4)
+const pages = [html]
+for (let i = 1; i < PAGE_READS; i++) {
+	const extra = await get("https://web.whatsapp.com/", PAGE_HEADERS)
+	if (revisionOf(extra) === revision) pages.push(extra)
+}
 const sw = await get("https://web.whatsapp.com/sw.js", SW_HEADERS)
-const urls = [...new Set([...scriptUrls(html), ...(revisionOf(html2) === revision ? scriptUrls(html2) : []), ...scriptUrls(sw)])]
+const urls = [...new Set([...pages.flatMap(scriptUrls), ...scriptUrls(sw)])]
 
 const modules = new Map()
 const conflicts = []
@@ -102,11 +111,14 @@ const addModules = text => {
 		if (!modules.has(name)) modules.set(name, body)
 		else if (normalize(modules.get(name)) !== normalize(body)) {
 			conflicts.push(name)
-			if (!alternates.has(name)) alternates.set(name, body)
+			// A escolha da variante principal depende do conteúdo, não da ordem do download.
+			const [primary, other] = [modules.get(name), body].sort(preferVariant)
+			modules.set(name, primary)
+			if (!alternates.has(name) || preferVariant(other, alternates.get(name)) < 0) alternates.set(name, other)
 		}
 	}
 }
-addModules(html)
+for (const page of pages) addModules(page)
 let next = 0
 const failures = []
 await Promise.all(Array.from({length: CONCURRENCY}, async () => {
@@ -121,7 +133,9 @@ await Promise.all(Array.from({length: CONCURRENCY}, async () => {
 }))
 if (failures.length > 0) throw new Error(`falha ao baixar ${failures.length} arquivo(s):\n${failures.slice(0, 5).join("\n")}`)
 
-const manifest = {revision, fetchedAt: new Date().toISOString(), urls: urls.length, conflicts: [...new Set(conflicts)].sort(), modules: {}}
+const pbConflicts = [...new Set(conflicts)].filter(n => n.endsWith(".pb") || n === "WAProtoConst")
+if (pbConflicts.length > 0) throw new Error(`esquema com duas variantes diferentes na mesma revisão: ${pbConflicts.join(", ")}`)
+const manifest = {revision, fetchedAt: new Date().toISOString(), pageReads: pages.length, urls: urls.length, conflicts: [...new Set(conflicts)].sort(), modules: {}}
 const pb = []
 for (const name of [...modules.keys()].sort()) {
 	const body = modules.get(name)

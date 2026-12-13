@@ -89,9 +89,13 @@ MERGE_BASE="$(git -C "$TOOLS_REPO" merge-base "$UPSTREAM_REF" "$BASE_BRANCH")"
 UPSTREAM_NEW="$(git -C "$TOOLS_REPO" rev-list --count "$MERGE_BASE..$UPSTREAM_REF")"
 UPSTREAM_PROTO_REV="$(git -C "$TOOLS_REPO" show "$UPSTREAM_REF:store/clientpayload.go" | sed -n 's/^var waVersion = WAVersionContainer{2, 3000, \([0-9]*\)}/\1/p')"
 log "WA Web no ar: $REV; aplicada em $BASE_BRANCH: $LAST; upstream: v$UPSTREAM_PROTO_REV, $UPSTREAM_NEW commit(s) novos"
-if [[ "$REV" == "$LAST" && "$UPSTREAM_NEW" == 0 && $FORCE == 0 ]]; then
-	log "nada a fazer"
-	exit 0
+GENERATE=1
+# Durante o rollout o servidor alterna duas revisões: só anda para a frente.
+if [[ $FORCE == 0 && "$REV" -le "$LAST" ]]; then
+	if [[ "$UPSTREAM_NEW" == 0 ]]; then log "nada a fazer"; exit 0; fi
+	REV="$LAST"
+	GENERATE=0
+	log "revisão no ar não é mais nova; integrando só o upstream sobre v$REV"
 fi
 BRANCH="auto/proto-$REV"
 REPORT="$CACHE/reports/$REV.md"
@@ -102,7 +106,10 @@ fi
 
 # ---------------------------------------------------------------- 2. baixar e extrair
 ensure_tools
-"$NODE" "$HERE/fetch.mjs" "$CACHE/waweb" >/dev/null
+if [[ $GENERATE == 1 ]]; then
+	LIVE="$("$NODE" "$HERE/fetch.mjs" "$CACHE/waweb")"
+	[[ "$LIVE" == "$REV" ]] || die "a revisão mudou durante o download ($REV -> $LIVE); rodar de novo"
+fi
 SNAP="$CACHE/waweb/$REV"
 
 # ---------------------------------------------------------------- 3. upstream + nossos commits
@@ -122,13 +129,15 @@ BEFORE_SHA="$(git -C "$FORK_RUN" rev-parse HEAD)"
 # ---------------------------------------------------------------- 4. gerar
 STAGE="$CACHE/stage/$REV"
 rm -rf "$STAGE" && mkdir -p "$STAGE"
-"$NODE" "$HERE/extract.cjs" "$SNAP/pbmodules.js" "$STAGE" --old="$FORK_RUN/proto" >&2
 GEN_PROTOS=()
 NOT_INCLUDED=()
 SKIPPED=()
-if [[ -n "$UPSTREAM_PROTO_REV" && "$UPSTREAM_PROTO_REV" -ge "$REV" ]]; then
+if [[ $GENERATE == 0 ]]; then
+	log "sem geração de protos"
+elif [[ -n "$UPSTREAM_PROTO_REV" && "$UPSTREAM_PROTO_REV" -ge "$REV" ]]; then
 	log "upstream já está em v$UPSTREAM_PROTO_REV >= $REV: sem geração"
 else
+	"$NODE" "$HERE/extract.cjs" "$SNAP/pbmodules.js" "$STAGE" --old="$FORK_RUN/proto" >&2
 	cd "$STAGE"
 	# Módulo novo entra só se algum .proto do fork passa a importá-lo.
 	imported="$(cat */*.proto | sed -n 's/^import "\(.*\)";/\1/p' | sort -u)"
@@ -167,11 +176,25 @@ rm -rf "$OLD_TREE" && mkdir -p "$OLD_TREE"
 git -C "$FORK_RUN" archive "$BEFORE_SHA" proto | tar -x -C "$OLD_TREE"
 descset "$OLD_TREE/proto" "$CACHE/stage/$REV-old.pb"
 descset "$FORK_RUN/proto" "$CACHE/stage/$REV-new.pb"
-SCHEMA_MD="$("$TOOLBIN/protodiff" -old "$CACHE/stage/$REV-old.pb" -new "$CACHE/stage/$REV-new.pb" -src "$FORK_RUN" -json "$CACHE/stage/$REV-schema.json")"
+MEOW_SRC="$CACHE/stage/$REV-meowbot-src"
+rm -rf "$MEOW_SRC" && mkdir -p "$MEOW_SRC"
+git -C "$WHATICKET" fetch -q origin
+git -C "$WHATICKET" archive "$MEOW_BASE" meowbot | tar -x -C "$MEOW_SRC"
+SCHEMA_MD="$("$TOOLBIN/protodiff" -old "$CACHE/stage/$REV-old.pb" -new "$CACHE/stage/$REV-new.pb" -src "$FORK_RUN,$MEOW_SRC/meowbot" -json "$CACHE/stage/$REV-schema.json")"
+# Commits do upstream integrados; os que mexem no núcleo da sessão pedem leitura antes de promover.
+RISKY='^(prekeys\.go|store/|retry\.go|message\.go|handshake\.go|socket/|receipt\.go|send\.go|keepalive\.go|connectionevents\.go|client\.go)'
+UPSTREAM_MD="$(git -C "$TOOLS_REPO" log --reverse --format='%H %s' "$MERGE_BASE..$UPSTREAM_REF" | while read -r sha subject; do
+	files="$(git -C "$TOOLS_REPO" diff-tree --no-commit-id --name-only -r "$sha" | tr '\n' ' ')"
+	if grep -qE "$RISKY" <<<"$(tr ' ' '\n' <<<"$files")"; then klass="**revisar** (núcleo da sessão)"; else klass="baixo"; fi
+	echo "- ${sha:0:9} $subject: $klass; arquivos: $files"
+done)"
+# Pacotes do fork que esta fonte (WA Web) não traz: ficam como estão e não são verificados aqui.
+UNCOVERED="$(cd "$FORK_RUN/proto" && for f in */*.proto; do [[ -f "$STAGE/$f" ]] || printf '%s ' "$f"; done)"
 PREV_REV="$(ls "$CACHE/waweb" | grep -E '^[0-9]+$' | sort -n | awk -v r="$REV" '$1 < r' | tail -1)"
 CONTRACT_ARGS=("$CACHE/waweb" "$REV" "${PREV_REV:--}" "$FORK_RUN")
 [[ -n "$OLD_MODULES" ]] && CONTRACT_ARGS+=("--old-modules=$OLD_MODULES")
-CONTRACT_MD="$("$NODE" "$HERE/contract.mjs" "${CONTRACT_ARGS[@]}")"
+CONTRACT_MD="(sem download nesta execução)"
+[[ $GENERATE == 1 ]] && CONTRACT_MD="$("$NODE" "$HERE/contract.mjs" "${CONTRACT_ARGS[@]}")"
 
 # ---------------------------------------------------------------- 6. testes do fork
 FORK_TESTS="ok"
@@ -195,6 +218,11 @@ write_report() {
 		printf -- '- %s\n' "${GEN_PROTOS[@]:-nenhum}"
 		echo
 		echo "Fora do fork (módulo novo sem import): ${NOT_INCLUDED[*]:-nenhum}. Não regenerados de propósito (fonte não é só o WA Web): ${SKIPPED[*]:-nenhum}."
+		echo
+		echo "Não cobertos pelo WA Web nesta execução (Messenger/Instagram ou carregados sob demanda; inalterados e não verificados): ${UNCOVERED:-nenhum}"
+		echo
+		echo "## Commits do upstream integrados ($UPSTREAM_NEW)"
+		echo "${UPSTREAM_MD:-nenhum}"
 		echo
 		echo "## Esquema protobuf, campo a campo"
 		echo
@@ -272,15 +300,20 @@ export MEOWBOT_TEST_PG="postgres://postgres:$PG_PASS@127.0.0.1:$PG_PORT/meowbot_
 export POC_TEST_PG="$MEOWBOT_TEST_PG"
 log "go vet + go test -p 2 do meowbot (Postgres descartável na porta $PG_PORT)"
 MEOW_TESTS="ok"
-(go vet ./... && go test -p 2 ./... >"$CACHE/stage/$REV-meowbot-test.log" 2>&1) || MEOW_TESTS="falhou"
+(go vet ./... && go test -p 2 -json ./... >"$CACHE/stage/$REV-meowbot-test.json" 2>"$CACHE/stage/$REV-meowbot-test.log") || MEOW_TESTS="falhou"
+count_action() { grep -c "\"Action\":\"$1\",\"Package\":\"[^\"]*\",\"Test\"" "$CACHE/stage/$REV-meowbot-test.json" || true; }
+MEOW_COUNTS="$(count_action pass) passaram, $(count_action skip) pulados, $(count_action fail) falharam"
+grep '"Action":"skip","Package":"[^"]*","Test"' "$CACHE/stage/$REV-meowbot-test.json" | sed 's/.*"Test":"\([^"]*\)".*/\1/' >"$CACHE/stage/$REV-meowbot-skipped.txt" || true
 cleanup_pg
 trap - EXIT
 if [[ "$MEOW_TESTS" != ok ]]; then
+	grep '"Action":"fail"' "$CACHE/stage/$REV-meowbot-test.json" | tail -20 >&2 || true
 	tail -40 "$CACHE/stage/$REV-meowbot-test.log" >&2
+	MEOW_TESTS="falhou ($MEOW_COUNTS)"
 	write_report "meowbot falhou" "$FORK_SHA"
-	die "testes do meowbot falharam (log em $CACHE/stage/$REV-meowbot-test.log; relatório $REPORT)"
+	die "testes do meowbot falharam (log em $CACHE/stage/$REV-meowbot-test.json; relatório $REPORT)"
 fi
-MEOW_TESTS="ok (go vet ./..., go test -p 2 ./... com Postgres 13 descartável)"
+MEOW_TESTS="ok: go vet ./..., go test -p 2 ./... com Postgres 13 descartável ($MEOW_COUNTS; pulados: $(tr '\n' ' ' <"$CACHE/stage/$REV-meowbot-skipped.txt"))"
 
 if [[ $PUSH == 0 ]]; then
 	write_report "tudo passou (sem push: meowbot testado com replace local, sem commit)" "$FORK_SHA"
