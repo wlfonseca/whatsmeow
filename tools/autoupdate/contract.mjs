@@ -38,18 +38,24 @@ const readModule = (dir, name) => {
 	return null
 }
 
-// Assinatura de contrato de um módulo: o que ele põe ou espera no fio.
+// Forma canônica: sem espaços/parênteses (o empacotador alterna) e com os identificadores
+// locais do minificador (1-2 letras) trocados por "_". Igual nas duas revisões = sem impacto comprovado.
+const canonical = code => normalize(code).replace(/(?<![\w$.])[A-Za-z_$][\w$]?(?![\w$"])/g, "_")
+// Variante transpilada (asyncToGenerator) do mesmo código não conta como mudança.
+const isTranspiledVariant = code => /asyncToGeneratorRuntime|babelHelpers\.asyncToGenerator/.test(code)
+
+// Assinatura de contrato de um módulo (sobre o texto normalizado): o que ele põe ou espera no fio.
 function signature(code) {
+	const text = normalize(code)
 	const sig = new Set()
-	const add = (kind, re) => {
-		for (const m of code.matchAll(re)) sig.add(`${kind}:${m[1]}`)
+	const add = (kind, re, fmt = m => m[1]) => {
+		for (const m of text.matchAll(re)) sig.add(`${kind}:${fmt(m)}`)
 	}
-	add("tag", /(?:assertTag|ChildWithTag|childrenWithTag|optionalChildWithTag|flattenedChildWithTag|smax|tagIs)\([^,()]*,?\s*"([^"]+)"/g)
-	add("tag", /\bsmax\("([^"]+)"/g)
-	add("attr", /attr\w*\([^,()]*,\s*"([^"]+)"/g)
-	add("attr", /\b([A-Za-z_][\w-]*):(?:o\("WASmax|"[^"]*"|![01]|\d)/g)
+	add("tag", /(?:assertTag|ChildWithTag|childrenWithTag|optionalChildWithTag|tagIs|smax)[^"]{0,24}"([^"]+)"/g)
+	add("attr", /attr\w*[^"]{0,24}"([^"]+)"/g)
+	add("valor", /[{,]([A-Za-z_][\w-]*):("[^"]*"|![01]|-?\d+(?:\.\d+)?)/g, m => `${m[1]}=${m[2]}`)
 	add("lit", /"([a-z][\w:.-]{1,40})"/g)
-	add("dep", /\bo\("([^"]+)"\)\.(\w+)/g)
+	add("dep", /o"([^"]+)"\.(\w+)/g, m => `${m[1]}.${m[2]}`)
 	return sig
 }
 
@@ -124,16 +130,17 @@ if (prev) {
 		const g = groupOf(n)
 		let klass
 		let evidence
-		if (plus.length === 0 && minus.length === 0) {
-			klass = "sem impacto (assinatura idêntica)"
-			evidence = "mesmas tags, atributos, literais e dependências; mudou só código interno"
-			if (["codificação protobuf", "Signal/PQ", "handshake/noise/versão"].includes(g)) {
-				klass = "revisar (núcleo do protocolo)"
-				evidence += "; grupo crítico exige leitura do diff"
-			}
+		if (canonical(before) === canonical(after)) {
+			klass = "sem impacto (comprovado)"
+			evidence = "código idêntico na forma canônica (só nomes locais do minificador mudaram)"
+		} else if (isTranspiledVariant(before) !== isTranspiledVariant(after) && plus.every(x => x.startsWith("dep:") || x.startsWith("lit:")) && minus.every(x => x.startsWith("dep:") || x.startsWith("lit:"))) {
+			klass = "revisar (provável troca de variante do empacotador)"
+			evidence = "uma revisão veio com async transpilado e a outra não; tags, atributos e valores iguais"
 		} else {
-			klass = g === "codificação protobuf" && n.endsWith(".pb") ? "precisa acompanhar (gerável)" : "revisar / possível código manual"
-			evidence = [...plus.slice(0, 12).map(x => `+${x}`), ...minus.slice(0, 12).map(x => `-${x}`)].join(" ")
+			klass = g === "codificação protobuf" && n.endsWith(".pb") ? "precisa acompanhar (gerável)" : "revisar"
+			evidence = plus.length + minus.length === 0
+				? "mesmas tags/atributos/valores, mas lógica diferente: ler o diff"
+				: [...plus.slice(0, 12).map(x => `+${x}`), ...minus.slice(0, 12).map(x => `-${x}`)].join(" ")
 		}
 		say(`| ${g} | ${n} | ${plus.length}+ / ${minus.length}- | ${klass} | ${evidence.replace(/\|/g, "\\|")} |`)
 	}
@@ -164,9 +171,17 @@ for (const [x, mods] of [...byXmlns.entries()].sort()) {
 
 // Valores padrão que o WA Web escreve no fio e o .proto do whatsmeow não declara.
 const pb = fs.readFileSync(path.join(cur.dir, "pbmodules.js"), "utf8")
-const defaults = [...pb.matchAll(/\.internalDefaults=\{([^}]*)\}/g)].map(m => m[1])
+const defaults = []
+for (const mod of pb.split(/(?=__d\(")/)) {
+	const modName = mod.match(/^__d\("([^"]+)"/)?.[1]
+	if (!modName) continue
+	const names = new Map([...mod.matchAll(/([\w$]+)\.name="([^"]+)"/g)].map(m => [m[1], m[2]]))
+	for (const m of mod.matchAll(/([\w$]+)\.internalDefaults=\{([^}]*)\}/g)) {
+		defaults.push(`${modName.replace(/\.pb$/, "")}.${(names.get(m[1]) ?? m[1]).replace(/\$/g, ".")} {${m[2].replace(/\(c=o\("WAWebProtobufsAdv.pb"\)\)/g, "c")}}`)
+	}
+}
 say(`\n### Valores padrão do WA Web (internalDefaults)\n`)
-say(`O encodeProtobuf do WA Web escreve no fio o valor de internalDefaults quando o campo está vazio; o extrator (como o do upstream e o do Baileys) não gera \`[default=…]\`. ${defaults.length} mensagens declaram padrão: ${defaults.slice(0, 25).map(d => "`{" + d + "}`").join(", ")}${defaults.length > 25 ? " …" : ""}`)
-say(`Classe: revisar (não gerado de propósito: declarar \`default\` muda o valor que os getters Go devolvem).`)
+say("O encodeProtobuf do WA Web escreve no fio o valor de internalDefaults quando o campo está vazio. O extrator (como o do upstream e o do Baileys, que já ignorava em 2025-05) não gera `[default=…]`: declarar muda o que os getters Go devolvem. Classe: revisar; não é novidade desta revisão.\n")
+for (const d of defaults) say(`- \`${d}\``)
 
 process.stdout.write(out.join("\n") + "\n")

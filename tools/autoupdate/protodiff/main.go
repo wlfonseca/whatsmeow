@@ -29,11 +29,11 @@ const (
 )
 
 type Change struct {
-	File    string `json:"file"`
-	Element string `json:"element"`
-	Kind    string `json:"kind"`
-	Detail  string `json:"detail"`
-	Class   Class  `json:"class"`
+	File    string   `json:"file"`
+	Element string   `json:"element"`
+	Kind    string   `json:"kind"`
+	Detail  string   `json:"detail"`
+	Class   Class    `json:"class"`
 	UsedBy  []string `json:"used_by,omitempty"`
 }
 
@@ -145,6 +145,14 @@ func usages(srcRoot string, idents ...string) []string {
 		return nil
 	}
 	var hits []string
+	for _, root := range strings.Split(srcRoot, ",") {
+		hits = append(hits, usagesIn(root, idents...)...)
+	}
+	return hits
+}
+
+func usagesIn(srcRoot string, idents ...string) []string {
+	var hits []string
 	filepath.Walk(srcRoot, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return nil
@@ -167,7 +175,7 @@ func usages(srcRoot string, idents ...string) []string {
 		for _, id := range idents {
 			if strings.Contains(text, id) {
 				rel, _ := filepath.Rel(srcRoot, path)
-				hits = append(hits, rel+" ("+id+")")
+				hits = append(hits, filepath.Base(srcRoot)+"/"+rel+" ("+id+")")
 				break
 			}
 		}
@@ -179,7 +187,7 @@ func usages(srcRoot string, idents ...string) []string {
 func main() {
 	oldPath := flag.String("old", "", "FileDescriptorSet anterior")
 	newPath := flag.String("new", "", "FileDescriptorSet novo")
-	src := flag.String("src", "", "raiz do fork, para achar uso no código não gerado")
+	src := flag.String("src", "", "raízes (separadas por vírgula) do código que usa o fork, para achar uso fora do gerado")
 	jsonOut := flag.String("json", "", "grava as mudanças em JSON")
 	flag.Parse()
 	oldMsgs, oldEnums := collect(load(*oldPath))
@@ -264,9 +272,17 @@ func main() {
 			add(Change{oe.file, name, "enum removido", "", Manual, nil})
 		}
 	}
+	// Remoção sem uso em nenhum código que consome o fork: o Go guarda o campo como desconhecido e o reenvia intacto.
+	for i, c := range changes {
+		if c.Class == Manual && len(c.UsedBy) == 0 && strings.Contains(c.Kind, "removid") {
+			changes[i].Class = NoImpact
+			changes[i].Detail = strings.TrimSpace(c.Detail + " (sem uso no fork nem no meowbot)")
+		}
+	}
 	sort.Slice(changes, func(i, j int) bool {
+		rank := map[Class]int{Manual: 0, Auto: 1, NoImpact: 2}
 		if changes[i].Class != changes[j].Class {
-			return changes[i].Class > changes[j].Class
+			return rank[changes[i].Class] < rank[changes[j].Class]
 		}
 		if changes[i].File != changes[j].File {
 			return changes[i].File < changes[j].File
@@ -292,7 +308,7 @@ func printMarkdown(changes []Change) {
 	for _, c := range changes {
 		counts[c.Class]++
 	}
-	fmt.Printf("Mudanças de esquema: %d (manual/revisão: %d, geráveis: %d)\n\n", len(changes), counts[Manual], counts[Auto])
+	fmt.Printf("Mudanças de esquema: %d (manual/revisão: %d, geráveis: %d, sem impacto comprovado: %d)\n\n", len(changes), counts[Manual], counts[Auto], counts[NoImpact])
 	if len(changes) == 0 {
 		return
 	}
@@ -304,8 +320,11 @@ func printMarkdown(changes []Change) {
 			used = strings.Join(c.UsedBy, "<br>")
 		}
 		class := "gerável"
-		if c.Class == Manual {
+		switch c.Class {
+		case Manual:
 			class = "**manual**"
+		case NoImpact:
+			class = "sem impacto"
 		}
 		fmt.Printf("| %s | %s | `%s` | %s | %s | %s |\n", class, c.File, c.Element, c.Kind, strings.ReplaceAll(c.Detail, "|", "\\|"), used)
 	}
