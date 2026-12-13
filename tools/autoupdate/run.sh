@@ -95,6 +95,10 @@ if [[ "$REV" == "$LAST" && "$UPSTREAM_NEW" == 0 && $FORCE == 0 ]]; then
 fi
 BRANCH="auto/proto-$REV"
 REPORT="$CACHE/reports/$REV.md"
+if [[ $FORCE == 0 ]] && git -C "$TOOLS_REPO" ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+	log "$BRANCH já publicado, aguardando promoção; nada a fazer"
+	exit 0
+fi
 
 # ---------------------------------------------------------------- 2. baixar e extrair
 ensure_tools
