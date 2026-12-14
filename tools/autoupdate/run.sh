@@ -53,7 +53,7 @@ log() { printf '[autoupdate %s] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 die() { log "PAROU: $*"; exit 1; }
 result() { # RESULT BRANCH REV [FORK_SHA]
 	mkdir -p "$OUT"
-	printf 'RESULT=%s\nBRANCH=%s\nREV=%s\nFORK_SHA=%s\nBASE_SHA=%s\n' "$1" "$2" "$3" "${4:-}" "${BASE_SHA:-}" >"$OUT/result.env"
+	printf 'RESULT=%s\nBRANCH=%s\nREV=%s\nFORK_SHA=%s\nBASE_SHA=%s\nGATE=%s\n' "$1" "$2" "$3" "${4:-}" "${BASE_SHA:-}" "${GATE:-manual}" >"$OUT/result.env"
 }
 
 TOOLBIN="$CACHE/tools/bin"
@@ -241,13 +241,21 @@ PREV_REV="$(ls "$CACHE/waweb" | grep -E '^[0-9]+$' | sort -n | awk -v r="$REV" '
 CONTRACT_ARGS=("$CACHE/waweb" "$REV" "${PREV_REV:--}" "$FORK_RUN")
 [[ -n "$OLD_MODULES" ]] && CONTRACT_ARGS+=("--old-modules=$OLD_MODULES")
 CONTRACT_MD="(sem download nesta execução)"
-[[ $GENERATE == 1 ]] && CONTRACT_MD="$("$NODE" "$HERE/contract.mjs" "${CONTRACT_ARGS[@]}")"
+CONTRACT_JSON="$CACHE/stage/$REV-contract.json"
+rm -f "$CONTRACT_JSON"
+[[ $GENERATE == 1 ]] && CONTRACT_MD="$("$NODE" "$HERE/contract.mjs" "${CONTRACT_ARGS[@]}" --json="$CONTRACT_JSON")"
 
 # ---------------------------------------------------------------- 6. testes do fork
 FORK_TESTS="ok"
 log "go build/vet/test do fork"
 (cd "$FORK_RUN" && go build ./... && go vet ./... && go test ./... >"$CACHE/stage/$REV-fork-test.log" 2>&1) || FORK_TESTS="falhou"
 [[ "$FORK_TESTS" == ok ]] || { tail -40 "$CACHE/stage/$REV-fork-test.log" >&2; die "testes do fork falharam (log em $CACHE/stage/$REV-fork-test.log)"; }
+
+# Gate do merge automático (ver gate.mjs): decide se o workflow mescla o PR sozinho.
+GATE_CONTRACT="$CONTRACT_JSON"; [[ $GENERATE == 1 ]] || GATE_CONTRACT=none
+GATE_MD="$("$NODE" "$HERE/gate.mjs" --schema="$CACHE/stage/$REV-schema.json" --contract="$GATE_CONTRACT" --fork="$FORK_RUN" --base="$BASE_SHA" --out="$CACHE/stage/$REV-gate.env")"
+GATE="$(sed -n 's/^GATE=//p' "$CACHE/stage/$REV-gate.env")"
+log "gate: $GATE"
 
 MEOW_DEFAULT="não executado"
 [[ $FORK_ONLY == 1 ]] && MEOW_DEFAULT="não executado aqui (repositório privado; etapa à parte)"
@@ -280,6 +288,8 @@ write_report() {
 		echo "## Contrato além do protobuf"
 		echo
 		echo "$CONTRACT_MD"
+		echo
+		echo "${GATE_MD:-}"
 		echo
 		echo "## Testes"
 		echo "- fork: go build ./..., go vet ./..., go test ./...: $FORK_TESTS"
