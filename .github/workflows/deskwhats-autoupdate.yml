@@ -1,0 +1,130 @@
+# Atualização automática do fork a partir do WhatsApp Web (tools/autoupdate).
+# build: roda código do upstream (go test) só com leitura; entrega o resultado por artifact.
+# publish: só git e gh sobre o artifact; push da branch auto/* e PR para a deskwhats.
+name: deskwhats autoupdate
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenera mesmo sem revisão nova (--force)"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [waweb-revision]
+
+permissions: {}
+
+concurrency:
+  group: deskwhats-autoupdate
+  cancel-in-progress: false
+
+env:
+  GOTOOLCHAIN: local
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.run.outputs.result }}
+    env:
+      AUTOUPDATE_CACHE: ${{ github.workspace }}/../autoupdate-cache
+      AUTOUPDATE_WORKTREES: ${{ github.workspace }}/../autoupdate-wt
+      AUTOUPDATE_OUT: ${{ github.workspace }}/../autoupdate-out
+      NODE: node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: |
+            go.sum
+            tools/autoupdate/go.sum
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23.5"
+
+      - name: Revisão no ar
+        id: rev
+        run: |
+          rev="$(node tools/autoupdate/fetch.mjs "$RUNNER_TEMP/probe" --revision-only)"
+          [[ "$rev" =~ ^[0-9]+$ ]] || { echo "revisão inválida: $rev"; exit 1; }
+          echo "rev=$rev" >>"$GITHUB_OUTPUT"
+          echo "WA Web no ar: $rev" >>"$GITHUB_STEP_SUMMARY"
+
+      # Módulos da revisão anterior, para o relatório de contrato comparar.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.AUTOUPDATE_CACHE }}/waweb
+          key: waweb-${{ steps.rev.outputs.rev }}
+          restore-keys: waweb-
+
+      - name: Atualizar o fork
+        id: run
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
+        run: |
+          tools/autoupdate/run.sh --fork-only $FORCE
+          result="$(sed -n 's/^RESULT=//p' "$AUTOUPDATE_OUT/result.env")"
+          echo "result=$result" >>"$GITHUB_OUTPUT"
+          echo "Resultado: $result" >>"$GITHUB_STEP_SUMMARY"
+          if [[ "$result" == publish ]]; then
+            branch="$(sed -n 's/^BRANCH=//p' "$AUTOUPDATE_OUT/result.env")"
+            base="$(sed -n 's/^BASE_SHA=//p' "$AUTOUPDATE_OUT/result.env")"
+            git bundle create "$AUTOUPDATE_OUT/branch.bundle" "refs/heads/$branch" "^$base"
+            cat "$AUTOUPDATE_OUT/report.md" >>"$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Guardar só as duas últimas revisões no cache
+        if: always()
+        run: |
+          d="$AUTOUPDATE_CACHE/waweb"
+          [[ -d "$d" ]] || exit 0
+          ls "$d" | grep -E '^[0-9]+$' | sort -n | head -n -2 | while read -r r; do rm -rf "${d:?}/$r"; done
+          ls "$d" | grep -vE '^[0-9]+$' | while read -r r; do rm -rf "${d:?}/$r"; done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.run.outputs.result == 'publish' || steps.run.outputs.result == 'ensure-pr'
+        with:
+          name: autoupdate
+          path: ${{ env.AUTOUPDATE_OUT }}
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: needs.build.outputs.result == 'publish' || needs.build.outputs.result == 'ensure-pr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: deskwhats
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: autoupdate
+          path: ${{ runner.temp }}/autoupdate
+
+      - name: Branch e PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/autoupdate/publish.sh "$RUNNER_TEMP/autoupdate"

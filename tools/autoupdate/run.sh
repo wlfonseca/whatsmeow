@@ -1,25 +1,28 @@
 #!/usr/bin/env bash
 # Atualização automática do fork do whatsmeow a partir do WhatsApp Web.
 #
-#  1. compara a revisão no ar (client_revision) com a última aplicada (state.json / store/clientpayload.go)
+#  1. compara a revisão no ar (client_revision) com a aplicada na deskwhats e com as branches auto/proto-* publicadas
 #  2. baixa o WA Web, extrai os .proto, regenera só os .pb.go que mudaram, atualiza a versão embutida
-#  3. monta auto/proto-<rev> = upstream/main + nossos commits (cherry-pick; para em conflito)
-#  4. go build + go test do fork; meowbot aponta para o novo commit; go vet + go test -p 2
-#  5. relatório markdown (esquema campo a campo + contrato) e, só se tudo passar, commits nas branches auto/*
+#  3. monta a branch = deskwhats + merge do upstream/main (sem rebase; conflito fora de proto/ para tudo)
+#  4. go build/vet/test do fork; relatório markdown (esquema campo a campo + contrato)
+#  5. (sem --fork-only) meowbot aponta para o novo commit; go vet + go test -p 2 com Postgres descartável
 #
-# Nada vai para produção. Push só das branches auto/* (com --push).
+# Nada vai para produção. Push só das branches auto/* (com --push, e só no modo completo).
+# No GitHub Actions roda com --fork-only: publica o job de publicação do workflow, a partir de
+# $AUTOUPDATE_OUT/result.env e report.md.
 #
-# Uso: tools/autoupdate/run.sh [--push] [--force] [--skip-meowbot] [--old-modules=<dir de módulos da revisão anterior>]
+# Uso: tools/autoupdate/run.sh [--fork-only] [--push] [--force] [--skip-meowbot] [--old-modules=<dir>]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TOOLS_REPO="$(cd "$HERE/../.." && pwd)"
 CACHE="${AUTOUPDATE_CACHE:-$HOME/.cache/whatsmeow-autoupdate}"
+OUT="${AUTOUPDATE_OUT:-$CACHE/out}"
 WORKTREES="${AUTOUPDATE_WORKTREES:-$HOME/repositorios/cw2/worktrees}"
 FORK_RUN="$WORKTREES/whatsmeow-auto-run"
 MEOW_RUN="$WORKTREES/whatsmeow-autoupdate"
 WHATICKET="${WHATICKET_REPO:-$HOME/repositorios/cw2/whaticketgpt}"
-BASE_BRANCH="${BASE_BRANCH:-deskwhats-auto}"
+BASE_REF="${BASE_REF:-origin/deskwhats}"
 UPSTREAM_REF="${UPSTREAM_REF:-upstream/main}"
 MEOW_BASE="${MEOW_BASE:-origin/main}"
 FORK_MODULE="github.com/wlfonseca/whatsmeow"
@@ -27,43 +30,54 @@ NODE="${NODE:-$(ls -d "$HOME"/.nvm/versions/node/v22.*/bin/node 2>/dev/null | ta
 NODE="${NODE:-node}"
 PROTOC_VERSION=34.1
 PROTOC_GEN_GO_VERSION=v1.36.11
+GOIMPORTS_VERSION=v0.54.0
 # Pacotes que não saem do WA Web (Messenger/Instagram) ou que juntam mais de uma fonte: só relatório.
 SKIP_PROTOS="waCommon/WACommon.proto"
+# Arquivos gerados: em conflito no merge do upstream, vale a versão do upstream (e a geração refaz se o WA Web estiver à frente).
+GENERATED_RE='^(proto/|store/clientpayload\.go$)'
 
-PUSH=0; FORCE=0; SKIP_MEOW=0; OLD_MODULES=""
+PUSH=0; FORCE=0; SKIP_MEOW=0; FORK_ONLY=0; OLD_MODULES=""
 for a in "$@"; do
 	case "$a" in
 	--push) PUSH=1 ;;
 	--force) FORCE=1 ;;
 	--skip-meowbot) SKIP_MEOW=1 ;;
+	--fork-only) FORK_ONLY=1; SKIP_MEOW=1 ;;
 	--old-modules=*) OLD_MODULES="${a#--old-modules=}" ;;
 	*) echo "opção desconhecida: $a" >&2; exit 2 ;;
 	esac
 done
+[[ $FORK_ONLY == 1 && $PUSH == 1 ]] && { echo "--fork-only não faz push: quem publica é o workflow" >&2; exit 2; }
 
 log() { printf '[autoupdate %s] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 die() { log "PAROU: $*"; exit 1; }
+result() { # RESULT BRANCH REV [FORK_SHA]
+	mkdir -p "$OUT"
+	printf 'RESULT=%s\nBRANCH=%s\nREV=%s\nFORK_SHA=%s\nBASE_SHA=%s\n' "$1" "$2" "$3" "${4:-}" "${BASE_SHA:-}" >"$OUT/result.env"
+}
 
 TOOLBIN="$CACHE/tools/bin"
 PROTOC="$CACHE/tools/protoc-$PROTOC_VERSION/bin/protoc"
 ensure_tools() {
 	mkdir -p "$TOOLBIN"
 	if [[ ! -x "$PROTOC" ]]; then
-		local os arch
+		local plat sum
 		case "$(uname -s)-$(uname -m)" in
-		Darwin-arm64) os=osx; arch=aarch_64 ;;
-		Darwin-x86_64) os=osx; arch=x86_64 ;;
-		Linux-x86_64) os=linux; arch=x86_64 ;;
-		Linux-aarch64) os=linux; arch=aarch_64 ;;
+		Darwin-arm64) plat=osx-aarch_64; sum=2c7e92b8b578916937df132b3032e2e8e6c170862ecf7a8333094a6f3d03650c ;;
+		Darwin-x86_64) plat=osx-x86_64; sum=ab124429c1f49951f03b6c0c0e911fec04e2c7c20de5c935e0cde7353bbd016c ;;
+		Linux-x86_64) plat=linux-x86_64; sum=af27ea66cd26938fe48587804ca7d4817457a08350021a1c6e23a27ccc8c6904 ;;
+		Linux-aarch64) plat=linux-aarch_64; sum=31c5e9e3c7bf013cf41fb97765ee255c140024a6b175b6cc9b64beddd7c23ba7 ;;
 		*) die "plataforma sem protoc" ;;
 		esac
-		curl -sSLf -o "$CACHE/tools/protoc.zip" "https://github.com/protocolbuffers/protobuf/releases/download/v$PROTOC_VERSION/protoc-$PROTOC_VERSION-$os-$arch.zip"
+		curl -sSLf -o "$CACHE/tools/protoc.zip" "https://github.com/protocolbuffers/protobuf/releases/download/v$PROTOC_VERSION/protoc-$PROTOC_VERSION-$plat.zip"
+		echo "$sum  $CACHE/tools/protoc.zip" | shasum -a 256 -c - >/dev/null || die "sha256 do protoc não confere"
 		mkdir -p "$CACHE/tools/protoc-$PROTOC_VERSION" && unzip -qo "$CACHE/tools/protoc.zip" -d "$CACHE/tools/protoc-$PROTOC_VERSION"
 	fi
 	"$PROTOC" --version | grep -q "libprotoc $PROTOC_VERSION" || die "protoc diferente de $PROTOC_VERSION"
 	[[ -x "$TOOLBIN/protoc-gen-go" ]] && "$TOOLBIN/protoc-gen-go" --version | grep -q "$PROTOC_GEN_GO_VERSION" ||
 		GOBIN="$TOOLBIN" go install "google.golang.org/protobuf/cmd/protoc-gen-go@$PROTOC_GEN_GO_VERSION"
-	[[ -x "$TOOLBIN/goimports" ]] || GOBIN="$TOOLBIN" go install golang.org/x/tools/cmd/goimports@latest
+	[[ -x "$TOOLBIN/goimports" ]] && go version -m "$TOOLBIN/goimports" | grep -q "golang.org/x/tools[[:space:]]*$GOIMPORTS_VERSION" ||
+		GOBIN="$TOOLBIN" go install "golang.org/x/tools/cmd/goimports@$GOIMPORTS_VERSION"
 	(cd "$HERE" && go build -o "$TOOLBIN/protodiff" ./protodiff)
 }
 
@@ -79,29 +93,45 @@ applied_revision() {
 
 # ---------------------------------------------------------------- 1. detectar
 mkdir -p "$CACHE/waweb" "$CACHE/reports"
+rm -f "$OUT/result.env" "$OUT/report.md"
 git -C "$TOOLS_REPO" remote get-url upstream >/dev/null 2>&1 || git -C "$TOOLS_REPO" remote add upstream https://github.com/tulir/whatsmeow.git
 git -C "$TOOLS_REPO" fetch -q upstream main
-git -C "$TOOLS_REPO" fetch -q origin
+git -C "$TOOLS_REPO" fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*'
 REV="$("$NODE" "$HERE/fetch.mjs" "$CACHE/waweb" --revision-only)"
-LAST="$(applied_revision "$BASE_BRANCH")"
+[[ "$REV" =~ ^[0-9]+$ ]] || die "revisão inválida: $REV"
+BASE_SHA="$(git -C "$TOOLS_REPO" rev-parse "$BASE_REF")"
+LAST="$(applied_revision "$BASE_REF")"
 UPSTREAM_SHA="$(git -C "$TOOLS_REPO" rev-parse "$UPSTREAM_REF")"
-MERGE_BASE="$(git -C "$TOOLS_REPO" merge-base "$UPSTREAM_REF" "$BASE_BRANCH")"
+MERGE_BASE="$(git -C "$TOOLS_REPO" merge-base "$UPSTREAM_REF" "$BASE_REF")"
 UPSTREAM_NEW="$(git -C "$TOOLS_REPO" rev-list --count "$MERGE_BASE..$UPSTREAM_REF")"
 UPSTREAM_PROTO_REV="$(git -C "$TOOLS_REPO" show "$UPSTREAM_REF:store/clientpayload.go" | sed -n 's/^var waVersion = WAVersionContainer{2, 3000, \([0-9]*\)}/\1/p')"
-log "WA Web no ar: $REV; aplicada em $BASE_BRANCH: $LAST; upstream: v$UPSTREAM_PROTO_REV, $UPSTREAM_NEW commit(s) novos"
+MAX_AUTO="$(git -C "$TOOLS_REPO" for-each-ref --format='%(refname:lstrip=3)' 'refs/remotes/origin/auto/proto-*' | sed -n 's/^auto\/proto-\([0-9]*\)$/\1/p' | sort -n | tail -1)"
+log "WA Web no ar: $REV; aplicada em $BASE_REF: $LAST; maior auto/proto publicada: ${MAX_AUTO:-nenhuma}; upstream: v$UPSTREAM_PROTO_REV, $UPSTREAM_NEW commit(s) novos"
 GENERATE=1
 # Durante o rollout o servidor alterna duas revisões: só anda para a frente.
+if [[ $FORCE == 0 && -n "$MAX_AUTO" && "$REV" -lt "$MAX_AUTO" ]]; then
+	log "revisão no ar é anterior à auto/proto-$MAX_AUTO já publicada; nada a fazer"
+	result none "" "$REV"; exit 0
+fi
 if [[ $FORCE == 0 && "$REV" -le "$LAST" ]]; then
-	if [[ "$UPSTREAM_NEW" == 0 ]]; then log "nada a fazer"; exit 0; fi
+	if [[ "$UPSTREAM_NEW" == 0 ]]; then log "nada a fazer"; result none "" "$REV"; exit 0; fi
 	REV="$LAST"
 	GENERATE=0
+	BRANCH="auto/upstream-${UPSTREAM_SHA:0:9}"
 	log "revisão no ar não é mais nova; integrando só o upstream sobre v$REV"
+else
+	BRANCH="auto/proto-$REV"
 fi
-BRANCH="auto/proto-$REV"
 REPORT="$CACHE/reports/$REV.md"
-if [[ $FORCE == 0 ]] && git -C "$TOOLS_REPO" ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-	log "$BRANCH já publicado, aguardando promoção; nada a fazer"
-	exit 0
+# Branch já publicada que contém a deskwhats e o upstream atuais: nada a regenerar (o workflow só garante o PR).
+if [[ $FORCE == 0 ]] && git -C "$TOOLS_REPO" rev-parse -q --verify "refs/remotes/origin/$BRANCH" >/dev/null; then
+	if git -C "$TOOLS_REPO" merge-base --is-ancestor "$BASE_SHA" "origin/$BRANCH" &&
+		git -C "$TOOLS_REPO" merge-base --is-ancestor "$UPSTREAM_SHA" "origin/$BRANCH"; then
+		log "$BRANCH já publicado e em dia com $BASE_REF e $UPSTREAM_REF"
+		result ensure-pr "$BRANCH" "$REV" "$(git -C "$TOOLS_REPO" rev-parse "origin/$BRANCH")"; exit 0
+	fi
+	[[ $FORK_ONLY == 1 ]] || die "$BRANCH já existe e está defasada; quem a atualiza é o workflow do fork"
+	log "$BRANCH já existe, mas não contém $BASE_REF/$UPSTREAM_REF atuais: regenerando"
 fi
 
 # ---------------------------------------------------------------- 2. baixar e extrair
@@ -112,18 +142,29 @@ if [[ $GENERATE == 1 ]]; then
 fi
 SNAP="$CACHE/waweb/$REV"
 
-# ---------------------------------------------------------------- 3. upstream + nossos commits
-OURS=($(git -C "$TOOLS_REPO" rev-list --reverse --no-merges "$MERGE_BASE..$BASE_BRANCH"))
+# ---------------------------------------------------------------- 3. deskwhats + merge do upstream
 if [[ -d "$FORK_RUN" ]]; then git -C "$TOOLS_REPO" worktree remove --force "$FORK_RUN"; fi
 git -C "$TOOLS_REPO" branch -D "$BRANCH" >/dev/null 2>&1 || true
-git -C "$TOOLS_REPO" worktree add -q -b "$BRANCH" "$FORK_RUN" "$UPSTREAM_REF"
-log "aplicando ${#OURS[@]} commit(s) nossos sobre $UPSTREAM_REF ($UPSTREAM_SHA)"
-for c in "${OURS[@]}"; do
-	if ! git -C "$FORK_RUN" cherry-pick --allow-empty -x "$c" >/dev/null 2>&1; then
-		git -C "$FORK_RUN" cherry-pick --abort || true
-		die "conflito ao aplicar $(git -C "$TOOLS_REPO" log -1 --format='%h %s' "$c") sobre o upstream; resolver à mão"
+git -C "$TOOLS_REPO" worktree add -q -b "$BRANCH" "$FORK_RUN" "$BASE_SHA"
+MERGE_NOTE="upstream já contido na base"
+if [[ "$UPSTREAM_NEW" != 0 ]]; then
+	log "merge de $UPSTREAM_REF ($UPSTREAM_SHA) sobre $BASE_REF ($BASE_SHA)"
+	MSG="Merge upstream/main (${UPSTREAM_SHA:0:9}) em deskwhats"
+	if ! git -C "$FORK_RUN" merge -q --no-ff --no-edit -m "$MSG" "$UPSTREAM_SHA" >/dev/null 2>&1; then
+		CONFLICTS="$(git -C "$FORK_RUN" diff --name-only --diff-filter=U)"
+		OTHERS="$(grep -vE "$GENERATED_RE" <<<"$CONFLICTS" || true)"
+		if [[ -z "$CONFLICTS" || -n "$OTHERS" ]]; then
+			git -C "$FORK_RUN" merge --abort || true
+			die "conflito no merge do upstream fora dos arquivos gerados: ${OTHERS:-erro sem conflito}; resolver à mão"
+		fi
+		git -C "$FORK_RUN" checkout --theirs -- $CONFLICTS || die "não consegui resolver conflito em gerados: $CONFLICTS"
+		git -C "$FORK_RUN" add -- $CONFLICTS
+		git -C "$FORK_RUN" commit -q --no-edit -m "$MSG" -m "Conflitos em arquivos gerados resolvidos com a versão do upstream: $(tr '\n' ' ' <<<"$CONFLICTS")"
+		MERGE_NOTE="merge com conflito só em gerados, resolvido com a versão do upstream: $(tr '\n' ' ' <<<"$CONFLICTS")"
+	else
+		MERGE_NOTE="merge limpo"
 	fi
-done
+fi
 BEFORE_SHA="$(git -C "$FORK_RUN" rev-parse HEAD)"
 
 # ---------------------------------------------------------------- 4. gerar
@@ -176,11 +217,17 @@ rm -rf "$OLD_TREE" && mkdir -p "$OLD_TREE"
 git -C "$FORK_RUN" archive "$BEFORE_SHA" proto | tar -x -C "$OLD_TREE"
 descset "$OLD_TREE/proto" "$CACHE/stage/$REV-old.pb"
 descset "$FORK_RUN/proto" "$CACHE/stage/$REV-new.pb"
-MEOW_SRC="$CACHE/stage/$REV-meowbot-src"
-rm -rf "$MEOW_SRC" && mkdir -p "$MEOW_SRC"
-git -C "$WHATICKET" fetch -q origin
-git -C "$WHATICKET" archive "$MEOW_BASE" meowbot | tar -x -C "$MEOW_SRC"
-SCHEMA_MD="$("$TOOLBIN/protodiff" -old "$CACHE/stage/$REV-old.pb" -new "$CACHE/stage/$REV-new.pb" -src "$FORK_RUN,$MEOW_SRC/meowbot" -json "$CACHE/stage/$REV-schema.json")"
+DIFF_ARGS=(-old "$CACHE/stage/$REV-old.pb" -new "$CACHE/stage/$REV-new.pb" -json "$CACHE/stage/$REV-schema.json")
+if [[ $FORK_ONLY == 1 ]]; then
+	DIFF_ARGS+=(-src "$FORK_RUN" -fork-only)
+else
+	MEOW_SRC="$CACHE/stage/$REV-meowbot-src"
+	rm -rf "$MEOW_SRC" && mkdir -p "$MEOW_SRC"
+	git -C "$WHATICKET" fetch -q origin
+	git -C "$WHATICKET" archive "$MEOW_BASE" meowbot | tar -x -C "$MEOW_SRC"
+	DIFF_ARGS+=(-src "$FORK_RUN,$MEOW_SRC/meowbot")
+fi
+SCHEMA_MD="$("$TOOLBIN/protodiff" "${DIFF_ARGS[@]}")"
 # Commits do upstream integrados; os que mexem no núcleo da sessão pedem leitura antes de promover.
 RISKY='^(prekeys\.go|store/|retry\.go|message\.go|handshake\.go|socket/|receipt\.go|send\.go|keepalive\.go|connectionevents\.go|client\.go)'
 UPSTREAM_MD="$(git -C "$TOOLS_REPO" log --reverse --format='%H %s' "$MERGE_BASE..$UPSTREAM_REF" | while read -r sha subject; do
@@ -202,14 +249,16 @@ log "go build/vet/test do fork"
 (cd "$FORK_RUN" && go build ./... && go vet ./... && go test ./... >"$CACHE/stage/$REV-fork-test.log" 2>&1) || FORK_TESTS="falhou"
 [[ "$FORK_TESTS" == ok ]] || { tail -40 "$CACHE/stage/$REV-fork-test.log" >&2; die "testes do fork falharam (log em $CACHE/stage/$REV-fork-test.log)"; }
 
+MEOW_DEFAULT="não executado"
+[[ $FORK_ONLY == 1 ]] && MEOW_DEFAULT="não executado aqui (repositório privado; etapa à parte)"
 write_report() {
 	local status="$1" fork_sha="${2:-}" meow_sha="${3:-}"
 	{
 		echo "# whatsmeow: atualização automática para v$REV"
 		echo
 		echo "- WA Web: $LAST -> **$REV** (2.3000.$REV); revisão anterior no cache: ${PREV_REV:-nenhuma}"
-		echo "- Upstream: $UPSTREAM_REF @ ${UPSTREAM_SHA:0:9} (proto v$UPSTREAM_PROTO_REV), $UPSTREAM_NEW commit(s) novos desde a base"
-		echo "- Nossos commits reaplicados: ${#OURS[@]}"
+		echo "- Base: \`$BASE_REF\` @ ${BASE_SHA:0:9}"
+		echo "- Upstream: $UPSTREAM_REF @ ${UPSTREAM_SHA:0:9} (proto v$UPSTREAM_PROTO_REV), $UPSTREAM_NEW commit(s) novos desde a base; $MERGE_NOTE"
 		echo "- Fork: branch \`$BRANCH\` ${fork_sha:+@ ${fork_sha:0:12}}"
 		if [[ -n "$meow_sha" ]]; then echo "- Meowbot: branch \`auto/whatsmeow-$REV\` @ ${meow_sha:0:12}"; else echo "- Meowbot: não alterado"; fi
 		echo "- Resultado: **$status**"
@@ -234,7 +283,7 @@ write_report() {
 		echo
 		echo "## Testes"
 		echo "- fork: go build ./..., go vet ./..., go test ./...: $FORK_TESTS"
-		echo "- meowbot: ${MEOW_TESTS:-não executado}"
+		echo "- meowbot: ${MEOW_TESTS:-$MEOW_DEFAULT}"
 	} >"$REPORT"
 }
 
@@ -249,16 +298,19 @@ cat >"$FORK_RUN/tools/autoupdate/state.json" <<EOF
 }
 EOF
 MEOW_TESTS=""
-write_report "fork ok; meowbot pendente"
+if [[ $FORK_ONLY == 1 ]]; then write_report "fork ok"; else write_report "fork ok; meowbot pendente"; fi
 cp "$REPORT" "$FORK_RUN/tools/autoupdate/reports/$REV.md"
 git -C "$FORK_RUN" add -A proto store/clientpayload.go tools/autoupdate/state.json tools/autoupdate/reports
-git -C "$FORK_RUN" commit -q -m "proto: atualiza para v$REV" -m "Gerado por tools/autoupdate a partir do WhatsApp Web $REV. Relatório em tools/autoupdate/reports/$REV.md."
+if [[ $GENERATE == 1 ]]; then SUBJ="proto: atualiza para v$REV"; else SUBJ="autoupdate: integra upstream ${UPSTREAM_SHA:0:9} sobre v$REV"; fi
+git -C "$FORK_RUN" commit -q -m "$SUBJ" -m "Gerado por tools/autoupdate a partir do WhatsApp Web $REV. Relatório em tools/autoupdate/reports/$REV.md."
 FORK_SHA="$(git -C "$FORK_RUN" rev-parse HEAD)"
 log "fork: $BRANCH @ $FORK_SHA"
 
 # ---------------------------------------------------------------- 8. meowbot
 if [[ $SKIP_MEOW == 1 ]]; then
-	write_report "fork ok; meowbot não executado" "$FORK_SHA"
+	if [[ $FORK_ONLY == 1 ]]; then write_report "fork ok" "$FORK_SHA"; else write_report "fork ok; meowbot não executado" "$FORK_SHA"; fi
+	cp "$REPORT" "$OUT/report.md" 2>/dev/null || { mkdir -p "$OUT" && cp "$REPORT" "$OUT/report.md"; }
+	result publish "$BRANCH" "$REV" "$FORK_SHA"
 	log "relatório: $REPORT"
 	exit 0
 fi

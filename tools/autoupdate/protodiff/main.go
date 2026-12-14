@@ -189,6 +189,7 @@ func main() {
 	newPath := flag.String("new", "", "FileDescriptorSet novo")
 	src := flag.String("src", "", "raízes (separadas por vírgula) do código que usa o fork, para achar uso fora do gerado")
 	jsonOut := flag.String("json", "", "grava as mudanças em JSON")
+	forkOnly := flag.Bool("fork-only", false, "o meowbot não está em -src: remoção sem uso no fork continua manual")
 	flag.Parse()
 	oldMsgs, oldEnums := collect(load(*oldPath))
 	newMsgs, newEnums := collect(load(*newPath))
@@ -275,6 +276,10 @@ func main() {
 	// Remoção sem uso em nenhum código que consome o fork: o Go guarda o campo como desconhecido e o reenvia intacto.
 	for i, c := range changes {
 		if c.Class == Manual && len(c.UsedBy) == 0 && strings.Contains(c.Kind, "removid") {
+			if *forkOnly {
+				changes[i].Detail = strings.TrimSpace(c.Detail + " (sem uso no fork; meowbot não verificado)")
+				continue
+			}
 			changes[i].Class = NoImpact
 			changes[i].Detail = strings.TrimSpace(c.Detail + " (sem uso no fork nem no meowbot)")
 		}
