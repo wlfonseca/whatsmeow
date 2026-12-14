@@ -36,12 +36,16 @@ jobs:
       contents: read
     outputs:
       result: ${{ steps.run.outputs.result }}
-    env:
-      AUTOUPDATE_CACHE: ${{ github.workspace }}/../autoupdate-cache
-      AUTOUPDATE_WORKTREES: ${{ github.workspace }}/../autoupdate-wt
-      AUTOUPDATE_OUT: ${{ github.workspace }}/../autoupdate-out
-      NODE: node
     steps:
+      - name: Ambiente
+        run: |
+          {
+            echo "AUTOUPDATE_CACHE=$RUNNER_TEMP/autoupdate-cache"
+            echo "AUTOUPDATE_WORKTREES=$RUNNER_TEMP/autoupdate-wt"
+            echo "AUTOUPDATE_OUT=$RUNNER_TEMP/autoupdate-out"
+            echo "NODE=node"
+          } >>"$GITHUB_ENV"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -69,7 +73,7 @@ jobs:
       # Módulos da revisão anterior, para o relatório de contrato comparar.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.AUTOUPDATE_CACHE }}/waweb
+          path: ${{ runner.temp }}/autoupdate-cache/waweb
           key: waweb-${{ steps.rev.outputs.rev }}
           restore-keys: waweb-
 
@@ -101,7 +105,7 @@ jobs:
         if: steps.run.outputs.result == 'publish' || steps.run.outputs.result == 'ensure-pr'
         with:
           name: autoupdate
-          path: ${{ env.AUTOUPDATE_OUT }}
+          path: ${{ runner.temp }}/autoupdate-out
           retention-days: 14
           if-no-files-found: error
 
