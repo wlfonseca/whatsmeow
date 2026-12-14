@@ -8,8 +8,7 @@
 //     (encoder), payload de login, pareamento, migrations do sqlstore, ou troca da libsignal.
 // Remoção sem uso no fork passa: o Go guarda o campo como desconhecido e reenvia. Se o meowbot
 // usar o campo, o go build do promotor quebra antes de qualquer troca (é essa a proteção).
-// Módulo removido do WA Web não bloqueia: o whatsmeow não usa código do WA Web; mudança de
-// contrato aparece nos alterados/novos.
+// Módulo removido do WA Web só bloqueia nos grupos Signal/PQ e handshake/noise/versão.
 // Sem revisão anterior no cache não há comparação de módulos: manual. --contract=none: só
 // integração do upstream (sem WA Web novo), vale o resto.
 //
@@ -49,7 +48,11 @@ if (contractPath === "none") {
 	const contract = JSON.parse(fs.readFileSync(contractPath, "utf8"))
 	if (!contract.compared) block("contrato: sem revisão anterior no cache para comparar módulos")
 	for (const r of contract.rows || []) {
-		if (r.kind === "removido") continue
+		// Removido só bloqueia em Signal/PQ e handshake/noise (ex.: WAWebCanonicalNoiseAuth* em 1058881863).
+		if (r.kind === "removido") {
+			if (HIGH_GROUPS.has(r.group)) block(`módulo removido: ${r.module} (${r.group})`)
+			continue
+		}
 		const k = String(r.klass)
 		if (k.startsWith("sem impacto") || k.includes("variante do empacotador")) continue
 		const smaxLogin = /^WASmax/.test(r.module) && LOGIN_SMAX.test(r.module)
