@@ -10,6 +10,9 @@ import path from "node:path"
 
 const [, , cacheDir, newRev, oldRevArg, forkRoot, ...rest] = process.argv
 const oldModulesArg = rest.find(a => a.startsWith("--old-modules="))?.slice("--old-modules=".length)
+// --json=<arquivo>: as linhas da comparação de módulos, para o gate.mjs decidir o merge.
+const jsonArg = rest.find(a => a.startsWith("--json="))?.slice("--json=".length)
+const rows = []
 const normalize = body => body.replace(/[\s()]+/g, "")
 
 const GROUPS = [
@@ -121,6 +124,7 @@ if (prev) {
 		const after = readModule(cur.dir, n)
 		if (before === null || after === null) {
 			say(`| ${groupOf(n)} | ${n} | código indisponível | revisar | - |`)
+			rows.push({kind: "alterado", group: groupOf(n), module: n, klass: "revisar"})
 			continue
 		}
 		const sa = signature(before)
@@ -143,7 +147,10 @@ if (prev) {
 				: [...plus.slice(0, 12).map(x => `+${x}`), ...minus.slice(0, 12).map(x => `-${x}`)].join(" ")
 		}
 		say(`| ${g} | ${n} | ${plus.length}+ / ${minus.length}- | ${klass} | ${evidence.replace(/\|/g, "\\|")} |`)
+		rows.push({kind: "alterado", group: g, module: n, klass})
 	}
+	for (const n of added) rows.push({kind: "novo", group: groupOf(n), module: n, klass: "revisar"})
+	for (const n of removed) rows.push({kind: "removido", group: groupOf(n), module: n, klass: "revisar"})
 	if (added.length) say(`\nNovos (${added.length}): ${added.slice(0, 80).join(", ")}${added.length > 80 ? " …" : ""}`)
 	if (removed.length) say(`\nRemovidos (${removed.length}): ${removed.slice(0, 80).join(", ")}${removed.length > 80 ? " …" : ""}`)
 } else {
@@ -184,4 +191,5 @@ say(`\n### Valores padrão do WA Web (internalDefaults)\n`)
 say("O encodeProtobuf do WA Web escreve no fio o valor de internalDefaults quando o campo está vazio. O extrator (como o do upstream e o do Baileys, que já ignorava em 2025-05) não gera `[default=…]`: declarar muda o que os getters Go devolvem. Classe: revisar; não é novidade desta revisão.\n")
 for (const d of defaults) say(`- \`${d}\``)
 
+if (jsonArg) fs.writeFileSync(jsonArg, JSON.stringify({compared: !!prev, oldRev: prev ? oldRevArg : null, rows}, null, 1))
 process.stdout.write(out.join("\n") + "\n")

@@ -15,12 +15,13 @@ log() { printf '[publish] %s\n' "$*" >&2; }
 die() { log "PAROU: $*"; exit 1; }
 field() { sed -n "s/^$1=//p" "$IN/result.env" | head -1; }
 
-RESULT="$(field RESULT)"; BRANCH="$(field BRANCH)"; REV="$(field REV)"; FORK_SHA="$(field FORK_SHA)"; BASE_SHA="$(field BASE_SHA)"
+RESULT="$(field RESULT)"; BRANCH="$(field BRANCH)"; REV="$(field REV)"; FORK_SHA="$(field FORK_SHA)"; BASE_SHA="$(field BASE_SHA)"; GATE="$(field GATE)"
 [[ "$RESULT" =~ ^(publish|ensure-pr)$ ]] || die "resultado inesperado: $RESULT"
 [[ "$BRANCH" =~ ^auto/(proto-[0-9]+|upstream-[0-9a-f]{9})$ ]] || die "branch inválida: $BRANCH"
 [[ "$REV" =~ ^[0-9]+$ ]] || die "revisão inválida: $REV"
 [[ "$FORK_SHA" =~ ^[0-9a-f]{40}$ ]] || die "sha inválido: $FORK_SHA"
 [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || die "sha da base inválido: $BASE_SHA"
+[[ "$GATE" =~ ^(auto|manual)$ ]] || GATE=manual
 
 git fetch -q --prune origin "+refs/heads/$BASE_BRANCH:refs/remotes/origin/$BASE_BRANCH"
 git merge-base --is-ancestor "$BASE_SHA" "origin/$BASE_BRANCH" || die "base $BASE_SHA não está em $BASE_BRANCH"
@@ -60,6 +61,9 @@ if [[ "$RESULT" == publish ]]; then
 else
 	[[ -n "$REMOTE" ]] || die "ensure-pr sem branch remota $BRANCH"
 	git show "$REMOTE:tools/autoupdate/reports/$REV.md" >"$BODY_SRC" 2>/dev/null || echo "Relatório em tools/autoupdate/reports/$REV.md na branch." >"$BODY_SRC"
+	# Branch já publicada: vale o gate gravado no relatório dela.
+	if grep -qx '## Gate de merge automático: \*\*auto\*\*' "$BODY_SRC"; then GATE=auto; else GATE=manual; fi
+	TARGET="$REMOTE"
 fi
 
 BODY="$(mktemp)"
@@ -87,3 +91,30 @@ else
 fi
 [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "PR: $PR_URL" >>"$GITHUB_STEP_SUMMARY"
 echo "$PR_URL"
+
+# Merge automático quando o gate (gate.mjs, no job de build) não achou item de alto risco.
+# Sempre merge commit: o meowbot referencia commits do fork por pseudo-versão, squash/rebase
+# os tiraria da história. --match-head-commit: só mescla exatamente o que foi avaliado.
+if [[ "$GATE" != auto ]]; then
+	log "gate manual: PR fica para revisão"
+	[[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "Gate: manual (PR espera revisão)" >>"$GITHUB_STEP_SUMMARY"
+	exit 0
+fi
+PR_NUM="$(gh pr view "$PR_URL" --json number --jq .number)"
+if gh pr merge "$PR_NUM" --merge --match-head-commit "$TARGET" \
+	--subject "Merge $BRANCH: WhatsApp Web 2.3000.$REV (gate automático)" \
+	--body "Mesclado pelo workflow deskwhats autoupdate: gate sem item de alto risco (relatório em tools/autoupdate/reports/$REV.md)."; then
+	log "PR #$PR_NUM mesclado (merge commit)"
+	[[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "Gate: auto, PR #$PR_NUM mesclado" >>"$GITHUB_STEP_SUMMARY"
+else
+	log "merge do PR #$PR_NUM falhou (conflito ou deskwhats mudou); fica para revisão"
+	exit 0
+fi
+# PRs auto/proto de revisões anteriores ficam superados por este.
+gh pr list --base "$BASE_BRANCH" --state open --json number,headRefName --jq '.[] | select(.headRefName | test("^auto/proto-[0-9]+$")) | "\(.number) \(.headRefName)"' |
+	while read -r n head; do
+		r="${head#auto/proto-}"
+		if ((r < REV)); then
+			gh pr close "$n" --comment "Superado pelo PR #$PR_NUM (2.3000.$REV), já mesclado na $BASE_BRANCH." >/dev/null && log "PR #$n fechado (superado)"
+		fi
+	done
