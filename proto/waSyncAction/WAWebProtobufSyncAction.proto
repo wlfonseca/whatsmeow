@@ -113,6 +113,7 @@ enum MutationProps {
 	HATCH_CVM_SECRET_ACTION = 101;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
 	SHARE_OWN_PN = 10001;
 	BUSINESS_BROADCAST_ACTION = 10002;
 	AI_THREAD_DELETE_ACTION = 10003;
@@ -202,6 +203,16 @@ message CommunityNestingStateAction {
 	}
 
 	optional NestingState nestingState = 1;
+}
+
+message ChannelsFolderChatPreferenceAction {
+	enum ChannelsFolderChatPreference {
+		CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+	}
+
+	optional ChannelsFolderChatPreference preference = 1;
 }
 
 message BusinessFolderChatPreferenceAction {
@@ -676,6 +687,7 @@ enum MutationName {
 	HATCH_CVM_SECRET_ACTION = hatch_cvm_secret;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = business_folder_chat_preference;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = tee_cluster_assignment;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = channels_folder_chat_preference;
 	SHARE_OWN_PN = shareOwnPn;
 	BUSINESS_BROADCAST_ACTION = broadcast;
 	AI_THREAD_DELETE_ACTION = ai_thread_delete;
@@ -810,6 +822,7 @@ message SyncActionValue {
 	optional HatchCVMSecretAction hatchCvmSecretAction = 101;
 	optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
 	optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+	optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
 }
 
 message BBProPendingCustomerBaseAction {
