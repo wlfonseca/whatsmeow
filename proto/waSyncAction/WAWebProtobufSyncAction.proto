@@ -113,6 +113,8 @@ enum MutationProps {
 	HATCH_CVM_SECRET_ACTION = 101;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
+	LABEL_SCHEDULE_ACTION = 105;
 	SHARE_OWN_PN = 10001;
 	BUSINESS_BROADCAST_ACTION = 10002;
 	AI_THREAD_DELETE_ACTION = 10003;
@@ -202,6 +204,16 @@ message CommunityNestingStateAction {
 	}
 
 	optional NestingState nestingState = 1;
+}
+
+message ChannelsFolderChatPreferenceAction {
+	enum ChannelsFolderChatPreference {
+		CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+	}
+
+	optional ChannelsFolderChatPreference preference = 1;
 }
 
 message BusinessFolderChatPreferenceAction {
@@ -676,6 +688,8 @@ enum MutationName {
 	HATCH_CVM_SECRET_ACTION = hatch_cvm_secret;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = business_folder_chat_preference;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = tee_cluster_assignment;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = channels_folder_chat_preference;
+	LABEL_SCHEDULE_ACTION = label_schedule;
 	SHARE_OWN_PN = shareOwnPn;
 	BUSINESS_BROADCAST_ACTION = broadcast;
 	AI_THREAD_DELETE_ACTION = ai_thread_delete;
@@ -810,6 +824,8 @@ message SyncActionValue {
 	optional HatchCVMSecretAction hatchCvmSecretAction = 101;
 	optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
 	optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+	optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
+	optional LabelScheduleAction labelScheduleAction = 105;
 }
 
 message BBProPendingCustomerBaseAction {
@@ -1025,7 +1041,7 @@ message NewsletterSavedInterestsAction {
 message MusicUserIdAction {
 	optional string musicUserID = 1;
 	// TODO switch to proto3 and enable this
-	//optional map<string, string> music_user_id_map = 2;
+	//optional map<string, string> musicUserIDMap = 2;
 }
 
 message UGCBot {
@@ -1203,6 +1219,21 @@ message MuteAction {
 	optional int64 muteEndTimestamp = 2;
 	optional bool autoMuted = 3;
 	optional int64 muteEveryoneMentionEndTimestamp = 4;
+}
+
+message LabelScheduleAction {
+	message ScheduleWindow {
+		optional int32 days = 1;
+		optional int32 startMinutes = 2;
+		optional int32 endMinutes = 3;
+	}
+
+	optional bool notificationScheduleEnabled = 1;
+	repeated ScheduleWindow windows = 2;
+	optional bool muteOutside = 3;
+	optional bool hideOutside = 4;
+	optional int64 unmutedUntilMS = 5;
+	optional int64 unhiddenUntilMS = 6;
 }
 
 message SharedDeviceSecretAction {
