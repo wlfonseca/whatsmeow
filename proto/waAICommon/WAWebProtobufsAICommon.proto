@@ -815,6 +815,10 @@ message BotResponsePartMetadata {
 	optional bool morePartsExpected = 1;
 }
 
+message BotPromptTemplateMetadata {
+	optional string promptKey = 1;
+}
+
 message BotMetadata {
 	optional string personaID = 2;
 	optional BotPluginMetadata pluginMetadata = 3;
@@ -861,6 +865,7 @@ message BotMetadata {
 	optional bool responseStoppedByUser = 44;
 	optional BotInterjectionMetadata interjectionMetadata = 45;
 	optional BotResponsePartMetadata responsePartMetadata = 46;
+	optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
 	optional bytes internalMetadata = 999;
 }
 
