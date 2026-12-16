@@ -1,4 +1,4 @@
-syntax = "proto3";
+syntax = "proto2";
 package WAWebProtobufsAITee;
 option go_package = "go.mau.fi/whatsmeow/proto/waAITee";
 
@@ -98,8 +98,8 @@ message UserDataAccessProvisioningResponse {
 		RETRY = 4;
 	}
 
-	Status status = 1;
-	AgentStateRootProvisioningResponse agentStateRootEnrollment = 2;
+	optional Status status = 1;
+	optional AgentStateRootProvisioningResponse agentStateRootEnrollment = 2;
 }
 
 message AgentStateRootProvisioningResponse {
@@ -114,7 +114,7 @@ message AgentStateRootProvisioningResponse {
 		STATUS_RETRY = 10;
 	}
 
-	Status status = 1;
+	optional Status status = 1;
 }
 
 message MetadataSnapshotResponse {
@@ -125,7 +125,7 @@ message MetadataSnapshotResponse {
 		RETRY = 3;
 	}
 
-	Status status = 1;
+	optional Status status = 1;
 }
 
 message TEEMessage {
@@ -152,25 +152,25 @@ message TEEMessage {
 		KG_BUILD = 19;
 	}
 
-	TEEMessageType type = 1;
-	string text = 2;
-	string senderName = 3;
-	int64 timestampSeconds = 4;
-	int32 timezoneOffsetHour = 5;
+	optional TEEMessageType type = 1;
+	optional string text = 2;
+	optional string senderName = 3;
+	optional int64 timestampSeconds = 4;
+	optional int32 timezoneOffsetHour = 5;
 	repeated double distances = 6;
-	string messageID = 7;
+	optional string messageID = 7;
 	repeated string expandedFromMessageIDs = 8;
-	ChatRole role = 9;
+	optional ChatRole role = 9;
 	repeated TEEMessageAddon messageAddOns = 10;
-	string senderJID = 11;
-	string quotedMessageID = 12;
-	bool isUnreadMessage = 13;
+	optional string senderJID = 11;
+	optional string quotedMessageID = 12;
+	optional bool isUnreadMessage = 13;
 	repeated TEEEncryptedMediaInfo mediaInfo = 14;
 	repeated TEEMediaInfo teeMediaInfo = 15;
 	repeated TEEToolCallInfo toolCallInfo = 16;
-	bytes e2EMessage = 17;
-	int32 retrievalRank = 19;
-	uint32 senderDeviceID = 22;
+	optional bytes e2EMessage = 17;
+	optional int32 retrievalRank = 19;
+	optional uint32 senderDeviceID = 22;
 }
 
 message CreateATaskAction {
@@ -180,9 +180,9 @@ message CreateATaskAction {
 		WEEKLY = 2;
 	}
 
-	string title = 1;
-	string datetime = 2;
-	Repeat repeat = 3;
+	required string title = 1;
+	required string datetime = 2;
+	optional Repeat repeat = 3;
 }
 
 message PSIConversation {
@@ -194,8 +194,8 @@ message PSIConversation {
 	}
 
 	repeated TEEMessage messages = 1;
-	string conversationName = 2;
-	PSIConversationType conversationType = 3;
+	optional string conversationName = 2;
+	optional PSIConversationType conversationType = 3;
 }
 
 message PSIToolQueryPlan {
@@ -215,25 +215,25 @@ message PSIToolQueryPlan {
 	}
 
 	repeated string conversations = 1;
-	string timeStart = 2;
-	string timeEnd = 3;
+	optional string timeStart = 2;
+	optional string timeEnd = 3;
 	repeated string queries = 4;
-	int32 maxRelevant = 5;
-	int32 minRelevantPerQuery = 6;
-	int32 maxRelevantPerQuery = 7;
-	double distanceThreshold = 8;
-	int32 windowAbove = 9;
-	int32 windowBelow = 10;
-	int32 includeLastNMessages = 11;
-	int32 maxTotal = 12;
-	PSIToolQueryPlanScope queryScope = 13;
-	bool unreadOnly = 14;
-	PSIToolQueryPlanSearchStrategy searchStrategy = 15;
-	int32 rrfK = 16;
-	int32 rrfListDepth = 17;
-	PSIToolQueryPlanLastNScope includeLastNScope = 18;
-	double recencyTimeRankWeight = 22;
-	int32 recencyTimeRankPool = 23;
+	optional int32 maxRelevant = 5;
+	optional int32 minRelevantPerQuery = 6;
+	optional int32 maxRelevantPerQuery = 7;
+	optional double distanceThreshold = 8;
+	optional int32 windowAbove = 9;
+	optional int32 windowBelow = 10;
+	optional int32 includeLastNMessages = 11;
+	optional int32 maxTotal = 12;
+	optional PSIToolQueryPlanScope queryScope = 13;
+	optional bool unreadOnly = 14;
+	optional PSIToolQueryPlanSearchStrategy searchStrategy = 15;
+	optional int32 rrfK = 16;
+	optional int32 rrfListDepth = 17;
+	optional PSIToolQueryPlanLastNScope includeLastNScope = 18;
+	optional double recencyTimeRankWeight = 22;
+	optional int32 recencyTimeRankPool = 23;
 }
 
 message TEEClientToolResponse {
@@ -245,11 +245,11 @@ message TEEClientToolResponse {
 		EXCLUDED = 4;
 	}
 
-	string toolCallID = 1;
-	string toolName = 2;
-	string responseJSON = 3;
-	string error = 4;
-	string errorMessage = 5;
+	optional string toolCallID = 1;
+	optional string toolName = 2;
+	optional string responseJSON = 3;
+	optional string error = 4;
+	optional string errorMessage = 5;
 	repeated PlanStatus planStatuses = 6;
 }
 
@@ -260,18 +260,18 @@ message WAMessageAdditionalInfo {
 		CLIENT_TRANSCRIPT = 2;
 	}
 
-	string messageID = 1;
-	string senderJID = 2;
-	uint32 senderDeviceID = 3;
-	int64 timestampSeconds = 4;
-	bool isUnreadMessage = 5;
+	optional string messageID = 1;
+	optional string senderJID = 2;
+	optional uint32 senderDeviceID = 3;
+	optional int64 timestampSeconds = 4;
+	optional bool isUnreadMessage = 5;
 	repeated double distances = 6;
 	repeated string expandedFromMessageIDs = 7;
 	repeated TEEToolCallInfo toolCallInfo = 8;
-	bytes mediaDigest = 9;
-	ChatRole role = 10;
-	int32 retrievalRank = 11;
-	MediaDigestSource mediaDigestSource = 12;
+	optional bytes mediaDigest = 9;
+	optional ChatRole role = 10;
+	optional int32 retrievalRank = 11;
+	optional MediaDigestSource mediaDigestSource = 12;
 }
 
 message GroupParticipationResponse {
@@ -314,89 +314,90 @@ message AletheiaResponse {
 			AUDITOR_SIGNATURE_INVALID = 9;
 		}
 
-		string requestID = 1;
-		bool success = 2;
-		string failureReason = 3;
-		uint64 timestamp = 4;
-		ResultCode resultCode = 5;
+		optional string requestID = 1;
+		optional bool success = 2;
+		optional string failureReason = 3;
+		optional uint64 timestamp = 4;
+		optional ResultCode resultCode = 5;
 	}
 
 	repeated ValidationResult results = 1;
 }
 
 message TEERequestMetadata {
-	string identifier = 1;
-	string locale = 2;
-	bytes serializedClientPolicy = 3;
-	bool enableTransparencyReporting = 4;
-	int32 timezoneOffsetHour = 5;
-	int32 timestampSeconds = 6;
-	string phoneNumberCountryCode = 7;
-	TEEClientSurface clientSurface = 8;
-	int32 requestFormatVersion = 9;
-	ViolationState violationState = 10;
-	AgeStatus ageStatus = 11;
-	string userAccountCountryCode = 12;
-	TEERequestKVStorageKeys kvStorageKeys = 13;
-	string timezoneName = 19;
+	optional string identifier = 1;
+	optional string locale = 2;
+	optional bytes serializedClientPolicy = 3;
+	optional bool enableTransparencyReporting = 4;
+	optional int32 timezoneOffsetHour = 5;
+	optional int32 timestampSeconds = 6;
+	optional string phoneNumberCountryCode = 7;
+	optional TEEClientSurface clientSurface = 8;
+	optional int32 requestFormatVersion = 9;
+	optional ViolationState violationState = 10;
+	optional AgeStatus ageStatus = 11;
+	optional string userAccountCountryCode = 12;
+	optional TEERequestKVStorageKeys kvStorageKeys = 13;
+	optional string timezoneName = 19;
 }
 
 message TEERequestKVStorageKeys {
-	bytes miStoreEncKey = 1;
+	optional bytes miStoreEncKey = 1;
 }
 
 message TEELabyrinthReadBundle {
-	bytes graphqlAccessToken = 1;
+	optional bytes graphqlAccessToken = 1;
 	repeated TEELabyrinthThreadKeys threadKeys = 2;
-	uint64 backupDeviceID = 3;
+	optional uint64 backupDeviceID = 3;
 	repeated EpochRoot epochs = 4;
-	bytes orfClientKey = 5;
-	uint64 waCanonicalUserFbid = 6;
+	optional bytes orfClientKey = 5;
+	optional uint64 waCanonicalUserFbid = 6;
 }
 
 message TEELabyrinthContext {
-	TEELabyrinthReadBundle labyrinthReadBundle = 1;
+	optional TEELabyrinthReadBundle labyrinthReadBundle = 1;
 	repeated string labyrinthDeletedMessageIDs = 2;
 }
 
 message TEELabyrinthThreadKeys {
-	string chatJID = 1;
-	bytes orfThreadID = 2;
-	map<uint64, bytes> messageKeys = 3;
-	string threadKey = 4;
+	optional string chatJID = 1;
+	optional bytes orfThreadID = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<uint64, bytes> message_keys = 3;
+	optional string threadKey = 4;
 }
 
 message TEEModelConfig {
-	int64 promptID = 1;
-	int64 modelID = 2;
+	optional int64 promptID = 1;
+	optional int64 modelID = 2;
 }
 
 message TEEPrefixCacheContext {
-	bytes cacheSalt = 1;
-	bytes routingKey = 2;
+	optional bytes cacheSalt = 1;
+	optional bytes routingKey = 2;
 }
 
 message EpochRoot {
-	string epochID = 1;
-	bytes rootKey = 2;
+	optional string epochID = 1;
+	optional bytes rootKey = 2;
 }
 
 message UserDataAccessProvisioningRequest {
-	string userJID = 1;
-	TEELabyrinthReadBundle labyrinthReadBundle = 2;
-	bytes userRootKey = 3;
-	IdentityToken identityToken = 4;
-	AgentStateRootProvisioningRequest agentStateRootEnrollment = 5;
+	optional string userJID = 1;
+	optional TEELabyrinthReadBundle labyrinthReadBundle = 2;
+	optional bytes userRootKey = 3;
+	optional IdentityToken identityToken = 4;
+	optional AgentStateRootProvisioningRequest agentStateRootEnrollment = 5;
 }
 
 message AgentStateRootProvisioningRequest {
-	bytes agentStateRootKey = 1;
-	IdentityToken identityToken = 2;
+	optional bytes agentStateRootKey = 1;
+	optional IdentityToken identityToken = 2;
 }
 
 message MetadataSnapshotRequest {
-	bytes historySync = 1;
-	string userJID = 2;
+	optional bytes historySync = 1;
+	optional string userJID = 2;
 }
 
 message TEERequest {
@@ -421,37 +422,39 @@ message TEERequest {
 		MetadataSnapshotRequest metadataSnapshotRequest = 20;
 	}
 
-	TEERequestMetadata commonMetadata = 1;
+	optional TEERequestMetadata commonMetadata = 1;
 }
 
 message TEEToolCallInfo {
-	string name = 1;
-	map<string, string> extraFields = 2;
+	optional string name = 1;
+	// TODO switch to proto3 and enable this
+	//optional map<string, string> extra_fields = 2;
 }
 
 message TEETelemetry {
 	repeated TEEToolCallInfo toolCalls = 1;
-	map<string, string> extraFields = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, string> extra_fields = 2;
 }
 
 message TEEResponseMetadata {
-	string identifier = 1;
+	optional string identifier = 1;
 	repeated bytes attestationBundles = 2;
-	TEEModelConfig teeModelConfig = 3;
-	TEEResponseStatus status = 4;
+	optional TEEModelConfig teeModelConfig = 3;
+	optional TEEResponseStatus status = 4;
 	repeated DynamicArtifactDigest dynamicArtifactDigests = 5;
-	ViolationSignal violationSignal = 6;
-	TEETelemetry telemetry = 7;
-	bool isLastChunk = 8;
-	TEEAdmissionRefusalReason admissionRefusalReason = 9;
-	AgentStateRootProvisioningResponse.Status agentStateRootStatus = 10;
+	optional ViolationSignal violationSignal = 6;
+	optional TEETelemetry telemetry = 7;
+	optional bool isLastChunk = 8;
+	optional TEEAdmissionRefusalReason admissionRefusalReason = 9;
+	optional AgentStateRootProvisioningResponse.Status agentStateRootStatus = 10;
 }
 
 message TEEServerInitiatedSendRequest {
-	string senderJID = 1;
-	string chatJID = 2;
-	string threadKey = 3;
-	uint32 senderDeviceID = 4;
+	optional string senderJID = 1;
+	optional string chatJID = 2;
+	optional string threadKey = 3;
+	optional uint32 senderDeviceID = 4;
 	repeated TEEResponse responses = 5;
 }
 
@@ -460,14 +463,14 @@ message TEEServerInitiatedSendResponse {
 }
 
 message TEEServerInitiatedOutcome {
-	string messageID = 1;
-	TEESendOutcome outcome = 2;
-	TEESendReason reason = 3;
+	optional string messageID = 1;
+	optional TEESendOutcome outcome = 2;
+	optional TEESendReason reason = 3;
 }
 
 message DynamicArtifactDigest {
-	string rawDigest = 1;
-	string namespace = 2;
+	optional string rawDigest = 1;
+	optional string namespace = 2;
 }
 
 message TEEResponse {
@@ -489,21 +492,21 @@ message TEEResponse {
 		MetadataSnapshotResponse metadataSnapshotResponse = 18;
 	}
 
-	TEEResponseMetadata commonMetadata = 1;
-	MediaDigestsResponse mediaDigestsResponse = 15;
+	optional TEEResponseMetadata commonMetadata = 1;
+	optional MediaDigestsResponse mediaDigestsResponse = 15;
 }
 
 message TEEEncryptedMediaInfo {
-	TEEMessage.TEEMessageType type = 1;
-	string mimetype = 2;
-	bytes fileSHA256 = 3;
-	uint64 fileLength = 4;
-	bytes fileEncSHA256 = 5;
-	string directPath = 6;
-	bytes mediaKey = 7;
-	int64 mediaKeyTimestamp = 8;
-	bytes mediaDigest = 9;
-	string fileName = 10;
+	optional TEEMessage.TEEMessageType type = 1;
+	optional string mimetype = 2;
+	optional bytes fileSHA256 = 3;
+	optional uint64 fileLength = 4;
+	optional bytes fileEncSHA256 = 5;
+	optional string directPath = 6;
+	optional bytes mediaKey = 7;
+	optional int64 mediaKeyTimestamp = 8;
+	optional bytes mediaDigest = 9;
+	optional string fileName = 10;
 }
 
 message MediaDigestsResponse {
@@ -511,12 +514,12 @@ message MediaDigestsResponse {
 }
 
 message TEEMediaInfo {
-	string mimetype = 1;
-	bytes data = 2;
-	bytes mediaDigest = 3;
-	bytes fileSHA256 = 4;
-	string directPath = 5;
-	string fileName = 6;
+	optional string mimetype = 1;
+	optional bytes data = 2;
+	optional bytes mediaDigest = 3;
+	optional bytes fileSHA256 = 4;
+	optional string directPath = 5;
+	optional string fileName = 6;
 }
 
 message TEEMessageAddon {
@@ -524,15 +527,16 @@ message TEEMessageAddon {
 		TeeChatReaction reaction = 4;
 	}
 
-	string targetMessageID = 1;
-	int64 timestampMS = 2;
-	string senderName = 3;
+	required string targetMessageID = 1;
+	optional int64 timestampMS = 2;
+	optional string senderName = 3;
 }
 
 message SummaryRequest {
 	repeated TEEMessage messages = 1;
-	bool addAttribution = 2;
-	map<string, ConfigOverrideValue> configOverrides = 3;
+	optional bool addAttribution = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 3;
 	repeated ConversationContext conversations = 4;
 }
 
@@ -543,12 +547,12 @@ message CheckIntegrityRequest {
 message ActionSuggestionsRequest {
 	repeated TEEMessage messages = 1;
 	repeated ClientAction actionsShown = 2;
-	string viewerName = 3;
-	string currentTime = 4;
+	optional string viewerName = 3;
+	optional string currentTime = 4;
 }
 
 message ActionSuggestionsResponse {
-	TEEResponseStatus status = 1;
+	optional TEEResponseStatus status = 1;
 	repeated ClientAction actions = 2;
 }
 
@@ -561,45 +565,45 @@ message ClientAction {
 }
 
 message AskMetaAIAction {
-	string prompt = 1;
-	string title = 2;
+	required string prompt = 1;
+	required string title = 2;
 }
 
 message CreateAPollAction {
-	string title = 1;
+	required string title = 1;
 	repeated string options = 2;
 }
 
 message SummaryResponse {
-	string text = 1;
-	TEEResponseStatus status = 2;
-	WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 3;
+	optional string text = 1;
+	optional TEEResponseStatus status = 2;
+	optional WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 3;
 }
 
 message CheckIntegrityResponse {
-	string text = 1;
-	TEEResponseStatus status = 2;
+	optional string text = 1;
+	optional TEEResponseStatus status = 2;
 }
 
 message AIConfigOverrides {
-	string useCase = 1;
-	bool callQp = 2;
-	bool enableWebSearch = 3;
+	optional string useCase = 1;
+	optional bool callQp = 2;
+	optional bool enableWebSearch = 3;
 }
 
 message AIAgentsChatRequest {
-	string message = 1;
-	PSIConversationContext conversationContext = 2;
-	PSIToolQueryData toolResponse = 3;
-	bytes psiChatRequestMetadata = 4;
-	AIAgentsChatDestination previousTurnDestination = 5;
-	bool enableSuggestedPrompts = 6;
-	AIConfigOverrides configOverrides = 7;
+	optional string message = 1;
+	optional PSIConversationContext conversationContext = 2;
+	optional PSIToolQueryData toolResponse = 3;
+	optional bytes psiChatRequestMetadata = 4;
+	optional AIAgentsChatDestination previousTurnDestination = 5;
+	optional bool enableSuggestedPrompts = 6;
+	optional AIConfigOverrides configOverrides = 7;
 }
 
 message ChatMessage {
-	ChatRole role = 1;
-	string content = 2;
+	optional ChatRole role = 1;
+	optional string content = 2;
 }
 
 message PSIToolQueryData {
@@ -615,56 +619,58 @@ message PSIToolRequest {
 }
 
 message PSIMetadata {
-	PSIToolRequest toolRequest = 1;
-	AIAgentsChatDestination nextTurnDestination = 2;
-	bool skipReplayPrompt = 3;
+	optional PSIToolRequest toolRequest = 1;
+	optional AIAgentsChatDestination nextTurnDestination = 2;
+	optional bool skipReplayPrompt = 3;
 	repeated SuggestedPrompt suggestedPrompts = 4;
 }
 
 message SuggestedPrompt {
-	string prompt = 1;
-	SuggestedPromptAction category = 2;
+	optional string prompt = 1;
+	optional SuggestedPromptAction category = 2;
 }
 
 message AIAgentsChatResponse {
-	string response = 1;
-	PSIMetadata psiMetadata = 2;
-	TEEResponseStatus status = 3;
-	bytes psiChatResponseMetadata = 4;
-	WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 5;
+	optional string response = 1;
+	optional PSIMetadata psiMetadata = 2;
+	optional TEEResponseStatus status = 3;
+	optional bytes psiChatResponseMetadata = 4;
+	optional WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 5;
 }
 
 message WriteWithAIRequest {
-	string text = 1;
-	string tone = 2;
-	int32 numSuggestions = 3;
-	TEEMessage quotedMessage = 4;
-	ConversationContext conversationContext = 5;
-	map<string, ConfigOverrideValue> configOverrides = 6;
+	required string text = 1;
+	required string tone = 2;
+	optional int32 numSuggestions = 3;
+	optional TEEMessage quotedMessage = 4;
+	optional ConversationContext conversationContext = 5;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 6;
 }
 
 message WriteWithAIResponse {
 	repeated string suggestions = 1;
-	TEEResponseStatus status = 2;
+	optional TEEResponseStatus status = 2;
 }
 
 message TestResponse {
-	string response = 1;
-	TEEResponseStatus status = 2;
+	optional string response = 1;
+	optional TEEResponseStatus status = 2;
 }
 
 message TestRequest {
-	string message = 1;
-	int32 maxTokens = 2;
-	map<string, ConfigOverrideValue> configOverrides = 3;
+	optional string message = 1;
+	optional int32 maxTokens = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 3;
 }
 
 message VoiceSessionRequest {
-	bytes requestBytes = 1;
+	optional bytes requestBytes = 1;
 }
 
 message VoiceSessionResponse {
-	bytes responseBytes = 1;
+	optional bytes responseBytes = 1;
 }
 
 message TeeLabRequest {
@@ -675,16 +681,16 @@ message TeeLabRequest {
 }
 
 message AggregationRequest {
-	AggregationData aggregationData = 1;
+	optional AggregationData aggregationData = 1;
 }
 
 message AggregationData {
-	bytes key = 1;
-	int32 value = 2;
+	optional bytes key = 1;
+	optional int32 value = 2;
 }
 
 message GenericRequest {
-	bytes requestData = 1;
+	optional bytes requestData = 1;
 }
 
 message TeeLabResponse {
@@ -694,52 +700,53 @@ message TeeLabResponse {
 }
 
 message GenericResponse {
-	string responseData = 1;
+	optional string responseData = 1;
 }
 
 message TeeChatRequest {
-	TEEMessage message = 1;
-	ConversationContext conversationHistory = 2;
-	TeeChatContext additionalContext = 3;
-	map<string, ConfigOverrideValue> configOverrides = 4;
-	AIPersonaMetadata aiPersonaMetadata = 5;
+	optional TEEMessage message = 1;
+	optional ConversationContext conversationHistory = 2;
+	optional TeeChatContext additionalContext = 3;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 4;
+	optional AIPersonaMetadata aiPersonaMetadata = 5;
 	repeated TEEClientToolSpec clientToolSpecs = 6;
 	repeated TEEClientSkill clientSkills = 7;
 	repeated TEEClientToolResponse clientToolResponses = 8;
-	PersonalizationInfo personalizationInfo = 9;
-	TEEPrefixCacheContext prefixCacheContext = 18;
-	bytes agentStateRootKey = 20;
+	optional PersonalizationInfo personalizationInfo = 9;
+	optional TEEPrefixCacheContext prefixCacheContext = 18;
+	optional bytes agentStateRootKey = 20;
 }
 
 message PersonalizationInfo {
-	bytes identityToken = 1;
-	bool useTomm = 2;
+	optional bytes identityToken = 1;
+	optional bool useTomm = 2;
 }
 
 message ConversationContext {
-	ConversationType type = 1;
-	string conversationName = 2;
+	optional ConversationType type = 1;
+	optional string conversationName = 2;
 	repeated TEEMessage messages = 3;
-	bool isAgentConversation = 4;
-	string chatJID = 5;
-	TEEChatInfo chatInfo = 6;
+	optional bool isAgentConversation = 4;
+	optional string chatJID = 5;
+	optional TEEChatInfo chatInfo = 6;
 }
 
 message TEEChatParticipantInfo {
-	string name = 1;
-	string userID = 2;
-	bool isAdmin = 3;
+	optional string name = 1;
+	optional string userID = 2;
+	optional bool isAdmin = 3;
 }
 
 message TEEChatInfo {
-	string description = 1;
+	optional string description = 1;
 	repeated TEEChatParticipantInfo participants = 2;
-	uint32 participantCount = 3;
+	optional uint32 participantCount = 3;
 }
 
 message TeeChatContext {
 	repeated ConversationContext conversationContext = 1;
-	string anchorMessageID = 2;
+	optional string anchorMessageID = 2;
 }
 
 message ConfigOverrideValue {
@@ -752,55 +759,58 @@ message ConfigOverrideValue {
 }
 
 message TeeChatReaction {
-	string reaction = 1;
-	string targetMessageID = 2;
+	optional string reaction = 1;
+	optional string targetMessageID = 2;
 }
 
 message TeeChatResponse {
-	string response = 1;
-	WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 2;
-	map<string, ConfigOverrideValue> configOverrides = 3;
-	TeeClientToolRequest clientToolRequest = 4;
+	optional string response = 1;
+	optional WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 3;
+	optional TeeClientToolRequest clientToolRequest = 4;
 	repeated TeeClientToolRequest clientToolRequests = 10;
-	string messageID = 5;
-	TeeChatReaction reaction = 6;
+	optional string messageID = 5;
+	optional TeeChatReaction reaction = 6;
 	repeated TEEMessageAddon messageAddOns = 7;
 	repeated TEEToolCallInfo toolCalls = 8;
 	repeated TEEClientSkill skillUpdates = 9;
 }
 
 message TeeClientToolRequest {
-	PSIToolRequest psiRequest = 1;
-	string toolName = 2;
-	string toolCallID = 3;
-	string argumentsJSON = 4;
+	optional PSIToolRequest psiRequest = 1;
+	optional string toolName = 2;
+	optional string toolCallID = 3;
+	optional string argumentsJSON = 4;
 }
 
 message TEEClientToolSpec {
-	string name = 1;
-	string description = 2;
-	string argsSchemaJSON = 3;
+	optional string name = 1;
+	optional string description = 2;
+	optional string argsSchemaJSON = 3;
 }
 
 message TEEClientSkill {
-	string name = 1;
-	string content = 2;
-	string version = 3;
+	optional string name = 1;
+	optional string content = 2;
+	optional string version = 3;
 }
 
 message AISuggestedPromptsRequest {
 	repeated ConversationContext conversations = 1;
-	map<string, ConfigOverrideValue> configOverrides = 2;
-	string quotedMessageID = 3;
-	ConversationContext conversationHistory = 4;
-	TeeChatContext additionalContext = 5;
-	string senderName = 6;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 2;
+	optional string quotedMessageID = 3;
+	optional ConversationContext conversationHistory = 4;
+	optional TeeChatContext additionalContext = 5;
+	optional string senderName = 6;
 }
 
 message AISuggestedPromptsResponse {
 	repeated SuggestedPrompt suggestedPrompts = 1;
-	WAWebProtobufsAICommon.AIRichResponseUnifiedResponse additionalResponse = 2;
-	map<string, ConfigOverrideValue> configOverrides = 3;
+	optional WAWebProtobufsAICommon.AIRichResponseUnifiedResponse additionalResponse = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 3;
 }
 
 message ViolationState {
@@ -808,154 +818,156 @@ message ViolationState {
 }
 
 message ViolationRecord {
-	int64 violationTSMS = 1;
-	ViolationStatus status = 2;
+	optional int64 violationTSMS = 1;
+	optional ViolationStatus status = 2;
 }
 
 message ViolationSignal {
-	ViolationStatus status = 1;
+	required ViolationStatus status = 1;
 }
 
 message ChatParticipationRequest {
-	TeeChatRequest teeChatRequest = 1;
-	AIPersonaMetadata aiPersonaMetadata = 2;
-	string chatJID = 3;
-	string senderJID = 4;
-	bytes messageSecret = 5;
-	bytes deviceIdentityToken = 6;
-	uint32 senderDeviceID = 7;
-	uint32 expiration = 8;
-	WAWebProtobufsE2E.DisappearingMode disappearingMode = 9;
-	string threadKey = 10;
-	WAWebProtobufsAICommon.AIThreadInfo aiThreadInfo = 11;
-	uint32 afterReadDuration = 12;
-	string responseStanzaIDOverride = 13;
-	bytes teeClientRoutingSecret = 14;
-	string meLocalizedString = 15;
-	TEELabyrinthContext labyrinthContext = 16;
+	optional TeeChatRequest teeChatRequest = 1;
+	optional AIPersonaMetadata aiPersonaMetadata = 2;
+	optional string chatJID = 3;
+	optional string senderJID = 4;
+	optional bytes messageSecret = 5;
+	optional bytes deviceIdentityToken = 6;
+	optional uint32 senderDeviceID = 7;
+	optional uint32 expiration = 8;
+	optional WAWebProtobufsE2E.DisappearingMode disappearingMode = 9;
+	optional string threadKey = 10;
+	optional WAWebProtobufsAICommon.AIThreadInfo aiThreadInfo = 11;
+	optional uint32 afterReadDuration = 12;
+	optional string responseStanzaIDOverride = 13;
+	optional bytes teeClientRoutingSecret = 14;
+	optional string meLocalizedString = 15;
+	optional TEELabyrinthContext labyrinthContext = 16;
 }
 
 message GaiaRequest {
-	ChatParticipationRequest chatParticipationRequest = 1;
-	GaiaRequestV1 gaiaRequestV1 = 2;
+	optional ChatParticipationRequest chatParticipationRequest = 1;
+	optional GaiaRequestV1 gaiaRequestV1 = 2;
 }
 
 message GaiaRequestV1 {
-	string chatJID = 1;
+	optional string chatJID = 1;
 	repeated WAMessage messages = 2;
-	WAConversation conversation = 3;
+	optional WAConversation conversation = 3;
 	repeated WAConversation additionalConversations = 4;
-	bytes deviceIdentityToken = 5;
-	map<string, ConfigOverrideValue> configOverrides = 6;
-	AIPersonaMetadata aiPersonaMetadata = 7;
+	optional bytes deviceIdentityToken = 5;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 6;
+	optional AIPersonaMetadata aiPersonaMetadata = 7;
 	repeated TEEClientToolSpec clientToolSpecs = 8;
 	repeated TEEClientSkill clientSkills = 9;
 	repeated TEEClientToolResponse clientToolResponses = 10;
-	PersonalizationInfo personalizationInfo = 11;
-	TEELabyrinthContext labyrinthContext = 12;
-	string responseStanzaIDOverride = 13;
-	bytes teeClientRoutingSecret = 14;
-	string meLocalizedString = 15;
-	string anchorMessageID = 16;
-	bytes messageSecret = 17;
+	optional PersonalizationInfo personalizationInfo = 11;
+	optional TEELabyrinthContext labyrinthContext = 12;
+	optional string responseStanzaIDOverride = 13;
+	optional bytes teeClientRoutingSecret = 14;
+	optional string meLocalizedString = 15;
+	optional string anchorMessageID = 16;
+	optional bytes messageSecret = 17;
 }
 
 message WAMessage {
-	bytes webMessageInfo = 1;
-	WAMessageAdditionalInfo additionalInfo = 2;
+	optional bytes webMessageInfo = 1;
+	optional WAMessageAdditionalInfo additionalInfo = 2;
 }
 
 message WAConversation {
-	ConversationType type = 1;
-	string conversationName = 2;
-	bool isAgentConversation = 3;
-	string chatJID = 4;
-	TEEChatInfo chatInfo = 5;
+	optional ConversationType type = 1;
+	optional string conversationName = 2;
+	optional bool isAgentConversation = 3;
+	optional string chatJID = 4;
+	optional TEEChatInfo chatInfo = 5;
 	repeated WAMessage messages = 6;
 }
 
 message GroupParticipationRequest {
-	GroupParticipationInferenceRequest inferenceRequest = 1;
-	string groupJID = 2;
-	string senderJID = 3;
-	bytes messageSecret = 4;
-	bytes deviceIdentityToken = 5;
-	uint32 senderDeviceID = 6;
-	uint32 expiration = 25;
-	WAWebProtobufsE2E.DisappearingMode disappearingMode = 32;
+	optional GroupParticipationInferenceRequest inferenceRequest = 1;
+	optional string groupJID = 2;
+	optional string senderJID = 3;
+	optional bytes messageSecret = 4;
+	optional bytes deviceIdentityToken = 5;
+	optional uint32 senderDeviceID = 6;
+	optional uint32 expiration = 25;
+	optional WAWebProtobufsE2E.DisappearingMode disappearingMode = 32;
 }
 
 message AIPersonaMetadata {
-	string botFbid = 1;
-	string personaID = 2;
-	string displayName = 3;
-	string descriptionText = 4;
+	optional string botFbid = 1;
+	optional string personaID = 2;
+	optional string displayName = 3;
+	optional string descriptionText = 4;
 }
 
 message GroupParticipationInferenceRequest {
-	TEEMessage message = 1;
-	ConversationContext conversationHistory = 2;
-	map<string, ConfigOverrideValue> configOverrides = 3;
-	AIPersonaMetadata aiPersonaMetadata = 4;
-	TeeChatRequest teeChatRequest = 5;
+	optional TEEMessage message = 1;
+	optional ConversationContext conversationHistory = 2;
+	// TODO switch to proto3 and enable this
+	//optional map<string, ConfigOverrideValue> config_overrides = 3;
+	optional AIPersonaMetadata aiPersonaMetadata = 4;
+	optional TeeChatRequest teeChatRequest = 5;
 }
 
 message GroupParticipationReactionResponse {
-	string reaction = 1;
-	string targetMessageID = 2;
+	optional string reaction = 1;
+	optional string targetMessageID = 2;
 }
 
 message GroupParticipationInferenceResponse {
-	string response = 1;
-	WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 2;
-	GroupParticipationResponse groupParticipationResponse = 3;
+	optional string response = 1;
+	optional WAWebProtobufsAICommon.AIRichResponseUnifiedResponse unifiedResponse = 2;
+	optional GroupParticipationResponse groupParticipationResponse = 3;
 	repeated GroupParticipationReactionResponse reaction = 4;
-	TeeChatResponse teeChatResponse = 5;
+	optional TeeChatResponse teeChatResponse = 5;
 }
 
 message AletheiaRequest {
 	repeated AletheiaUserRequest userRequests = 1;
-	bool mockSoteriaLookup = 2;
-	int32 loadTestQps = 3;
-	int32 loadTestRunningPeriodInSec = 4;
+	optional bool mockSoteriaLookup = 2;
+	optional int32 loadTestQps = 3;
+	optional int32 loadTestRunningPeriodInSec = 4;
 }
 
 message AletheiaUserRequest {
-	string requestID = 1;
-	string userID = 2;
-	bytes cikPub = 3;
+	optional string requestID = 1;
+	optional string userID = 2;
+	optional bytes cikPub = 3;
 }
 
 message TEERoutingRT2DispatchPayload {
-	string teeIkID = 1;
-	bytes pkmsg = 2;
-	string messageID = 3;
-	string senderJID = 4;
-	uint32 senderDeviceID = 5;
-	string chatJID = 6;
-	string botFbid = 7;
-	int32 encCount = 8;
-	string threadKey = 9;
+	optional string teeIkID = 1;
+	optional bytes pkmsg = 2;
+	optional string messageID = 3;
+	optional string senderJID = 4;
+	optional uint32 senderDeviceID = 5;
+	optional string chatJID = 6;
+	optional string botFbid = 7;
+	optional int32 encCount = 8;
+	optional string threadKey = 9;
 }
 
 message IdentityToken {
-	string senderJID = 1;
-	bytes deviceIdentityToken = 2;
-	uint32 senderDeviceID = 3;
+	optional string senderJID = 1;
+	optional bytes deviceIdentityToken = 2;
+	optional uint32 senderDeviceID = 3;
 }
 
 message TEEFetchPrekeyBundleRequest {
-	IdentityToken identityToken = 1;
-	string identifier = 2;
+	optional IdentityToken identityToken = 1;
+	optional string identifier = 2;
 }
 
 message TEEFetchPrekeyBundleResponse {
-	bytes identityKey = 1;
-	bytes signedPrekeyPublic = 2;
-	bytes signedPrekeySignature = 3;
-	uint32 signedPrekeyID = 4;
-	uint32 registrationID = 5;
-	uint32 deviceID = 6;
-	string identifier = 7;
-	TEEResponseStatus status = 8;
+	optional bytes identityKey = 1;
+	optional bytes signedPrekeyPublic = 2;
+	optional bytes signedPrekeySignature = 3;
+	optional uint32 signedPrekeyID = 4;
+	optional uint32 registrationID = 5;
+	optional uint32 deviceID = 6;
+	optional string identifier = 7;
+	optional TEEResponseStatus status = 8;
 }
