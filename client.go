@@ -144,6 +144,7 @@ type Client struct {
 	lastTCTokenSenderTSCleanup time.Time
 	tcTokenDBPruneLock         sync.Mutex
 	lastTCTokenDBPrune         time.Time
+	newChatGuard               *newChatGuard
 
 	privacySettingsCache atomic.Value
 
@@ -1031,6 +1032,7 @@ func (cli *Client) sendNode(ctx context.Context, node waBinary.Node) error {
 }
 
 func (cli *Client) dispatchEvent(evt any) (handlerFailed bool) {
+	cli.newChatGuard.observe(evt)
 	cli.eventHandlersLock.RLock()
 	defer func() {
 		cli.eventHandlersLock.RUnlock()
