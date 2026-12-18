@@ -72,13 +72,16 @@ func (cli *Client) uploadWAM(ctx context.Context, buffer []byte, unixTime int64)
 	}
 	_, err := cli.sendIQ(ctx, wamUploadQuery(buffer, unixTime))
 	var iqErr *IQError
-	if errors.As(err, &iqErr) {
+	switch {
+	case err == nil:
+		cli.Log.Infof("wam: w:stats accepted (%d bytes)", len(buffer))
+		return nil
+	case errors.As(err, &iqErr):
+		cli.Log.Warnf("wam: w:stats refused: %d %s", iqErr.Code, iqErr.Text)
 		return &wam.UploadError{Code: iqErr.Code, Text: iqErr.Text}
 	}
-	if err != nil {
-		return &wam.UploadError{Code: 503, Text: err.Error()}
-	}
-	return nil
+	cli.Log.Warnf("wam: w:stats failed: %v", err)
+	return &wam.UploadError{Code: 503, Text: err.Error()}
 }
 
 func (cli *Client) wamCommit(ev func() (wam.Event, bool)) {
