@@ -275,3 +275,29 @@ func TestBuilders(t *testing.T) {
 		t.Fatal("tipo não mapeado não pode virar evento com tipo errado")
 	}
 }
+
+type slowSeq struct{ release chan struct{} }
+
+func (s slowSeq) Next() (uint16, error) { <-s.release; return 7, nil }
+
+func TestSlowSequenceDoesNotBlockCommit(t *testing.T) {
+	h := &harness{now: time.Unix(1_800_000_000, 0)}
+	rel := make(chan struct{})
+	r, _ := New(Config{Sequence: slowSeq{rel}, Upload: h.upload, Now: h.Now, Rand: func() float64 { return 0 }, Buffering: time.Hour})
+	r.Commit(ev(476, 1))
+	done := make(chan struct{})
+	go func() { r.process(context.Background(), true); close(done) }()
+	time.Sleep(50 * time.Millisecond) // process está esperando a sequência
+	committed := make(chan struct{})
+	go func() { r.Commit(ev(478, 1)); close(committed) }()
+	select {
+	case <-committed:
+	case <-time.After(time.Second):
+		t.Fatal("Commit ficou preso esperando a sequência do banco")
+	}
+	close(rel)
+	<-done
+	if d := decode(t, h.uploads[0].buf); d.Seq != 7 {
+		t.Fatalf("sequência escolhida na hora do envio: %d", d.Seq)
+	}
+}

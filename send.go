@@ -1172,6 +1172,7 @@ func (cli *Client) prepareMessageNode(
 	timings *MessageDebugTimings,
 	extraParams nodeExtraParams,
 ) (*waBinary.Node, []types.JID, error) {
+	ctx = wamWithChat(ctx, to)
 	start := time.Now()
 	allDevices, err := cli.GetUserDevices(ctx, participants)
 	timings.GetDevices = time.Since(start)
@@ -1432,7 +1433,7 @@ func (cli *Client) encryptMessageForDevice(
 	maps.Copy(encAttrs, extraAttrs)
 
 	includeDeviceIdentity := encAttrs["type"] == "pkmsg" && cli.MessengerConfig == nil
-	cli.wamSent(to, encAttrs, nil)
+	cli.wamSent(ctx, to, encAttrs, nil)
 	return &waBinary.Node{
 		Tag:     "enc",
 		Attrs:   encAttrs,

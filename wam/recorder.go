@@ -163,19 +163,15 @@ func (r *Recorder) Close(ctx context.Context) {
 	r.mu.Unlock()
 }
 
-func (r *Recorder) newBuffer() error {
-	seq, err := r.cfg.Sequence.Next()
-	if err != nil {
-		return err
-	}
-	r.enc = NewEncoder(Regular, seq)
+// newBuffer starts a buffer; its sequence number is set at upload time, so no storage call happens under r.mu.
+func (r *Recorder) newBuffer() {
+	r.enc = NewEncoder(Regular, 0)
 	r.prev = map[uint16]any{}
 	r.dirty = make(map[uint16]any, len(r.globals)+1)
 	for k, v := range r.globals {
 		r.dirty[k] = v
 	}
 	r.events = 0
-	return nil
 }
 
 func (r *Recorder) writeDirty() {
@@ -212,17 +208,13 @@ func (r *Recorder) process(ctx context.Context, force bool) {
 	r.timer = nil
 	batch := r.pending
 	r.pending = nil
-	var out [][]byte
+	var out []*Encoder
 	for _, q := range batch {
 		if r.enc == nil || r.enc.Len() > MaxBufferSize {
 			if r.enc != nil && r.events > 0 {
-				out = append(out, r.enc.Bytes())
+				out = append(out, r.enc)
 			}
-			if err := r.newBuffer(); err != nil {
-				r.cfg.Logf("wam: sequence: %v", err)
-				r.enc = nil
-				continue
-			}
+			r.newBuffer()
 		}
 		r.dirty[GlobalEventTime] = q.time
 		r.writeDirty()
@@ -231,12 +223,22 @@ func (r *Recorder) process(ctx context.Context, force bool) {
 	}
 	now := r.cfg.Now()
 	if r.enc != nil && r.events > 0 && (force || r.enc.Len() > MaxBufferSize || !r.rotated || !now.Before(r.lastRot.Add(r.cfg.Rotate))) {
-		out = append(out, r.enc.Bytes())
+		out = append(out, r.enc)
 		r.enc = nil
 	}
-	send := append(r.unsent, out...)
+	kept := r.unsent
 	r.unsent = nil
 	r.mu.Unlock()
+	send := kept
+	for _, enc := range out {
+		seq, err := r.cfg.Sequence.Next()
+		if err != nil {
+			r.cfg.Logf("wam: sequence: %v (buffer dropped)", err)
+			continue
+		}
+		enc.SetSequence(seq)
+		send = append(send, enc.Bytes())
+	}
 	if len(send) > 0 {
 		r.uploadAll(ctx, send)
 	}

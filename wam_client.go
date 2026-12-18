@@ -123,7 +123,14 @@ func wamDevice(own, jid types.JID) int {
 }
 
 // wamSent records one ciphertext produced for a recipient device (called by encryptMessageForDevice).
-func (cli *Client) wamSent(to types.JID, encAttrs waBinary.Attrs, err error) {
+type wamChatKey struct{}
+
+// wamWithChat remembers the chat a message goes to, so the ciphertexts made for it are reported with the right destination.
+func wamWithChat(ctx context.Context, chat types.JID) context.Context {
+	return context.WithValue(ctx, wamChatKey{}, chat)
+}
+
+func (cli *Client) wamSent(ctx context.Context, to types.JID, encAttrs waBinary.Attrs, err error) {
 	cli.wamCommit(func() (wam.Event, bool) {
 		typ, _ := encAttrs["type"].(string)
 		ct, ok := wam.CiphertextType(typ)
@@ -138,7 +145,7 @@ func (cli *Client) wamSent(to types.JID, encAttrs waBinary.Attrs, err error) {
 		}
 		p := wam.SendParams{
 			CiphertextType: ct,
-			Destination:    wam.DestinationIndividual,
+			Destination:    wamSendDestination(ctx),
 			ReceiverDevice: wamDevice(cli.getOwnID(), to),
 			IsLid:          to.Server == types.HiddenUserServer,
 			RetryCount:     retry,
@@ -189,4 +196,11 @@ func wamUploadQuery(buffer []byte, unixTime int64) infoQuery {
 			Content: buffer,
 		}},
 	}
+}
+
+func wamSendDestination(ctx context.Context) int {
+	if chat, ok := ctx.Value(wamChatKey{}).(types.JID); ok {
+		return wamDestination(chat)
+	}
+	return wam.DestinationIndividual
 }

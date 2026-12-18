@@ -45,6 +45,9 @@ func NewEncoder(ch Channel, seq uint16) *Encoder {
 	return e
 }
 
+// SetSequence rewrites the sequence number in the header. The recorder picks it right before upload, outside its lock.
+func (e *Encoder) SetSequence(seq uint16) { binary.LittleEndian.PutUint16(e.buf[5:7], seq) }
+
 // Len is the current size of the buffer in bytes.
 func (e *Encoder) Len() int { return len(e.buf) }
 

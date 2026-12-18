@@ -33,7 +33,7 @@ func TestWAMUploadQueryShape(t *testing.T) {
 
 func TestWAMDisabledByDefault(t *testing.T) {
 	cli := &Client{}
-	cli.wamSent(types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "msg"}, nil)
+	cli.wamSent(context.Background(), types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "msg"}, nil)
 	if cli.wam.rec.Load() != nil {
 		t.Fatal("telemetria ligada sem EnableWAM")
 	}
@@ -58,8 +58,8 @@ func TestWAMEventsReachUploader(t *testing.T) {
 		t.Fatal(err)
 	}
 	cli.wam.rec.Store(rec)
-	cli.wamSent(types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "pkmsg", "v": "2"}, nil)
-	cli.wamSent(types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "msg", "mediatype": "tipo_raro"}, nil) // não mapeado: não vira evento
+	cli.wamSent(context.Background(), types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "pkmsg", "v": "2"}, nil)
+	cli.wamSent(context.Background(), types.NewJID("5511999999999", types.DefaultUserServer), waBinary.Attrs{"type": "msg", "mediatype": "tipo_raro"}, nil) // não mapeado: não vira evento
 	rec.Flush(context.Background())
 	select {
 	case b := <-got:
@@ -101,5 +101,18 @@ func TestWAMDestinationAndDevice(t *testing.T) {
 	}
 	if wamDevice(own, types.NewJID("5522", types.DefaultUserServer)) != wam.DeviceOtherPrimary {
 		t.Error("celular de outra pessoa")
+	}
+}
+
+func TestWAMSendDestinationFromChat(t *testing.T) {
+	if wamSendDestination(context.Background()) != wam.DestinationIndividual {
+		t.Error("sem chat: individual")
+	}
+	g := types.NewJID("123-456", types.GroupServer)
+	if wamSendDestination(wamWithChat(context.Background(), g)) != wam.DestinationGroup {
+		t.Error("grupo")
+	}
+	if wamSendDestination(wamWithChat(context.Background(), types.StatusBroadcastJID)) != wam.DestinationStatus {
+		t.Error("status")
 	}
 }
