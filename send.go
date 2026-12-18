@@ -1432,6 +1432,7 @@ func (cli *Client) encryptMessageForDevice(
 	maps.Copy(encAttrs, extraAttrs)
 
 	includeDeviceIdentity := encAttrs["type"] == "pkmsg" && cli.MessengerConfig == nil
+	cli.wamSent(to, encAttrs, nil)
 	return &waBinary.Node{
 		Tag:     "enc",
 		Attrs:   encAttrs,

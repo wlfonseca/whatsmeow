@@ -88,6 +88,7 @@ type Client struct {
 	EnableDecryptedEventBuffer bool
 	lastDecryptedBufferClear   time.Time
 	unifiedSessionLock         sync.Mutex
+	wam                        wamState
 	lastUnifiedSessionSend     time.Time
 	UnifiedSessionInterval     time.Duration
 

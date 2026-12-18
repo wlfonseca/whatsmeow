@@ -410,6 +410,7 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 			return
 		} else if err != nil {
 			cli.Log.Warnf("Error decrypting message %s from %s: %v", info.ID, info.SourceString(), err)
+			cli.wamReceived(info, &child, ag.OptionalInt("count"), err)
 			if ctx.Err() != nil || errors.Is(err, context.Canceled) || errors.Is(err, ErrEventBufferDB) {
 				return
 			}
@@ -444,6 +445,7 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 			return
 		}
 		retryCount := ag.OptionalInt("count")
+		cli.wamReceived(info, &child, retryCount, nil)
 		cli.cancelDelayedRequestFromPhone(info.ID)
 
 		var msg waE2E.Message
