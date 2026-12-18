@@ -1381,111 +1381,115 @@ const (
 	BotCapabilityMetadata_RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING            BotCapabilityMetadata_BotCapabilityType = 97
 	BotCapabilityMetadata_AI_MUSE_WALLET_SETUP_UR_ENABLED                          BotCapabilityMetadata_BotCapabilityType = 98
 	BotCapabilityMetadata_AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED                    BotCapabilityMetadata_BotCapabilityType = 99
+	BotCapabilityMetadata_AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED                 BotCapabilityMetadata_BotCapabilityType = 100
+	BotCapabilityMetadata_HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED                BotCapabilityMetadata_BotCapabilityType = 101
 )
 
 // Enum value maps for BotCapabilityMetadata_BotCapabilityType.
 var (
 	BotCapabilityMetadata_BotCapabilityType_name = map[int32]string{
-		0:  "UNKNOWN",
-		1:  "PROGRESS_INDICATOR",
-		2:  "RICH_RESPONSE_HEADING",
-		3:  "RICH_RESPONSE_NESTED_LIST",
-		4:  "AI_MEMORY",
-		5:  "RICH_RESPONSE_THREAD_SURFING",
-		6:  "RICH_RESPONSE_TABLE",
-		7:  "RICH_RESPONSE_CODE",
-		8:  "RICH_RESPONSE_STRUCTURED_RESPONSE",
-		9:  "RICH_RESPONSE_INLINE_IMAGE",
-		10: "WA_IG_1P_PLUGIN_RANKING_CONTROL",
-		11: "WA_IG_1P_PLUGIN_RANKING_UPDATE_1",
-		12: "WA_IG_1P_PLUGIN_RANKING_UPDATE_2",
-		13: "WA_IG_1P_PLUGIN_RANKING_UPDATE_3",
-		14: "WA_IG_1P_PLUGIN_RANKING_UPDATE_4",
-		15: "WA_IG_1P_PLUGIN_RANKING_UPDATE_5",
-		16: "WA_IG_1P_PLUGIN_RANKING_UPDATE_6",
-		17: "WA_IG_1P_PLUGIN_RANKING_UPDATE_7",
-		18: "WA_IG_1P_PLUGIN_RANKING_UPDATE_8",
-		19: "WA_IG_1P_PLUGIN_RANKING_UPDATE_9",
-		20: "WA_IG_1P_PLUGIN_RANKING_UPDATE_10",
-		21: "RICH_RESPONSE_SUB_HEADING",
-		22: "RICH_RESPONSE_GRID_IMAGE",
-		23: "AI_STUDIO_UGC_MEMORY",
-		24: "RICH_RESPONSE_LATEX",
-		25: "RICH_RESPONSE_MAPS",
-		26: "RICH_RESPONSE_INLINE_REELS",
-		27: "AGENTIC_PLANNING",
-		28: "ACCOUNT_LINKING",
-		29: "STREAMING_DISAGGREGATION",
-		30: "RICH_RESPONSE_GRID_IMAGE_3P",
-		31: "RICH_RESPONSE_LATEX_INLINE",
-		32: "QUERY_PLAN",
-		33: "PROACTIVE_MESSAGE",
-		34: "RICH_RESPONSE_UNIFIED_RESPONSE",
-		35: "PROMOTION_MESSAGE",
-		36: "SIMPLIFIED_PROFILE_PAGE",
-		37: "RICH_RESPONSE_SOURCES_IN_MESSAGE",
-		38: "RICH_RESPONSE_SIDE_BY_SIDE_SURVEY",
-		39: "RICH_RESPONSE_UNIFIED_TEXT_COMPONENT",
-		40: "AI_SHARED_MEMORY",
-		41: "RICH_RESPONSE_UNIFIED_SOURCES",
-		42: "RICH_RESPONSE_UNIFIED_DOMAIN_CITATIONS",
-		43: "RICH_RESPONSE_UR_INLINE_REELS_ENABLED",
-		44: "RICH_RESPONSE_UR_MEDIA_GRID_ENABLED",
-		45: "RICH_RESPONSE_UR_TIMESTAMP_PLACEHOLDER",
-		46: "RICH_RESPONSE_IN_APP_SURVEY",
-		47: "AI_RESPONSE_MODEL_BRANDING",
-		48: "SESSION_TRANSPARENCY_SYSTEM_MESSAGE",
-		49: "RICH_RESPONSE_UR_REASONING",
-		50: "RICH_RESPONSE_UR_ZEITGEIST_CITATIONS",
-		51: "RICH_RESPONSE_UR_ZEITGEIST_CAROUSEL",
-		52: "AI_IMAGINE_LOADING_INDICATOR",
-		53: "RICH_RESPONSE_UR_IMAGINE",
-		54: "AI_IMAGINE_UR_TO_NATIVE_LOADING_INDICATOR",
-		55: "RICH_RESPONSE_UR_BLOKS_ENABLED",
-		56: "RICH_RESPONSE_INLINE_LINKS_ENABLED",
-		57: "RICH_RESPONSE_UR_IMAGINE_VIDEO",
-		58: "JSON_PATCH_STREAMING",
-		59: "AI_TAB_FORCE_CLIPPY",
-		60: "UNIFIED_RESPONSE_EMBEDDED_SCREENS",
-		61: "AI_SUBSCRIPTION_ENABLED",
-		62: "UNIFIED_RESPONSE_AI_CONTENT_SEARCH_ENABLED",
-		63: "UNIFIED_RESPONSE_MARKDOWN_LINKS_ENABLED",
-		64: "AI_RICH_RESPONSE_MAPS_V2_ENABLED",
-		65: "AI_SUBSCRIPTION_METERING_ENABLED",
-		66: "RICH_RESPONSE_SPORTS_WIDGET_ENABLED",
-		67: "AI_RICH_RESPONSE_ARTIFACTS_ENABLED",
-		68: "AI_RICH_RESPONSE_EMAIL_CALENDAR_ENABLED",
-		69: "AI_RICH_RESPONSE_REMINDERS_ENABLED",
-		70: "AI_STOP_GENERATION_ENABLED",
-		71: "AI_RICH_RESPONSE_3P_LINKING_CARD_ENABLED",
-		72: "HATCH_NOTIFICATION_METADATA_EVENT_ENABLED",
-		73: "AI_SUGGESTED_REPLIES_ENABLED",
-		74: "RICH_RESPONSE_IN_APP_SURVEY_BLOKS",
-		75: "RICH_RESPONSE_IMAGE_SOURCE_ATTRIBUTION",
-		76: "HATCH_CONNECTOR_ACTION_CARD_ENABLED",
-		77: "HATCH_SECURE_CREDENTIAL_CARD_ENABLED",
-		78: "HATCH_BROWSER_TASK_CARD_ENABLED",
-		79: "HATCH_ARTIFACT_CARD_ENABLED",
-		80: "AI_STUDY_CENTER_ENABLED",
-		81: "AI_MUSE_JARVIS_SCHEMA_ENABLED",
-		82: "AI_STUDY_QUIZ_ENABLED",
-		83: "HATCH_CVM_ENABLED",
-		84: "RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED",
-		85: "AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED",
-		86: "AI_INTERJECTIONS_ENABLED",
-		87: "AI_RICH_RESPONSE_READ_ALOUD_ENABLED",
-		88: "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED",
-		89: "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH",
-		90: "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED",
-		91: "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED",
-		92: "HATCH_DEVICE_NODE_HOST",
-		93: "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED",
-		94: "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED",
-		95: "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED",
-		96: "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED",
-		97: "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING",
-		98: "AI_MUSE_WALLET_SETUP_UR_ENABLED",
-		99: "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED",
+		0:   "UNKNOWN",
+		1:   "PROGRESS_INDICATOR",
+		2:   "RICH_RESPONSE_HEADING",
+		3:   "RICH_RESPONSE_NESTED_LIST",
+		4:   "AI_MEMORY",
+		5:   "RICH_RESPONSE_THREAD_SURFING",
+		6:   "RICH_RESPONSE_TABLE",
+		7:   "RICH_RESPONSE_CODE",
+		8:   "RICH_RESPONSE_STRUCTURED_RESPONSE",
+		9:   "RICH_RESPONSE_INLINE_IMAGE",
+		10:  "WA_IG_1P_PLUGIN_RANKING_CONTROL",
+		11:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_1",
+		12:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_2",
+		13:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_3",
+		14:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_4",
+		15:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_5",
+		16:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_6",
+		17:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_7",
+		18:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_8",
+		19:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_9",
+		20:  "WA_IG_1P_PLUGIN_RANKING_UPDATE_10",
+		21:  "RICH_RESPONSE_SUB_HEADING",
+		22:  "RICH_RESPONSE_GRID_IMAGE",
+		23:  "AI_STUDIO_UGC_MEMORY",
+		24:  "RICH_RESPONSE_LATEX",
+		25:  "RICH_RESPONSE_MAPS",
+		26:  "RICH_RESPONSE_INLINE_REELS",
+		27:  "AGENTIC_PLANNING",
+		28:  "ACCOUNT_LINKING",
+		29:  "STREAMING_DISAGGREGATION",
+		30:  "RICH_RESPONSE_GRID_IMAGE_3P",
+		31:  "RICH_RESPONSE_LATEX_INLINE",
+		32:  "QUERY_PLAN",
+		33:  "PROACTIVE_MESSAGE",
+		34:  "RICH_RESPONSE_UNIFIED_RESPONSE",
+		35:  "PROMOTION_MESSAGE",
+		36:  "SIMPLIFIED_PROFILE_PAGE",
+		37:  "RICH_RESPONSE_SOURCES_IN_MESSAGE",
+		38:  "RICH_RESPONSE_SIDE_BY_SIDE_SURVEY",
+		39:  "RICH_RESPONSE_UNIFIED_TEXT_COMPONENT",
+		40:  "AI_SHARED_MEMORY",
+		41:  "RICH_RESPONSE_UNIFIED_SOURCES",
+		42:  "RICH_RESPONSE_UNIFIED_DOMAIN_CITATIONS",
+		43:  "RICH_RESPONSE_UR_INLINE_REELS_ENABLED",
+		44:  "RICH_RESPONSE_UR_MEDIA_GRID_ENABLED",
+		45:  "RICH_RESPONSE_UR_TIMESTAMP_PLACEHOLDER",
+		46:  "RICH_RESPONSE_IN_APP_SURVEY",
+		47:  "AI_RESPONSE_MODEL_BRANDING",
+		48:  "SESSION_TRANSPARENCY_SYSTEM_MESSAGE",
+		49:  "RICH_RESPONSE_UR_REASONING",
+		50:  "RICH_RESPONSE_UR_ZEITGEIST_CITATIONS",
+		51:  "RICH_RESPONSE_UR_ZEITGEIST_CAROUSEL",
+		52:  "AI_IMAGINE_LOADING_INDICATOR",
+		53:  "RICH_RESPONSE_UR_IMAGINE",
+		54:  "AI_IMAGINE_UR_TO_NATIVE_LOADING_INDICATOR",
+		55:  "RICH_RESPONSE_UR_BLOKS_ENABLED",
+		56:  "RICH_RESPONSE_INLINE_LINKS_ENABLED",
+		57:  "RICH_RESPONSE_UR_IMAGINE_VIDEO",
+		58:  "JSON_PATCH_STREAMING",
+		59:  "AI_TAB_FORCE_CLIPPY",
+		60:  "UNIFIED_RESPONSE_EMBEDDED_SCREENS",
+		61:  "AI_SUBSCRIPTION_ENABLED",
+		62:  "UNIFIED_RESPONSE_AI_CONTENT_SEARCH_ENABLED",
+		63:  "UNIFIED_RESPONSE_MARKDOWN_LINKS_ENABLED",
+		64:  "AI_RICH_RESPONSE_MAPS_V2_ENABLED",
+		65:  "AI_SUBSCRIPTION_METERING_ENABLED",
+		66:  "RICH_RESPONSE_SPORTS_WIDGET_ENABLED",
+		67:  "AI_RICH_RESPONSE_ARTIFACTS_ENABLED",
+		68:  "AI_RICH_RESPONSE_EMAIL_CALENDAR_ENABLED",
+		69:  "AI_RICH_RESPONSE_REMINDERS_ENABLED",
+		70:  "AI_STOP_GENERATION_ENABLED",
+		71:  "AI_RICH_RESPONSE_3P_LINKING_CARD_ENABLED",
+		72:  "HATCH_NOTIFICATION_METADATA_EVENT_ENABLED",
+		73:  "AI_SUGGESTED_REPLIES_ENABLED",
+		74:  "RICH_RESPONSE_IN_APP_SURVEY_BLOKS",
+		75:  "RICH_RESPONSE_IMAGE_SOURCE_ATTRIBUTION",
+		76:  "HATCH_CONNECTOR_ACTION_CARD_ENABLED",
+		77:  "HATCH_SECURE_CREDENTIAL_CARD_ENABLED",
+		78:  "HATCH_BROWSER_TASK_CARD_ENABLED",
+		79:  "HATCH_ARTIFACT_CARD_ENABLED",
+		80:  "AI_STUDY_CENTER_ENABLED",
+		81:  "AI_MUSE_JARVIS_SCHEMA_ENABLED",
+		82:  "AI_STUDY_QUIZ_ENABLED",
+		83:  "HATCH_CVM_ENABLED",
+		84:  "RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED",
+		85:  "AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED",
+		86:  "AI_INTERJECTIONS_ENABLED",
+		87:  "AI_RICH_RESPONSE_READ_ALOUD_ENABLED",
+		88:  "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED",
+		89:  "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH",
+		90:  "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED",
+		91:  "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED",
+		92:  "HATCH_DEVICE_NODE_HOST",
+		93:  "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED",
+		94:  "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED",
+		95:  "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED",
+		96:  "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED",
+		97:  "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING",
+		98:  "AI_MUSE_WALLET_SETUP_UR_ENABLED",
+		99:  "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED",
+		100: "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED",
+		101: "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED",
 	}
 	BotCapabilityMetadata_BotCapabilityType_value = map[string]int32{
 		"UNKNOWN":                                                  0,
@@ -1588,6 +1592,8 @@ var (
 		"RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":            97,
 		"AI_MUSE_WALLET_SETUP_UR_ENABLED":                          98,
 		"AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED":                    99,
+		"AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED":                 100,
+		"HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED":                101,
 	}
 )
 
@@ -2047,6 +2053,68 @@ func (AIThreadInfo_AIThreadClientInfo_AIThreadType) EnumDescriptor() ([]byte, []
 	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{15, 0, 0}
 }
 
+type BotMetadata_StreamPhase int32
+
+const (
+	BotMetadata_UNSPECIFIED BotMetadata_StreamPhase = 0
+	BotMetadata_FIRST       BotMetadata_StreamPhase = 1
+	BotMetadata_INNER       BotMetadata_StreamPhase = 2
+	BotMetadata_LAST        BotMetadata_StreamPhase = 3
+)
+
+// Enum value maps for BotMetadata_StreamPhase.
+var (
+	BotMetadata_StreamPhase_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "FIRST",
+		2: "INNER",
+		3: "LAST",
+	}
+	BotMetadata_StreamPhase_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"FIRST":       1,
+		"INNER":       2,
+		"LAST":        3,
+	}
+)
+
+func (x BotMetadata_StreamPhase) Enum() *BotMetadata_StreamPhase {
+	p := new(BotMetadata_StreamPhase)
+	*p = x
+	return p
+}
+
+func (x BotMetadata_StreamPhase) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BotMetadata_StreamPhase) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[26].Descriptor()
+}
+
+func (BotMetadata_StreamPhase) Type() protoreflect.EnumType {
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[26]
+}
+
+func (x BotMetadata_StreamPhase) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *BotMetadata_StreamPhase) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = BotMetadata_StreamPhase(num)
+	return nil
+}
+
+// Deprecated: Use BotMetadata_StreamPhase.Descriptor instead.
+func (BotMetadata_StreamPhase) EnumDescriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0}
+}
+
 type BotFeedbackMessage_ReportKind int32
 
 const (
@@ -2077,11 +2145,11 @@ func (x BotFeedbackMessage_ReportKind) String() string {
 }
 
 func (BotFeedbackMessage_ReportKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[26].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[27].Descriptor()
 }
 
 func (BotFeedbackMessage_ReportKind) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[26]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[27]
 }
 
 func (x BotFeedbackMessage_ReportKind) Number() protoreflect.EnumNumber {
@@ -2100,7 +2168,7 @@ func (x *BotFeedbackMessage_ReportKind) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use BotFeedbackMessage_ReportKind.Descriptor instead.
 func (BotFeedbackMessage_ReportKind) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0}
 }
 
 type BotFeedbackMessage_BotFeedbackKindMultiplePositive int32
@@ -2130,11 +2198,11 @@ func (x BotFeedbackMessage_BotFeedbackKindMultiplePositive) String() string {
 }
 
 func (BotFeedbackMessage_BotFeedbackKindMultiplePositive) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[27].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[28].Descriptor()
 }
 
 func (BotFeedbackMessage_BotFeedbackKindMultiplePositive) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[27]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[28]
 }
 
 func (x BotFeedbackMessage_BotFeedbackKindMultiplePositive) Number() protoreflect.EnumNumber {
@@ -2153,7 +2221,7 @@ func (x *BotFeedbackMessage_BotFeedbackKindMultiplePositive) UnmarshalJSON(b []b
 
 // Deprecated: Use BotFeedbackMessage_BotFeedbackKindMultiplePositive.Descriptor instead.
 func (BotFeedbackMessage_BotFeedbackKindMultiplePositive) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 1}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 1}
 }
 
 type BotFeedbackMessage_BotFeedbackKindMultipleNegative int32
@@ -2207,11 +2275,11 @@ func (x BotFeedbackMessage_BotFeedbackKindMultipleNegative) String() string {
 }
 
 func (BotFeedbackMessage_BotFeedbackKindMultipleNegative) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[28].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[29].Descriptor()
 }
 
 func (BotFeedbackMessage_BotFeedbackKindMultipleNegative) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[28]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[29]
 }
 
 func (x BotFeedbackMessage_BotFeedbackKindMultipleNegative) Number() protoreflect.EnumNumber {
@@ -2230,7 +2298,7 @@ func (x *BotFeedbackMessage_BotFeedbackKindMultipleNegative) UnmarshalJSON(b []b
 
 // Deprecated: Use BotFeedbackMessage_BotFeedbackKindMultipleNegative.Descriptor instead.
 func (BotFeedbackMessage_BotFeedbackKindMultipleNegative) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 2}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 2}
 }
 
 type BotFeedbackMessage_BotFeedbackKind int32
@@ -2302,11 +2370,11 @@ func (x BotFeedbackMessage_BotFeedbackKind) String() string {
 }
 
 func (BotFeedbackMessage_BotFeedbackKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[29].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[30].Descriptor()
 }
 
 func (BotFeedbackMessage_BotFeedbackKind) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[29]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[30]
 }
 
 func (x BotFeedbackMessage_BotFeedbackKind) Number() protoreflect.EnumNumber {
@@ -2325,7 +2393,7 @@ func (x *BotFeedbackMessage_BotFeedbackKind) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use BotFeedbackMessage_BotFeedbackKind.Descriptor instead.
 func (BotFeedbackMessage_BotFeedbackKind) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 3}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 3}
 }
 
 type BotDocumentMessageMetadata_DocumentPluginType int32
@@ -2358,11 +2426,11 @@ func (x BotDocumentMessageMetadata_DocumentPluginType) String() string {
 }
 
 func (BotDocumentMessageMetadata_DocumentPluginType) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[30].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[31].Descriptor()
 }
 
 func (BotDocumentMessageMetadata_DocumentPluginType) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[30]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[31]
 }
 
 func (x BotDocumentMessageMetadata_DocumentPluginType) Number() protoreflect.EnumNumber {
@@ -2381,7 +2449,7 @@ func (x *BotDocumentMessageMetadata_DocumentPluginType) UnmarshalJSON(b []byte) 
 
 // Deprecated: Use BotDocumentMessageMetadata_DocumentPluginType.Descriptor instead.
 func (BotDocumentMessageMetadata_DocumentPluginType) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{18, 0}
 }
 
 type AIHomeState_AIHomeOption_AIHomeActionType int32
@@ -2426,11 +2494,11 @@ func (x AIHomeState_AIHomeOption_AIHomeActionType) String() string {
 }
 
 func (AIHomeState_AIHomeOption_AIHomeActionType) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[31].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[32].Descriptor()
 }
 
 func (AIHomeState_AIHomeOption_AIHomeActionType) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[31]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[32]
 }
 
 func (x AIHomeState_AIHomeOption_AIHomeActionType) Number() protoreflect.EnumNumber {
@@ -2449,7 +2517,7 @@ func (x *AIHomeState_AIHomeOption_AIHomeActionType) UnmarshalJSON(b []byte) erro
 
 // Deprecated: Use AIHomeState_AIHomeOption_AIHomeActionType.Descriptor instead.
 func (AIHomeState_AIHomeOption_AIHomeActionType) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{18, 0, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{19, 0, 0}
 }
 
 type BotInfrastructureDiagnostics_BotBackend int32
@@ -2482,11 +2550,11 @@ func (x BotInfrastructureDiagnostics_BotBackend) String() string {
 }
 
 func (BotInfrastructureDiagnostics_BotBackend) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[32].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[33].Descriptor()
 }
 
 func (BotInfrastructureDiagnostics_BotBackend) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[32]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[33]
 }
 
 func (x BotInfrastructureDiagnostics_BotBackend) Number() protoreflect.EnumNumber {
@@ -2505,7 +2573,7 @@ func (x *BotInfrastructureDiagnostics_BotBackend) UnmarshalJSON(b []byte) error 
 
 // Deprecated: Use BotInfrastructureDiagnostics_BotBackend.Descriptor instead.
 func (BotInfrastructureDiagnostics_BotBackend) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{19, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20, 0}
 }
 
 type BizAIMetadataSync_ServerEvent_ProtocolEvent int32
@@ -2538,11 +2606,11 @@ func (x BizAIMetadataSync_ServerEvent_ProtocolEvent) String() string {
 }
 
 func (BizAIMetadataSync_ServerEvent_ProtocolEvent) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[33].Descriptor()
+	return file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[34].Descriptor()
 }
 
 func (BizAIMetadataSync_ServerEvent_ProtocolEvent) Type() protoreflect.EnumType {
-	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[33]
+	return &file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes[34]
 }
 
 func (x BizAIMetadataSync_ServerEvent_ProtocolEvent) Number() protoreflect.EnumNumber {
@@ -2561,7 +2629,7 @@ func (x *BizAIMetadataSync_ServerEvent_ProtocolEvent) UnmarshalJSON(b []byte) er
 
 // Deprecated: Use BizAIMetadataSync_ServerEvent_ProtocolEvent.Descriptor instead.
 func (BizAIMetadataSync_ServerEvent_ProtocolEvent) EnumDescriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20, 0, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{21, 0, 0}
 }
 
 type BotPluginMetadata struct {
@@ -3556,1660 +3624,6 @@ func (x *AIThreadInfo) GetClientInfo() *AIThreadInfo_AIThreadClientInfo {
 	return nil
 }
 
-type BotFeedbackMessage struct {
-	state                    protoimpl.MessageState                       `protogen:"open.v1"`
-	MessageKey               *waCommon.MessageKey                         `protobuf:"bytes,1,opt,name=messageKey" json:"messageKey,omitempty"`
-	Kind                     *BotFeedbackMessage_BotFeedbackKind          `protobuf:"varint,2,opt,name=kind,enum=WAWebProtobufsAICommon.BotFeedbackMessage_BotFeedbackKind" json:"kind,omitempty"`
-	Text                     *string                                      `protobuf:"bytes,3,opt,name=text" json:"text,omitempty"`
-	KindNegative             *uint64                                      `protobuf:"varint,4,opt,name=kindNegative" json:"kindNegative,omitempty"`
-	KindPositive             *uint64                                      `protobuf:"varint,5,opt,name=kindPositive" json:"kindPositive,omitempty"`
-	KindReport               *BotFeedbackMessage_ReportKind               `protobuf:"varint,6,opt,name=kindReport,enum=WAWebProtobufsAICommon.BotFeedbackMessage_ReportKind" json:"kindReport,omitempty"`
-	SideBySideSurveyMetadata *BotFeedbackMessage_SideBySideSurveyMetadata `protobuf:"bytes,7,opt,name=sideBySideSurveyMetadata" json:"sideBySideSurveyMetadata,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *BotFeedbackMessage) Reset() {
-	*x = BotFeedbackMessage{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotFeedbackMessage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotFeedbackMessage) ProtoMessage() {}
-
-func (x *BotFeedbackMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotFeedbackMessage.ProtoReflect.Descriptor instead.
-func (*BotFeedbackMessage) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *BotFeedbackMessage) GetMessageKey() *waCommon.MessageKey {
-	if x != nil {
-		return x.MessageKey
-	}
-	return nil
-}
-
-func (x *BotFeedbackMessage) GetKind() BotFeedbackMessage_BotFeedbackKind {
-	if x != nil && x.Kind != nil {
-		return *x.Kind
-	}
-	return BotFeedbackMessage_BOT_FEEDBACK_POSITIVE
-}
-
-func (x *BotFeedbackMessage) GetText() string {
-	if x != nil && x.Text != nil {
-		return *x.Text
-	}
-	return ""
-}
-
-func (x *BotFeedbackMessage) GetKindNegative() uint64 {
-	if x != nil && x.KindNegative != nil {
-		return *x.KindNegative
-	}
-	return 0
-}
-
-func (x *BotFeedbackMessage) GetKindPositive() uint64 {
-	if x != nil && x.KindPositive != nil {
-		return *x.KindPositive
-	}
-	return 0
-}
-
-func (x *BotFeedbackMessage) GetKindReport() BotFeedbackMessage_ReportKind {
-	if x != nil && x.KindReport != nil {
-		return *x.KindReport
-	}
-	return BotFeedbackMessage_NONE
-}
-
-func (x *BotFeedbackMessage) GetSideBySideSurveyMetadata() *BotFeedbackMessage_SideBySideSurveyMetadata {
-	if x != nil {
-		return x.SideBySideSurveyMetadata
-	}
-	return nil
-}
-
-type BotDocumentMessageMetadata struct {
-	state         protoimpl.MessageState                         `protogen:"open.v1"`
-	PluginType    *BotDocumentMessageMetadata_DocumentPluginType `protobuf:"varint,1,opt,name=pluginType,enum=WAWebProtobufsAICommon.BotDocumentMessageMetadata_DocumentPluginType" json:"pluginType,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotDocumentMessageMetadata) Reset() {
-	*x = BotDocumentMessageMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotDocumentMessageMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotDocumentMessageMetadata) ProtoMessage() {}
-
-func (x *BotDocumentMessageMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotDocumentMessageMetadata.ProtoReflect.Descriptor instead.
-func (*BotDocumentMessageMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *BotDocumentMessageMetadata) GetPluginType() BotDocumentMessageMetadata_DocumentPluginType {
-	if x != nil && x.PluginType != nil {
-		return *x.PluginType
-	}
-	return BotDocumentMessageMetadata_TEXT_EXTRACTION
-}
-
-type AIHomeState struct {
-	state               protoimpl.MessageState      `protogen:"open.v1"`
-	LastFetchTime       *int64                      `protobuf:"varint,1,opt,name=lastFetchTime" json:"lastFetchTime,omitempty"`
-	CapabilityOptions   []*AIHomeState_AIHomeOption `protobuf:"bytes,2,rep,name=capabilityOptions" json:"capabilityOptions,omitempty"`
-	ConversationOptions []*AIHomeState_AIHomeOption `protobuf:"bytes,3,rep,name=conversationOptions" json:"conversationOptions,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *AIHomeState) Reset() {
-	*x = AIHomeState{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AIHomeState) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AIHomeState) ProtoMessage() {}
-
-func (x *AIHomeState) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AIHomeState.ProtoReflect.Descriptor instead.
-func (*AIHomeState) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *AIHomeState) GetLastFetchTime() int64 {
-	if x != nil && x.LastFetchTime != nil {
-		return *x.LastFetchTime
-	}
-	return 0
-}
-
-func (x *AIHomeState) GetCapabilityOptions() []*AIHomeState_AIHomeOption {
-	if x != nil {
-		return x.CapabilityOptions
-	}
-	return nil
-}
-
-func (x *AIHomeState) GetConversationOptions() []*AIHomeState_AIHomeOption {
-	if x != nil {
-		return x.ConversationOptions
-	}
-	return nil
-}
-
-type BotInfrastructureDiagnostics struct {
-	state         protoimpl.MessageState                   `protogen:"open.v1"`
-	BotBackend    *BotInfrastructureDiagnostics_BotBackend `protobuf:"varint,1,opt,name=botBackend,enum=WAWebProtobufsAICommon.BotInfrastructureDiagnostics_BotBackend" json:"botBackend,omitempty"`
-	ToolsUsed     []string                                 `protobuf:"bytes,2,rep,name=toolsUsed" json:"toolsUsed,omitempty"`
-	IsThinking    *bool                                    `protobuf:"varint,3,opt,name=isThinking" json:"isThinking,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotInfrastructureDiagnostics) Reset() {
-	*x = BotInfrastructureDiagnostics{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotInfrastructureDiagnostics) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotInfrastructureDiagnostics) ProtoMessage() {}
-
-func (x *BotInfrastructureDiagnostics) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotInfrastructureDiagnostics.ProtoReflect.Descriptor instead.
-func (*BotInfrastructureDiagnostics) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *BotInfrastructureDiagnostics) GetBotBackend() BotInfrastructureDiagnostics_BotBackend {
-	if x != nil && x.BotBackend != nil {
-		return *x.BotBackend
-	}
-	return BotInfrastructureDiagnostics_AAPI
-}
-
-func (x *BotInfrastructureDiagnostics) GetToolsUsed() []string {
-	if x != nil {
-		return x.ToolsUsed
-	}
-	return nil
-}
-
-func (x *BotInfrastructureDiagnostics) GetIsThinking() bool {
-	if x != nil && x.IsThinking != nil {
-		return *x.IsThinking
-	}
-	return false
-}
-
-type BizAIMetadataSync struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Operation:
-	//
-	//	*BizAIMetadataSync_ServerEvent_
-	Operation     isBizAIMetadataSync_Operation `protobuf_oneof:"operation"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BizAIMetadataSync) Reset() {
-	*x = BizAIMetadataSync{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[20]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BizAIMetadataSync) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BizAIMetadataSync) ProtoMessage() {}
-
-func (x *BizAIMetadataSync) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[20]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BizAIMetadataSync.ProtoReflect.Descriptor instead.
-func (*BizAIMetadataSync) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20}
-}
-
-func (x *BizAIMetadataSync) GetOperation() isBizAIMetadataSync_Operation {
-	if x != nil {
-		return x.Operation
-	}
-	return nil
-}
-
-func (x *BizAIMetadataSync) GetServerEvent() *BizAIMetadataSync_ServerEvent {
-	if x != nil {
-		if x, ok := x.Operation.(*BizAIMetadataSync_ServerEvent_); ok {
-			return x.ServerEvent
-		}
-	}
-	return nil
-}
-
-type isBizAIMetadataSync_Operation interface {
-	isBizAIMetadataSync_Operation()
-}
-
-type BizAIMetadataSync_ServerEvent_ struct {
-	ServerEvent *BizAIMetadataSync_ServerEvent `protobuf:"bytes,1,opt,name=serverEvent,oneof"`
-}
-
-func (*BizAIMetadataSync_ServerEvent_) isBizAIMetadataSync_Operation() {}
-
-type BotSuggestedPromptMetadata struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	SuggestedPrompts    []string               `protobuf:"bytes,1,rep,name=suggestedPrompts" json:"suggestedPrompts,omitempty"`
-	SelectedPromptIndex *uint32                `protobuf:"varint,2,opt,name=selectedPromptIndex" json:"selectedPromptIndex,omitempty"`
-	PromptSuggestions   *BotPromptSuggestions  `protobuf:"bytes,3,opt,name=promptSuggestions" json:"promptSuggestions,omitempty"`
-	SelectedPromptID    *string                `protobuf:"bytes,4,opt,name=selectedPromptID" json:"selectedPromptID,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *BotSuggestedPromptMetadata) Reset() {
-	*x = BotSuggestedPromptMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotSuggestedPromptMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotSuggestedPromptMetadata) ProtoMessage() {}
-
-func (x *BotSuggestedPromptMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotSuggestedPromptMetadata.ProtoReflect.Descriptor instead.
-func (*BotSuggestedPromptMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *BotSuggestedPromptMetadata) GetSuggestedPrompts() []string {
-	if x != nil {
-		return x.SuggestedPrompts
-	}
-	return nil
-}
-
-func (x *BotSuggestedPromptMetadata) GetSelectedPromptIndex() uint32 {
-	if x != nil && x.SelectedPromptIndex != nil {
-		return *x.SelectedPromptIndex
-	}
-	return 0
-}
-
-func (x *BotSuggestedPromptMetadata) GetPromptSuggestions() *BotPromptSuggestions {
-	if x != nil {
-		return x.PromptSuggestions
-	}
-	return nil
-}
-
-func (x *BotSuggestedPromptMetadata) GetSelectedPromptID() string {
-	if x != nil && x.SelectedPromptID != nil {
-		return *x.SelectedPromptID
-	}
-	return ""
-}
-
-type BotPromptSuggestions struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Suggestions   []*BotPromptSuggestion `protobuf:"bytes,1,rep,name=suggestions" json:"suggestions,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotPromptSuggestions) Reset() {
-	*x = BotPromptSuggestions{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotPromptSuggestions) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotPromptSuggestions) ProtoMessage() {}
-
-func (x *BotPromptSuggestions) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotPromptSuggestions.ProtoReflect.Descriptor instead.
-func (*BotPromptSuggestions) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *BotPromptSuggestions) GetSuggestions() []*BotPromptSuggestion {
-	if x != nil {
-		return x.Suggestions
-	}
-	return nil
-}
-
-type BotPromptSuggestion struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Prompt        *string                `protobuf:"bytes,1,opt,name=prompt" json:"prompt,omitempty"`
-	PromptID      *string                `protobuf:"bytes,2,opt,name=promptID" json:"promptID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotPromptSuggestion) Reset() {
-	*x = BotPromptSuggestion{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotPromptSuggestion) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotPromptSuggestion) ProtoMessage() {}
-
-func (x *BotPromptSuggestion) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotPromptSuggestion.ProtoReflect.Descriptor instead.
-func (*BotPromptSuggestion) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *BotPromptSuggestion) GetPrompt() string {
-	if x != nil && x.Prompt != nil {
-		return *x.Prompt
-	}
-	return ""
-}
-
-func (x *BotPromptSuggestion) GetPromptID() string {
-	if x != nil && x.PromptID != nil {
-		return *x.PromptID
-	}
-	return ""
-}
-
-type BotLinkedAccountsMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Accounts      []*BotLinkedAccount    `protobuf:"bytes,1,rep,name=accounts" json:"accounts,omitempty"`
-	AcAuthTokens  []byte                 `protobuf:"bytes,2,opt,name=acAuthTokens" json:"acAuthTokens,omitempty"`
-	AcErrorCode   *int32                 `protobuf:"varint,3,opt,name=acErrorCode" json:"acErrorCode,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotLinkedAccountsMetadata) Reset() {
-	*x = BotLinkedAccountsMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotLinkedAccountsMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotLinkedAccountsMetadata) ProtoMessage() {}
-
-func (x *BotLinkedAccountsMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotLinkedAccountsMetadata.ProtoReflect.Descriptor instead.
-func (*BotLinkedAccountsMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *BotLinkedAccountsMetadata) GetAccounts() []*BotLinkedAccount {
-	if x != nil {
-		return x.Accounts
-	}
-	return nil
-}
-
-func (x *BotLinkedAccountsMetadata) GetAcAuthTokens() []byte {
-	if x != nil {
-		return x.AcAuthTokens
-	}
-	return nil
-}
-
-func (x *BotLinkedAccountsMetadata) GetAcErrorCode() int32 {
-	if x != nil && x.AcErrorCode != nil {
-		return *x.AcErrorCode
-	}
-	return 0
-}
-
-type BotMemoryMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AddedFacts    []*BotMemoryFact       `protobuf:"bytes,1,rep,name=addedFacts" json:"addedFacts,omitempty"`
-	RemovedFacts  []*BotMemoryFact       `protobuf:"bytes,2,rep,name=removedFacts" json:"removedFacts,omitempty"`
-	Disclaimer    *string                `protobuf:"bytes,3,opt,name=disclaimer" json:"disclaimer,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotMemoryMetadata) Reset() {
-	*x = BotMemoryMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotMemoryMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotMemoryMetadata) ProtoMessage() {}
-
-func (x *BotMemoryMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotMemoryMetadata.ProtoReflect.Descriptor instead.
-func (*BotMemoryMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *BotMemoryMetadata) GetAddedFacts() []*BotMemoryFact {
-	if x != nil {
-		return x.AddedFacts
-	}
-	return nil
-}
-
-func (x *BotMemoryMetadata) GetRemovedFacts() []*BotMemoryFact {
-	if x != nil {
-		return x.RemovedFacts
-	}
-	return nil
-}
-
-func (x *BotMemoryMetadata) GetDisclaimer() string {
-	if x != nil && x.Disclaimer != nil {
-		return *x.Disclaimer
-	}
-	return ""
-}
-
-type BotMemoryFact struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Fact          *string                `protobuf:"bytes,1,opt,name=fact" json:"fact,omitempty"`
-	FactID        *string                `protobuf:"bytes,2,opt,name=factID" json:"factID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotMemoryFact) Reset() {
-	*x = BotMemoryFact{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotMemoryFact) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotMemoryFact) ProtoMessage() {}
-
-func (x *BotMemoryFact) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotMemoryFact.ProtoReflect.Descriptor instead.
-func (*BotMemoryFact) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *BotMemoryFact) GetFact() string {
-	if x != nil && x.Fact != nil {
-		return *x.Fact
-	}
-	return ""
-}
-
-func (x *BotMemoryFact) GetFactID() string {
-	if x != nil && x.FactID != nil {
-		return *x.FactID
-	}
-	return ""
-}
-
-type BotSignatureVerificationMetadata struct {
-	state         protoimpl.MessageState                  `protogen:"open.v1"`
-	Proofs        []*BotSignatureVerificationUseCaseProof `protobuf:"bytes,1,rep,name=proofs" json:"proofs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotSignatureVerificationMetadata) Reset() {
-	*x = BotSignatureVerificationMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotSignatureVerificationMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotSignatureVerificationMetadata) ProtoMessage() {}
-
-func (x *BotSignatureVerificationMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotSignatureVerificationMetadata.ProtoReflect.Descriptor instead.
-func (*BotSignatureVerificationMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *BotSignatureVerificationMetadata) GetProofs() []*BotSignatureVerificationUseCaseProof {
-	if x != nil {
-		return x.Proofs
-	}
-	return nil
-}
-
-type BotRenderingMetadata struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Keywords      []*BotRenderingMetadata_Keyword `protobuf:"bytes,1,rep,name=keywords" json:"keywords,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotRenderingMetadata) Reset() {
-	*x = BotRenderingMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotRenderingMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotRenderingMetadata) ProtoMessage() {}
-
-func (x *BotRenderingMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotRenderingMetadata.ProtoReflect.Descriptor instead.
-func (*BotRenderingMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *BotRenderingMetadata) GetKeywords() []*BotRenderingMetadata_Keyword {
-	if x != nil {
-		return x.Keywords
-	}
-	return nil
-}
-
-type BotMetricsMetadata struct {
-	state                 protoimpl.MessageState      `protogen:"open.v1"`
-	DestinationID         *string                     `protobuf:"bytes,1,opt,name=destinationID" json:"destinationID,omitempty"`
-	DestinationEntryPoint *BotMetricsEntryPoint       `protobuf:"varint,2,opt,name=destinationEntryPoint,enum=WAWebProtobufsAICommon.BotMetricsEntryPoint" json:"destinationEntryPoint,omitempty"`
-	ThreadOrigin          *BotMetricsThreadEntryPoint `protobuf:"varint,3,opt,name=threadOrigin,enum=WAWebProtobufsAICommon.BotMetricsThreadEntryPoint" json:"threadOrigin,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
-}
-
-func (x *BotMetricsMetadata) Reset() {
-	*x = BotMetricsMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotMetricsMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotMetricsMetadata) ProtoMessage() {}
-
-func (x *BotMetricsMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotMetricsMetadata.ProtoReflect.Descriptor instead.
-func (*BotMetricsMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *BotMetricsMetadata) GetDestinationID() string {
-	if x != nil && x.DestinationID != nil {
-		return *x.DestinationID
-	}
-	return ""
-}
-
-func (x *BotMetricsMetadata) GetDestinationEntryPoint() BotMetricsEntryPoint {
-	if x != nil && x.DestinationEntryPoint != nil {
-		return *x.DestinationEntryPoint
-	}
-	return BotMetricsEntryPoint_UNDEFINED_ENTRY_POINT
-}
-
-func (x *BotMetricsMetadata) GetThreadOrigin() BotMetricsThreadEntryPoint {
-	if x != nil && x.ThreadOrigin != nil {
-		return *x.ThreadOrigin
-	}
-	return BotMetricsThreadEntryPoint_AI_TAB_THREAD
-}
-
-type BotSessionMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SessionID     *string                `protobuf:"bytes,1,opt,name=sessionID" json:"sessionID,omitempty"`
-	SessionSource *BotSessionSource      `protobuf:"varint,2,opt,name=sessionSource,enum=WAWebProtobufsAICommon.BotSessionSource" json:"sessionSource,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotSessionMetadata) Reset() {
-	*x = BotSessionMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[30]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotSessionMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotSessionMetadata) ProtoMessage() {}
-
-func (x *BotSessionMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[30]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotSessionMetadata.ProtoReflect.Descriptor instead.
-func (*BotSessionMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{30}
-}
-
-func (x *BotSessionMetadata) GetSessionID() string {
-	if x != nil && x.SessionID != nil {
-		return *x.SessionID
-	}
-	return ""
-}
-
-func (x *BotSessionMetadata) GetSessionSource() BotSessionSource {
-	if x != nil && x.SessionSource != nil {
-		return *x.SessionSource
-	}
-	return BotSessionSource_NONE
-}
-
-type BotMemuMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FaceImages    []*BotMediaMetadata    `protobuf:"bytes,1,rep,name=faceImages" json:"faceImages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotMemuMetadata) Reset() {
-	*x = BotMemuMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[31]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotMemuMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotMemuMetadata) ProtoMessage() {}
-
-func (x *BotMemuMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[31]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotMemuMetadata.ProtoReflect.Descriptor instead.
-func (*BotMemuMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{31}
-}
-
-func (x *BotMemuMetadata) GetFaceImages() []*BotMediaMetadata {
-	if x != nil {
-		return x.FaceImages
-	}
-	return nil
-}
-
-type InThreadSurveyMetadata struct {
-	state                    protoimpl.MessageState                                       `protogen:"open.v1"`
-	TessaSessionID           *string                                                      `protobuf:"bytes,1,opt,name=tessaSessionID" json:"tessaSessionID,omitempty"`
-	SimonSessionID           *string                                                      `protobuf:"bytes,2,opt,name=simonSessionID" json:"simonSessionID,omitempty"`
-	SimonSurveyID            *string                                                      `protobuf:"bytes,3,opt,name=simonSurveyID" json:"simonSurveyID,omitempty"`
-	TessaRootID              *string                                                      `protobuf:"bytes,4,opt,name=tessaRootID" json:"tessaRootID,omitempty"`
-	RequestID                *string                                                      `protobuf:"bytes,5,opt,name=requestID" json:"requestID,omitempty"`
-	TessaEvent               *string                                                      `protobuf:"bytes,6,opt,name=tessaEvent" json:"tessaEvent,omitempty"`
-	InvitationHeaderText     *string                                                      `protobuf:"bytes,7,opt,name=invitationHeaderText" json:"invitationHeaderText,omitempty"`
-	InvitationBodyText       *string                                                      `protobuf:"bytes,8,opt,name=invitationBodyText" json:"invitationBodyText,omitempty"`
-	InvitationCtaText        *string                                                      `protobuf:"bytes,9,opt,name=invitationCtaText" json:"invitationCtaText,omitempty"`
-	InvitationCtaURL         *string                                                      `protobuf:"bytes,10,opt,name=invitationCtaURL" json:"invitationCtaURL,omitempty"`
-	SurveyTitle              *string                                                      `protobuf:"bytes,11,opt,name=surveyTitle" json:"surveyTitle,omitempty"`
-	Questions                []*InThreadSurveyMetadata_InThreadSurveyQuestion             `protobuf:"bytes,12,rep,name=questions" json:"questions,omitempty"`
-	SurveyContinueButtonText *string                                                      `protobuf:"bytes,13,opt,name=surveyContinueButtonText" json:"surveyContinueButtonText,omitempty"`
-	SurveySubmitButtonText   *string                                                      `protobuf:"bytes,14,opt,name=surveySubmitButtonText" json:"surveySubmitButtonText,omitempty"`
-	PrivacyStatementFull     *string                                                      `protobuf:"bytes,15,opt,name=privacyStatementFull" json:"privacyStatementFull,omitempty"`
-	PrivacyStatementParts    []*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart `protobuf:"bytes,16,rep,name=privacyStatementParts" json:"privacyStatementParts,omitempty"`
-	FeedbackToastText        *string                                                      `protobuf:"bytes,17,opt,name=feedbackToastText" json:"feedbackToastText,omitempty"`
-	StartQuestionIndex       *int32                                                       `protobuf:"varint,18,opt,name=startQuestionIndex" json:"startQuestionIndex,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *InThreadSurveyMetadata) Reset() {
-	*x = InThreadSurveyMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[32]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *InThreadSurveyMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*InThreadSurveyMetadata) ProtoMessage() {}
-
-func (x *InThreadSurveyMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[32]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use InThreadSurveyMetadata.ProtoReflect.Descriptor instead.
-func (*InThreadSurveyMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{32}
-}
-
-func (x *InThreadSurveyMetadata) GetTessaSessionID() string {
-	if x != nil && x.TessaSessionID != nil {
-		return *x.TessaSessionID
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetSimonSessionID() string {
-	if x != nil && x.SimonSessionID != nil {
-		return *x.SimonSessionID
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetSimonSurveyID() string {
-	if x != nil && x.SimonSurveyID != nil {
-		return *x.SimonSurveyID
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetTessaRootID() string {
-	if x != nil && x.TessaRootID != nil {
-		return *x.TessaRootID
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetRequestID() string {
-	if x != nil && x.RequestID != nil {
-		return *x.RequestID
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetTessaEvent() string {
-	if x != nil && x.TessaEvent != nil {
-		return *x.TessaEvent
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetInvitationHeaderText() string {
-	if x != nil && x.InvitationHeaderText != nil {
-		return *x.InvitationHeaderText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetInvitationBodyText() string {
-	if x != nil && x.InvitationBodyText != nil {
-		return *x.InvitationBodyText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetInvitationCtaText() string {
-	if x != nil && x.InvitationCtaText != nil {
-		return *x.InvitationCtaText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetInvitationCtaURL() string {
-	if x != nil && x.InvitationCtaURL != nil {
-		return *x.InvitationCtaURL
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetSurveyTitle() string {
-	if x != nil && x.SurveyTitle != nil {
-		return *x.SurveyTitle
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetQuestions() []*InThreadSurveyMetadata_InThreadSurveyQuestion {
-	if x != nil {
-		return x.Questions
-	}
-	return nil
-}
-
-func (x *InThreadSurveyMetadata) GetSurveyContinueButtonText() string {
-	if x != nil && x.SurveyContinueButtonText != nil {
-		return *x.SurveyContinueButtonText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetSurveySubmitButtonText() string {
-	if x != nil && x.SurveySubmitButtonText != nil {
-		return *x.SurveySubmitButtonText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetPrivacyStatementFull() string {
-	if x != nil && x.PrivacyStatementFull != nil {
-		return *x.PrivacyStatementFull
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetPrivacyStatementParts() []*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart {
-	if x != nil {
-		return x.PrivacyStatementParts
-	}
-	return nil
-}
-
-func (x *InThreadSurveyMetadata) GetFeedbackToastText() string {
-	if x != nil && x.FeedbackToastText != nil {
-		return *x.FeedbackToastText
-	}
-	return ""
-}
-
-func (x *InThreadSurveyMetadata) GetStartQuestionIndex() int32 {
-	if x != nil && x.StartQuestionIndex != nil {
-		return *x.StartQuestionIndex
-	}
-	return 0
-}
-
-type BotMessageOriginMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Origins       []*BotMessageOrigin    `protobuf:"bytes,1,rep,name=origins" json:"origins,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotMessageOriginMetadata) Reset() {
-	*x = BotMessageOriginMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[33]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotMessageOriginMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotMessageOriginMetadata) ProtoMessage() {}
-
-func (x *BotMessageOriginMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[33]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotMessageOriginMetadata.ProtoReflect.Descriptor instead.
-func (*BotMessageOriginMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{33}
-}
-
-func (x *BotMessageOriginMetadata) GetOrigins() []*BotMessageOrigin {
-	if x != nil {
-		return x.Origins
-	}
-	return nil
-}
-
-type BotUnifiedResponseMutation struct {
-	state                    protoimpl.MessageState                             `protogen:"open.v1"`
-	SbsMetadata              *BotUnifiedResponseMutation_SideBySideMetadata     `protobuf:"bytes,1,opt,name=sbsMetadata" json:"sbsMetadata,omitempty"`
-	MediaDetailsMetadataList []*BotUnifiedResponseMutation_MediaDetailsMetadata `protobuf:"bytes,2,rep,name=mediaDetailsMetadataList" json:"mediaDetailsMetadataList,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *BotUnifiedResponseMutation) Reset() {
-	*x = BotUnifiedResponseMutation{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotUnifiedResponseMutation) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotUnifiedResponseMutation) ProtoMessage() {}
-
-func (x *BotUnifiedResponseMutation) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotUnifiedResponseMutation.ProtoReflect.Descriptor instead.
-func (*BotUnifiedResponseMutation) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *BotUnifiedResponseMutation) GetSbsMetadata() *BotUnifiedResponseMutation_SideBySideMetadata {
-	if x != nil {
-		return x.SbsMetadata
-	}
-	return nil
-}
-
-func (x *BotUnifiedResponseMutation) GetMediaDetailsMetadataList() []*BotUnifiedResponseMutation_MediaDetailsMetadata {
-	if x != nil {
-		return x.MediaDetailsMetadataList
-	}
-	return nil
-}
-
-type AIMediaCollectionMetadata struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	CollectionID     *string                `protobuf:"bytes,1,opt,name=collectionID" json:"collectionID,omitempty"`
-	UploadOrderIndex *uint32                `protobuf:"varint,2,opt,name=uploadOrderIndex" json:"uploadOrderIndex,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *AIMediaCollectionMetadata) Reset() {
-	*x = AIMediaCollectionMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AIMediaCollectionMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AIMediaCollectionMetadata) ProtoMessage() {}
-
-func (x *AIMediaCollectionMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AIMediaCollectionMetadata.ProtoReflect.Descriptor instead.
-func (*AIMediaCollectionMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *AIMediaCollectionMetadata) GetCollectionID() string {
-	if x != nil && x.CollectionID != nil {
-		return *x.CollectionID
-	}
-	return ""
-}
-
-func (x *AIMediaCollectionMetadata) GetUploadOrderIndex() uint32 {
-	if x != nil && x.UploadOrderIndex != nil {
-		return *x.UploadOrderIndex
-	}
-	return 0
-}
-
-type AIMediaCollectionMessage struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	CollectionID       *string                `protobuf:"bytes,1,opt,name=collectionID" json:"collectionID,omitempty"`
-	ExpectedMediaCount *uint32                `protobuf:"varint,2,opt,name=expectedMediaCount" json:"expectedMediaCount,omitempty"`
-	HasGlobalCaption   *bool                  `protobuf:"varint,3,opt,name=hasGlobalCaption" json:"hasGlobalCaption,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *AIMediaCollectionMessage) Reset() {
-	*x = AIMediaCollectionMessage{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AIMediaCollectionMessage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AIMediaCollectionMessage) ProtoMessage() {}
-
-func (x *AIMediaCollectionMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AIMediaCollectionMessage.ProtoReflect.Descriptor instead.
-func (*AIMediaCollectionMessage) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *AIMediaCollectionMessage) GetCollectionID() string {
-	if x != nil && x.CollectionID != nil {
-		return *x.CollectionID
-	}
-	return ""
-}
-
-func (x *AIMediaCollectionMessage) GetExpectedMediaCount() uint32 {
-	if x != nil && x.ExpectedMediaCount != nil {
-		return *x.ExpectedMediaCount
-	}
-	return 0
-}
-
-func (x *AIMediaCollectionMessage) GetHasGlobalCaption() bool {
-	if x != nil && x.HasGlobalCaption != nil {
-		return *x.HasGlobalCaption
-	}
-	return false
-}
-
-type HatchMetadataSync struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []byte                 `protobuf:"bytes,1,opt,name=data" json:"data,omitempty"`
-	TimestampMS   *int64                 `protobuf:"varint,2,opt,name=timestampMS" json:"timestampMS,omitempty"`
-	RequestID     *string                `protobuf:"bytes,3,opt,name=requestID" json:"requestID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *HatchMetadataSync) Reset() {
-	*x = HatchMetadataSync{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[37]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *HatchMetadataSync) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*HatchMetadataSync) ProtoMessage() {}
-
-func (x *HatchMetadataSync) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[37]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use HatchMetadataSync.ProtoReflect.Descriptor instead.
-func (*HatchMetadataSync) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *HatchMetadataSync) GetData() []byte {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *HatchMetadataSync) GetTimestampMS() int64 {
-	if x != nil && x.TimestampMS != nil {
-		return *x.TimestampMS
-	}
-	return 0
-}
-
-func (x *HatchMetadataSync) GetRequestID() string {
-	if x != nil && x.RequestID != nil {
-		return *x.RequestID
-	}
-	return ""
-}
-
-type AIMetadataOperation struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	HatchMetadataSync *HatchMetadataSync     `protobuf:"bytes,1,opt,name=hatchMetadataSync" json:"hatchMetadataSync,omitempty"`
-	BizAiMetadataSync *BizAIMetadataSync     `protobuf:"bytes,2,opt,name=bizAiMetadataSync" json:"bizAiMetadataSync,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *AIMetadataOperation) Reset() {
-	*x = AIMetadataOperation{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[38]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AIMetadataOperation) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AIMetadataOperation) ProtoMessage() {}
-
-func (x *AIMetadataOperation) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[38]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AIMetadataOperation.ProtoReflect.Descriptor instead.
-func (*AIMetadataOperation) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{38}
-}
-
-func (x *AIMetadataOperation) GetHatchMetadataSync() *HatchMetadataSync {
-	if x != nil {
-		return x.HatchMetadataSync
-	}
-	return nil
-}
-
-func (x *AIMetadataOperation) GetBizAiMetadataSync() *BizAIMetadataSync {
-	if x != nil {
-		return x.BizAiMetadataSync
-	}
-	return nil
-}
-
-type BotCommandMetadata struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	CommandName        *string                `protobuf:"bytes,1,opt,name=commandName" json:"commandName,omitempty"`
-	CommandDescription *string                `protobuf:"bytes,2,opt,name=commandDescription" json:"commandDescription,omitempty"`
-	CommandPrompt      *string                `protobuf:"bytes,3,opt,name=commandPrompt" json:"commandPrompt,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *BotCommandMetadata) Reset() {
-	*x = BotCommandMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[39]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotCommandMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotCommandMetadata) ProtoMessage() {}
-
-func (x *BotCommandMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[39]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotCommandMetadata.ProtoReflect.Descriptor instead.
-func (*BotCommandMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{39}
-}
-
-func (x *BotCommandMetadata) GetCommandName() string {
-	if x != nil && x.CommandName != nil {
-		return *x.CommandName
-	}
-	return ""
-}
-
-func (x *BotCommandMetadata) GetCommandDescription() string {
-	if x != nil && x.CommandDescription != nil {
-		return *x.CommandDescription
-	}
-	return ""
-}
-
-func (x *BotCommandMetadata) GetCommandPrompt() string {
-	if x != nil && x.CommandPrompt != nil {
-		return *x.CommandPrompt
-	}
-	return ""
-}
-
-type BotResolvedToolCallMetadata struct {
-	state                    protoimpl.MessageState `protogen:"open.v1"`
-	ToolCallID               *string                `protobuf:"bytes,1,opt,name=toolCallID" json:"toolCallID,omitempty"`
-	ResolutionDataSerialized *string                `protobuf:"bytes,2,opt,name=resolutionDataSerialized" json:"resolutionDataSerialized,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *BotResolvedToolCallMetadata) Reset() {
-	*x = BotResolvedToolCallMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[40]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotResolvedToolCallMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotResolvedToolCallMetadata) ProtoMessage() {}
-
-func (x *BotResolvedToolCallMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[40]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotResolvedToolCallMetadata.ProtoReflect.Descriptor instead.
-func (*BotResolvedToolCallMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{40}
-}
-
-func (x *BotResolvedToolCallMetadata) GetToolCallID() string {
-	if x != nil && x.ToolCallID != nil {
-		return *x.ToolCallID
-	}
-	return ""
-}
-
-func (x *BotResolvedToolCallMetadata) GetResolutionDataSerialized() string {
-	if x != nil && x.ResolutionDataSerialized != nil {
-		return *x.ResolutionDataSerialized
-	}
-	return ""
-}
-
-type BotPttPromptMetadata struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Transcript    *string                `protobuf:"bytes,1,opt,name=transcript" json:"transcript,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BotPttPromptMetadata) Reset() {
-	*x = BotPttPromptMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[41]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotPttPromptMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotPttPromptMetadata) ProtoMessage() {}
-
-func (x *BotPttPromptMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[41]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotPttPromptMetadata.ProtoReflect.Descriptor instead.
-func (*BotPttPromptMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{41}
-}
-
-func (x *BotPttPromptMetadata) GetTranscript() string {
-	if x != nil && x.Transcript != nil {
-		return *x.Transcript
-	}
-	return ""
-}
-
-type BotInterjectionMetadata struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	TargetPromptMessageID  *string                `protobuf:"bytes,1,opt,name=targetPromptMessageID" json:"targetPromptMessageID,omitempty"`
-	FoldedPromptMessageIDs []string               `protobuf:"bytes,2,rep,name=foldedPromptMessageIDs" json:"foldedPromptMessageIDs,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *BotInterjectionMetadata) Reset() {
-	*x = BotInterjectionMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[42]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotInterjectionMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotInterjectionMetadata) ProtoMessage() {}
-
-func (x *BotInterjectionMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[42]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotInterjectionMetadata.ProtoReflect.Descriptor instead.
-func (*BotInterjectionMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{42}
-}
-
-func (x *BotInterjectionMetadata) GetTargetPromptMessageID() string {
-	if x != nil && x.TargetPromptMessageID != nil {
-		return *x.TargetPromptMessageID
-	}
-	return ""
-}
-
-func (x *BotInterjectionMetadata) GetFoldedPromptMessageIDs() []string {
-	if x != nil {
-		return x.FoldedPromptMessageIDs
-	}
-	return nil
-}
-
-type BotResponsePartMetadata struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	MorePartsExpected *bool                  `protobuf:"varint,1,opt,name=morePartsExpected" json:"morePartsExpected,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *BotResponsePartMetadata) Reset() {
-	*x = BotResponsePartMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[43]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BotResponsePartMetadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BotResponsePartMetadata) ProtoMessage() {}
-
-func (x *BotResponsePartMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[43]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BotResponsePartMetadata.ProtoReflect.Descriptor instead.
-func (*BotResponsePartMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{43}
-}
-
-func (x *BotResponsePartMetadata) GetMorePartsExpected() bool {
-	if x != nil && x.MorePartsExpected != nil {
-		return *x.MorePartsExpected
-	}
-	return false
-}
-
 type BotMetadata struct {
 	state                        protoimpl.MessageState            `protogen:"open.v1"`
 	PersonaID                    *string                           `protobuf:"bytes,2,opt,name=personaID" json:"personaID,omitempty"`
@@ -5257,6 +3671,8 @@ type BotMetadata struct {
 	ResponseStoppedByUser        *bool                             `protobuf:"varint,44,opt,name=responseStoppedByUser" json:"responseStoppedByUser,omitempty"`
 	InterjectionMetadata         *BotInterjectionMetadata          `protobuf:"bytes,45,opt,name=interjectionMetadata" json:"interjectionMetadata,omitempty"`
 	ResponsePartMetadata         *BotResponsePartMetadata          `protobuf:"bytes,46,opt,name=responsePartMetadata" json:"responsePartMetadata,omitempty"`
+	PromptTemplateMetadata       *BotPromptTemplateMetadata        `protobuf:"bytes,47,opt,name=promptTemplateMetadata" json:"promptTemplateMetadata,omitempty"`
+	StreamPhase                  *BotMetadata_StreamPhase          `protobuf:"varint,48,opt,name=streamPhase,enum=WAWebProtobufsAICommon.BotMetadata_StreamPhase" json:"streamPhase,omitempty"`
 	InternalMetadata             []byte                            `protobuf:"bytes,999,opt,name=internalMetadata" json:"internalMetadata,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
@@ -5264,7 +3680,7 @@ type BotMetadata struct {
 
 func (x *BotMetadata) Reset() {
 	*x = BotMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[44]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5276,7 +3692,7 @@ func (x *BotMetadata) String() string {
 func (*BotMetadata) ProtoMessage() {}
 
 func (x *BotMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[44]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5289,7 +3705,7 @@ func (x *BotMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotMetadata.ProtoReflect.Descriptor instead.
 func (*BotMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{44}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *BotMetadata) GetPersonaID() string {
@@ -5607,11 +4023,1723 @@ func (x *BotMetadata) GetResponsePartMetadata() *BotResponsePartMetadata {
 	return nil
 }
 
+func (x *BotMetadata) GetPromptTemplateMetadata() *BotPromptTemplateMetadata {
+	if x != nil {
+		return x.PromptTemplateMetadata
+	}
+	return nil
+}
+
+func (x *BotMetadata) GetStreamPhase() BotMetadata_StreamPhase {
+	if x != nil && x.StreamPhase != nil {
+		return *x.StreamPhase
+	}
+	return BotMetadata_UNSPECIFIED
+}
+
 func (x *BotMetadata) GetInternalMetadata() []byte {
 	if x != nil {
 		return x.InternalMetadata
 	}
 	return nil
+}
+
+type BotFeedbackMessage struct {
+	state                    protoimpl.MessageState                       `protogen:"open.v1"`
+	MessageKey               *waCommon.MessageKey                         `protobuf:"bytes,1,opt,name=messageKey" json:"messageKey,omitempty"`
+	Kind                     *BotFeedbackMessage_BotFeedbackKind          `protobuf:"varint,2,opt,name=kind,enum=WAWebProtobufsAICommon.BotFeedbackMessage_BotFeedbackKind" json:"kind,omitempty"`
+	Text                     *string                                      `protobuf:"bytes,3,opt,name=text" json:"text,omitempty"`
+	KindNegative             *uint64                                      `protobuf:"varint,4,opt,name=kindNegative" json:"kindNegative,omitempty"`
+	KindPositive             *uint64                                      `protobuf:"varint,5,opt,name=kindPositive" json:"kindPositive,omitempty"`
+	KindReport               *BotFeedbackMessage_ReportKind               `protobuf:"varint,6,opt,name=kindReport,enum=WAWebProtobufsAICommon.BotFeedbackMessage_ReportKind" json:"kindReport,omitempty"`
+	SideBySideSurveyMetadata *BotFeedbackMessage_SideBySideSurveyMetadata `protobuf:"bytes,7,opt,name=sideBySideSurveyMetadata" json:"sideBySideSurveyMetadata,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *BotFeedbackMessage) Reset() {
+	*x = BotFeedbackMessage{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotFeedbackMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotFeedbackMessage) ProtoMessage() {}
+
+func (x *BotFeedbackMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotFeedbackMessage.ProtoReflect.Descriptor instead.
+func (*BotFeedbackMessage) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *BotFeedbackMessage) GetMessageKey() *waCommon.MessageKey {
+	if x != nil {
+		return x.MessageKey
+	}
+	return nil
+}
+
+func (x *BotFeedbackMessage) GetKind() BotFeedbackMessage_BotFeedbackKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return BotFeedbackMessage_BOT_FEEDBACK_POSITIVE
+}
+
+func (x *BotFeedbackMessage) GetText() string {
+	if x != nil && x.Text != nil {
+		return *x.Text
+	}
+	return ""
+}
+
+func (x *BotFeedbackMessage) GetKindNegative() uint64 {
+	if x != nil && x.KindNegative != nil {
+		return *x.KindNegative
+	}
+	return 0
+}
+
+func (x *BotFeedbackMessage) GetKindPositive() uint64 {
+	if x != nil && x.KindPositive != nil {
+		return *x.KindPositive
+	}
+	return 0
+}
+
+func (x *BotFeedbackMessage) GetKindReport() BotFeedbackMessage_ReportKind {
+	if x != nil && x.KindReport != nil {
+		return *x.KindReport
+	}
+	return BotFeedbackMessage_NONE
+}
+
+func (x *BotFeedbackMessage) GetSideBySideSurveyMetadata() *BotFeedbackMessage_SideBySideSurveyMetadata {
+	if x != nil {
+		return x.SideBySideSurveyMetadata
+	}
+	return nil
+}
+
+type BotDocumentMessageMetadata struct {
+	state         protoimpl.MessageState                         `protogen:"open.v1"`
+	PluginType    *BotDocumentMessageMetadata_DocumentPluginType `protobuf:"varint,1,opt,name=pluginType,enum=WAWebProtobufsAICommon.BotDocumentMessageMetadata_DocumentPluginType" json:"pluginType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotDocumentMessageMetadata) Reset() {
+	*x = BotDocumentMessageMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotDocumentMessageMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotDocumentMessageMetadata) ProtoMessage() {}
+
+func (x *BotDocumentMessageMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotDocumentMessageMetadata.ProtoReflect.Descriptor instead.
+func (*BotDocumentMessageMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *BotDocumentMessageMetadata) GetPluginType() BotDocumentMessageMetadata_DocumentPluginType {
+	if x != nil && x.PluginType != nil {
+		return *x.PluginType
+	}
+	return BotDocumentMessageMetadata_TEXT_EXTRACTION
+}
+
+type AIHomeState struct {
+	state               protoimpl.MessageState      `protogen:"open.v1"`
+	LastFetchTime       *int64                      `protobuf:"varint,1,opt,name=lastFetchTime" json:"lastFetchTime,omitempty"`
+	CapabilityOptions   []*AIHomeState_AIHomeOption `protobuf:"bytes,2,rep,name=capabilityOptions" json:"capabilityOptions,omitempty"`
+	ConversationOptions []*AIHomeState_AIHomeOption `protobuf:"bytes,3,rep,name=conversationOptions" json:"conversationOptions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AIHomeState) Reset() {
+	*x = AIHomeState{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AIHomeState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AIHomeState) ProtoMessage() {}
+
+func (x *AIHomeState) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AIHomeState.ProtoReflect.Descriptor instead.
+func (*AIHomeState) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *AIHomeState) GetLastFetchTime() int64 {
+	if x != nil && x.LastFetchTime != nil {
+		return *x.LastFetchTime
+	}
+	return 0
+}
+
+func (x *AIHomeState) GetCapabilityOptions() []*AIHomeState_AIHomeOption {
+	if x != nil {
+		return x.CapabilityOptions
+	}
+	return nil
+}
+
+func (x *AIHomeState) GetConversationOptions() []*AIHomeState_AIHomeOption {
+	if x != nil {
+		return x.ConversationOptions
+	}
+	return nil
+}
+
+type BotInfrastructureDiagnostics struct {
+	state         protoimpl.MessageState                   `protogen:"open.v1"`
+	BotBackend    *BotInfrastructureDiagnostics_BotBackend `protobuf:"varint,1,opt,name=botBackend,enum=WAWebProtobufsAICommon.BotInfrastructureDiagnostics_BotBackend" json:"botBackend,omitempty"`
+	ToolsUsed     []string                                 `protobuf:"bytes,2,rep,name=toolsUsed" json:"toolsUsed,omitempty"`
+	IsThinking    *bool                                    `protobuf:"varint,3,opt,name=isThinking" json:"isThinking,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotInfrastructureDiagnostics) Reset() {
+	*x = BotInfrastructureDiagnostics{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotInfrastructureDiagnostics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotInfrastructureDiagnostics) ProtoMessage() {}
+
+func (x *BotInfrastructureDiagnostics) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotInfrastructureDiagnostics.ProtoReflect.Descriptor instead.
+func (*BotInfrastructureDiagnostics) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *BotInfrastructureDiagnostics) GetBotBackend() BotInfrastructureDiagnostics_BotBackend {
+	if x != nil && x.BotBackend != nil {
+		return *x.BotBackend
+	}
+	return BotInfrastructureDiagnostics_AAPI
+}
+
+func (x *BotInfrastructureDiagnostics) GetToolsUsed() []string {
+	if x != nil {
+		return x.ToolsUsed
+	}
+	return nil
+}
+
+func (x *BotInfrastructureDiagnostics) GetIsThinking() bool {
+	if x != nil && x.IsThinking != nil {
+		return *x.IsThinking
+	}
+	return false
+}
+
+type BizAIMetadataSync struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Operation:
+	//
+	//	*BizAIMetadataSync_ServerEvent_
+	Operation     isBizAIMetadataSync_Operation `protobuf_oneof:"operation"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BizAIMetadataSync) Reset() {
+	*x = BizAIMetadataSync{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BizAIMetadataSync) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BizAIMetadataSync) ProtoMessage() {}
+
+func (x *BizAIMetadataSync) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BizAIMetadataSync.ProtoReflect.Descriptor instead.
+func (*BizAIMetadataSync) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *BizAIMetadataSync) GetOperation() isBizAIMetadataSync_Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+func (x *BizAIMetadataSync) GetServerEvent() *BizAIMetadataSync_ServerEvent {
+	if x != nil {
+		if x, ok := x.Operation.(*BizAIMetadataSync_ServerEvent_); ok {
+			return x.ServerEvent
+		}
+	}
+	return nil
+}
+
+type isBizAIMetadataSync_Operation interface {
+	isBizAIMetadataSync_Operation()
+}
+
+type BizAIMetadataSync_ServerEvent_ struct {
+	ServerEvent *BizAIMetadataSync_ServerEvent `protobuf:"bytes,1,opt,name=serverEvent,oneof"`
+}
+
+func (*BizAIMetadataSync_ServerEvent_) isBizAIMetadataSync_Operation() {}
+
+type BotSuggestedPromptMetadata struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	SuggestedPrompts    []string               `protobuf:"bytes,1,rep,name=suggestedPrompts" json:"suggestedPrompts,omitempty"`
+	SelectedPromptIndex *uint32                `protobuf:"varint,2,opt,name=selectedPromptIndex" json:"selectedPromptIndex,omitempty"`
+	PromptSuggestions   *BotPromptSuggestions  `protobuf:"bytes,3,opt,name=promptSuggestions" json:"promptSuggestions,omitempty"`
+	SelectedPromptID    *string                `protobuf:"bytes,4,opt,name=selectedPromptID" json:"selectedPromptID,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *BotSuggestedPromptMetadata) Reset() {
+	*x = BotSuggestedPromptMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotSuggestedPromptMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotSuggestedPromptMetadata) ProtoMessage() {}
+
+func (x *BotSuggestedPromptMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotSuggestedPromptMetadata.ProtoReflect.Descriptor instead.
+func (*BotSuggestedPromptMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *BotSuggestedPromptMetadata) GetSuggestedPrompts() []string {
+	if x != nil {
+		return x.SuggestedPrompts
+	}
+	return nil
+}
+
+func (x *BotSuggestedPromptMetadata) GetSelectedPromptIndex() uint32 {
+	if x != nil && x.SelectedPromptIndex != nil {
+		return *x.SelectedPromptIndex
+	}
+	return 0
+}
+
+func (x *BotSuggestedPromptMetadata) GetPromptSuggestions() *BotPromptSuggestions {
+	if x != nil {
+		return x.PromptSuggestions
+	}
+	return nil
+}
+
+func (x *BotSuggestedPromptMetadata) GetSelectedPromptID() string {
+	if x != nil && x.SelectedPromptID != nil {
+		return *x.SelectedPromptID
+	}
+	return ""
+}
+
+type BotPromptSuggestions struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Suggestions   []*BotPromptSuggestion `protobuf:"bytes,1,rep,name=suggestions" json:"suggestions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotPromptSuggestions) Reset() {
+	*x = BotPromptSuggestions{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotPromptSuggestions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotPromptSuggestions) ProtoMessage() {}
+
+func (x *BotPromptSuggestions) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotPromptSuggestions.ProtoReflect.Descriptor instead.
+func (*BotPromptSuggestions) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *BotPromptSuggestions) GetSuggestions() []*BotPromptSuggestion {
+	if x != nil {
+		return x.Suggestions
+	}
+	return nil
+}
+
+type BotPromptSuggestion struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Prompt        *string                `protobuf:"bytes,1,opt,name=prompt" json:"prompt,omitempty"`
+	PromptID      *string                `protobuf:"bytes,2,opt,name=promptID" json:"promptID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotPromptSuggestion) Reset() {
+	*x = BotPromptSuggestion{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotPromptSuggestion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotPromptSuggestion) ProtoMessage() {}
+
+func (x *BotPromptSuggestion) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotPromptSuggestion.ProtoReflect.Descriptor instead.
+func (*BotPromptSuggestion) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *BotPromptSuggestion) GetPrompt() string {
+	if x != nil && x.Prompt != nil {
+		return *x.Prompt
+	}
+	return ""
+}
+
+func (x *BotPromptSuggestion) GetPromptID() string {
+	if x != nil && x.PromptID != nil {
+		return *x.PromptID
+	}
+	return ""
+}
+
+type BotLinkedAccountsMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accounts      []*BotLinkedAccount    `protobuf:"bytes,1,rep,name=accounts" json:"accounts,omitempty"`
+	AcAuthTokens  []byte                 `protobuf:"bytes,2,opt,name=acAuthTokens" json:"acAuthTokens,omitempty"`
+	AcErrorCode   *int32                 `protobuf:"varint,3,opt,name=acErrorCode" json:"acErrorCode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotLinkedAccountsMetadata) Reset() {
+	*x = BotLinkedAccountsMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotLinkedAccountsMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotLinkedAccountsMetadata) ProtoMessage() {}
+
+func (x *BotLinkedAccountsMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotLinkedAccountsMetadata.ProtoReflect.Descriptor instead.
+func (*BotLinkedAccountsMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *BotLinkedAccountsMetadata) GetAccounts() []*BotLinkedAccount {
+	if x != nil {
+		return x.Accounts
+	}
+	return nil
+}
+
+func (x *BotLinkedAccountsMetadata) GetAcAuthTokens() []byte {
+	if x != nil {
+		return x.AcAuthTokens
+	}
+	return nil
+}
+
+func (x *BotLinkedAccountsMetadata) GetAcErrorCode() int32 {
+	if x != nil && x.AcErrorCode != nil {
+		return *x.AcErrorCode
+	}
+	return 0
+}
+
+type BotMemoryMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AddedFacts    []*BotMemoryFact       `protobuf:"bytes,1,rep,name=addedFacts" json:"addedFacts,omitempty"`
+	RemovedFacts  []*BotMemoryFact       `protobuf:"bytes,2,rep,name=removedFacts" json:"removedFacts,omitempty"`
+	Disclaimer    *string                `protobuf:"bytes,3,opt,name=disclaimer" json:"disclaimer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotMemoryMetadata) Reset() {
+	*x = BotMemoryMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotMemoryMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotMemoryMetadata) ProtoMessage() {}
+
+func (x *BotMemoryMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotMemoryMetadata.ProtoReflect.Descriptor instead.
+func (*BotMemoryMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *BotMemoryMetadata) GetAddedFacts() []*BotMemoryFact {
+	if x != nil {
+		return x.AddedFacts
+	}
+	return nil
+}
+
+func (x *BotMemoryMetadata) GetRemovedFacts() []*BotMemoryFact {
+	if x != nil {
+		return x.RemovedFacts
+	}
+	return nil
+}
+
+func (x *BotMemoryMetadata) GetDisclaimer() string {
+	if x != nil && x.Disclaimer != nil {
+		return *x.Disclaimer
+	}
+	return ""
+}
+
+type BotMemoryFact struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Fact          *string                `protobuf:"bytes,1,opt,name=fact" json:"fact,omitempty"`
+	FactID        *string                `protobuf:"bytes,2,opt,name=factID" json:"factID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotMemoryFact) Reset() {
+	*x = BotMemoryFact{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotMemoryFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotMemoryFact) ProtoMessage() {}
+
+func (x *BotMemoryFact) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotMemoryFact.ProtoReflect.Descriptor instead.
+func (*BotMemoryFact) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *BotMemoryFact) GetFact() string {
+	if x != nil && x.Fact != nil {
+		return *x.Fact
+	}
+	return ""
+}
+
+func (x *BotMemoryFact) GetFactID() string {
+	if x != nil && x.FactID != nil {
+		return *x.FactID
+	}
+	return ""
+}
+
+type BotSignatureVerificationMetadata struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	Proofs        []*BotSignatureVerificationUseCaseProof `protobuf:"bytes,1,rep,name=proofs" json:"proofs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotSignatureVerificationMetadata) Reset() {
+	*x = BotSignatureVerificationMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotSignatureVerificationMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotSignatureVerificationMetadata) ProtoMessage() {}
+
+func (x *BotSignatureVerificationMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotSignatureVerificationMetadata.ProtoReflect.Descriptor instead.
+func (*BotSignatureVerificationMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *BotSignatureVerificationMetadata) GetProofs() []*BotSignatureVerificationUseCaseProof {
+	if x != nil {
+		return x.Proofs
+	}
+	return nil
+}
+
+type BotRenderingMetadata struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Keywords      []*BotRenderingMetadata_Keyword `protobuf:"bytes,1,rep,name=keywords" json:"keywords,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotRenderingMetadata) Reset() {
+	*x = BotRenderingMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotRenderingMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotRenderingMetadata) ProtoMessage() {}
+
+func (x *BotRenderingMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotRenderingMetadata.ProtoReflect.Descriptor instead.
+func (*BotRenderingMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *BotRenderingMetadata) GetKeywords() []*BotRenderingMetadata_Keyword {
+	if x != nil {
+		return x.Keywords
+	}
+	return nil
+}
+
+type BotMetricsMetadata struct {
+	state                 protoimpl.MessageState      `protogen:"open.v1"`
+	DestinationID         *string                     `protobuf:"bytes,1,opt,name=destinationID" json:"destinationID,omitempty"`
+	DestinationEntryPoint *BotMetricsEntryPoint       `protobuf:"varint,2,opt,name=destinationEntryPoint,enum=WAWebProtobufsAICommon.BotMetricsEntryPoint" json:"destinationEntryPoint,omitempty"`
+	ThreadOrigin          *BotMetricsThreadEntryPoint `protobuf:"varint,3,opt,name=threadOrigin,enum=WAWebProtobufsAICommon.BotMetricsThreadEntryPoint" json:"threadOrigin,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *BotMetricsMetadata) Reset() {
+	*x = BotMetricsMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotMetricsMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotMetricsMetadata) ProtoMessage() {}
+
+func (x *BotMetricsMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotMetricsMetadata.ProtoReflect.Descriptor instead.
+func (*BotMetricsMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *BotMetricsMetadata) GetDestinationID() string {
+	if x != nil && x.DestinationID != nil {
+		return *x.DestinationID
+	}
+	return ""
+}
+
+func (x *BotMetricsMetadata) GetDestinationEntryPoint() BotMetricsEntryPoint {
+	if x != nil && x.DestinationEntryPoint != nil {
+		return *x.DestinationEntryPoint
+	}
+	return BotMetricsEntryPoint_UNDEFINED_ENTRY_POINT
+}
+
+func (x *BotMetricsMetadata) GetThreadOrigin() BotMetricsThreadEntryPoint {
+	if x != nil && x.ThreadOrigin != nil {
+		return *x.ThreadOrigin
+	}
+	return BotMetricsThreadEntryPoint_AI_TAB_THREAD
+}
+
+type BotSessionMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionID     *string                `protobuf:"bytes,1,opt,name=sessionID" json:"sessionID,omitempty"`
+	SessionSource *BotSessionSource      `protobuf:"varint,2,opt,name=sessionSource,enum=WAWebProtobufsAICommon.BotSessionSource" json:"sessionSource,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotSessionMetadata) Reset() {
+	*x = BotSessionMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotSessionMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotSessionMetadata) ProtoMessage() {}
+
+func (x *BotSessionMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotSessionMetadata.ProtoReflect.Descriptor instead.
+func (*BotSessionMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *BotSessionMetadata) GetSessionID() string {
+	if x != nil && x.SessionID != nil {
+		return *x.SessionID
+	}
+	return ""
+}
+
+func (x *BotSessionMetadata) GetSessionSource() BotSessionSource {
+	if x != nil && x.SessionSource != nil {
+		return *x.SessionSource
+	}
+	return BotSessionSource_NONE
+}
+
+type BotMemuMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FaceImages    []*BotMediaMetadata    `protobuf:"bytes,1,rep,name=faceImages" json:"faceImages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotMemuMetadata) Reset() {
+	*x = BotMemuMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotMemuMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotMemuMetadata) ProtoMessage() {}
+
+func (x *BotMemuMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotMemuMetadata.ProtoReflect.Descriptor instead.
+func (*BotMemuMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *BotMemuMetadata) GetFaceImages() []*BotMediaMetadata {
+	if x != nil {
+		return x.FaceImages
+	}
+	return nil
+}
+
+type InThreadSurveyMetadata struct {
+	state                    protoimpl.MessageState                                       `protogen:"open.v1"`
+	TessaSessionID           *string                                                      `protobuf:"bytes,1,opt,name=tessaSessionID" json:"tessaSessionID,omitempty"`
+	SimonSessionID           *string                                                      `protobuf:"bytes,2,opt,name=simonSessionID" json:"simonSessionID,omitempty"`
+	SimonSurveyID            *string                                                      `protobuf:"bytes,3,opt,name=simonSurveyID" json:"simonSurveyID,omitempty"`
+	TessaRootID              *string                                                      `protobuf:"bytes,4,opt,name=tessaRootID" json:"tessaRootID,omitempty"`
+	RequestID                *string                                                      `protobuf:"bytes,5,opt,name=requestID" json:"requestID,omitempty"`
+	TessaEvent               *string                                                      `protobuf:"bytes,6,opt,name=tessaEvent" json:"tessaEvent,omitempty"`
+	InvitationHeaderText     *string                                                      `protobuf:"bytes,7,opt,name=invitationHeaderText" json:"invitationHeaderText,omitempty"`
+	InvitationBodyText       *string                                                      `protobuf:"bytes,8,opt,name=invitationBodyText" json:"invitationBodyText,omitempty"`
+	InvitationCtaText        *string                                                      `protobuf:"bytes,9,opt,name=invitationCtaText" json:"invitationCtaText,omitempty"`
+	InvitationCtaURL         *string                                                      `protobuf:"bytes,10,opt,name=invitationCtaURL" json:"invitationCtaURL,omitempty"`
+	SurveyTitle              *string                                                      `protobuf:"bytes,11,opt,name=surveyTitle" json:"surveyTitle,omitempty"`
+	Questions                []*InThreadSurveyMetadata_InThreadSurveyQuestion             `protobuf:"bytes,12,rep,name=questions" json:"questions,omitempty"`
+	SurveyContinueButtonText *string                                                      `protobuf:"bytes,13,opt,name=surveyContinueButtonText" json:"surveyContinueButtonText,omitempty"`
+	SurveySubmitButtonText   *string                                                      `protobuf:"bytes,14,opt,name=surveySubmitButtonText" json:"surveySubmitButtonText,omitempty"`
+	PrivacyStatementFull     *string                                                      `protobuf:"bytes,15,opt,name=privacyStatementFull" json:"privacyStatementFull,omitempty"`
+	PrivacyStatementParts    []*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart `protobuf:"bytes,16,rep,name=privacyStatementParts" json:"privacyStatementParts,omitempty"`
+	FeedbackToastText        *string                                                      `protobuf:"bytes,17,opt,name=feedbackToastText" json:"feedbackToastText,omitempty"`
+	StartQuestionIndex       *int32                                                       `protobuf:"varint,18,opt,name=startQuestionIndex" json:"startQuestionIndex,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *InThreadSurveyMetadata) Reset() {
+	*x = InThreadSurveyMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InThreadSurveyMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InThreadSurveyMetadata) ProtoMessage() {}
+
+func (x *InThreadSurveyMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InThreadSurveyMetadata.ProtoReflect.Descriptor instead.
+func (*InThreadSurveyMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *InThreadSurveyMetadata) GetTessaSessionID() string {
+	if x != nil && x.TessaSessionID != nil {
+		return *x.TessaSessionID
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetSimonSessionID() string {
+	if x != nil && x.SimonSessionID != nil {
+		return *x.SimonSessionID
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetSimonSurveyID() string {
+	if x != nil && x.SimonSurveyID != nil {
+		return *x.SimonSurveyID
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetTessaRootID() string {
+	if x != nil && x.TessaRootID != nil {
+		return *x.TessaRootID
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetRequestID() string {
+	if x != nil && x.RequestID != nil {
+		return *x.RequestID
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetTessaEvent() string {
+	if x != nil && x.TessaEvent != nil {
+		return *x.TessaEvent
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetInvitationHeaderText() string {
+	if x != nil && x.InvitationHeaderText != nil {
+		return *x.InvitationHeaderText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetInvitationBodyText() string {
+	if x != nil && x.InvitationBodyText != nil {
+		return *x.InvitationBodyText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetInvitationCtaText() string {
+	if x != nil && x.InvitationCtaText != nil {
+		return *x.InvitationCtaText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetInvitationCtaURL() string {
+	if x != nil && x.InvitationCtaURL != nil {
+		return *x.InvitationCtaURL
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetSurveyTitle() string {
+	if x != nil && x.SurveyTitle != nil {
+		return *x.SurveyTitle
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetQuestions() []*InThreadSurveyMetadata_InThreadSurveyQuestion {
+	if x != nil {
+		return x.Questions
+	}
+	return nil
+}
+
+func (x *InThreadSurveyMetadata) GetSurveyContinueButtonText() string {
+	if x != nil && x.SurveyContinueButtonText != nil {
+		return *x.SurveyContinueButtonText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetSurveySubmitButtonText() string {
+	if x != nil && x.SurveySubmitButtonText != nil {
+		return *x.SurveySubmitButtonText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetPrivacyStatementFull() string {
+	if x != nil && x.PrivacyStatementFull != nil {
+		return *x.PrivacyStatementFull
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetPrivacyStatementParts() []*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart {
+	if x != nil {
+		return x.PrivacyStatementParts
+	}
+	return nil
+}
+
+func (x *InThreadSurveyMetadata) GetFeedbackToastText() string {
+	if x != nil && x.FeedbackToastText != nil {
+		return *x.FeedbackToastText
+	}
+	return ""
+}
+
+func (x *InThreadSurveyMetadata) GetStartQuestionIndex() int32 {
+	if x != nil && x.StartQuestionIndex != nil {
+		return *x.StartQuestionIndex
+	}
+	return 0
+}
+
+type BotMessageOriginMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origins       []*BotMessageOrigin    `protobuf:"bytes,1,rep,name=origins" json:"origins,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotMessageOriginMetadata) Reset() {
+	*x = BotMessageOriginMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotMessageOriginMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotMessageOriginMetadata) ProtoMessage() {}
+
+func (x *BotMessageOriginMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotMessageOriginMetadata.ProtoReflect.Descriptor instead.
+func (*BotMessageOriginMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *BotMessageOriginMetadata) GetOrigins() []*BotMessageOrigin {
+	if x != nil {
+		return x.Origins
+	}
+	return nil
+}
+
+type BotUnifiedResponseMutation struct {
+	state                    protoimpl.MessageState                             `protogen:"open.v1"`
+	SbsMetadata              *BotUnifiedResponseMutation_SideBySideMetadata     `protobuf:"bytes,1,opt,name=sbsMetadata" json:"sbsMetadata,omitempty"`
+	MediaDetailsMetadataList []*BotUnifiedResponseMutation_MediaDetailsMetadata `protobuf:"bytes,2,rep,name=mediaDetailsMetadataList" json:"mediaDetailsMetadataList,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *BotUnifiedResponseMutation) Reset() {
+	*x = BotUnifiedResponseMutation{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotUnifiedResponseMutation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotUnifiedResponseMutation) ProtoMessage() {}
+
+func (x *BotUnifiedResponseMutation) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotUnifiedResponseMutation.ProtoReflect.Descriptor instead.
+func (*BotUnifiedResponseMutation) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *BotUnifiedResponseMutation) GetSbsMetadata() *BotUnifiedResponseMutation_SideBySideMetadata {
+	if x != nil {
+		return x.SbsMetadata
+	}
+	return nil
+}
+
+func (x *BotUnifiedResponseMutation) GetMediaDetailsMetadataList() []*BotUnifiedResponseMutation_MediaDetailsMetadata {
+	if x != nil {
+		return x.MediaDetailsMetadataList
+	}
+	return nil
+}
+
+type AIMediaCollectionMetadata struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CollectionID     *string                `protobuf:"bytes,1,opt,name=collectionID" json:"collectionID,omitempty"`
+	UploadOrderIndex *uint32                `protobuf:"varint,2,opt,name=uploadOrderIndex" json:"uploadOrderIndex,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AIMediaCollectionMetadata) Reset() {
+	*x = AIMediaCollectionMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AIMediaCollectionMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AIMediaCollectionMetadata) ProtoMessage() {}
+
+func (x *AIMediaCollectionMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AIMediaCollectionMetadata.ProtoReflect.Descriptor instead.
+func (*AIMediaCollectionMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *AIMediaCollectionMetadata) GetCollectionID() string {
+	if x != nil && x.CollectionID != nil {
+		return *x.CollectionID
+	}
+	return ""
+}
+
+func (x *AIMediaCollectionMetadata) GetUploadOrderIndex() uint32 {
+	if x != nil && x.UploadOrderIndex != nil {
+		return *x.UploadOrderIndex
+	}
+	return 0
+}
+
+type AIMediaCollectionMessage struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	CollectionID       *string                `protobuf:"bytes,1,opt,name=collectionID" json:"collectionID,omitempty"`
+	ExpectedMediaCount *uint32                `protobuf:"varint,2,opt,name=expectedMediaCount" json:"expectedMediaCount,omitempty"`
+	HasGlobalCaption   *bool                  `protobuf:"varint,3,opt,name=hasGlobalCaption" json:"hasGlobalCaption,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AIMediaCollectionMessage) Reset() {
+	*x = AIMediaCollectionMessage{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AIMediaCollectionMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AIMediaCollectionMessage) ProtoMessage() {}
+
+func (x *AIMediaCollectionMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AIMediaCollectionMessage.ProtoReflect.Descriptor instead.
+func (*AIMediaCollectionMessage) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *AIMediaCollectionMessage) GetCollectionID() string {
+	if x != nil && x.CollectionID != nil {
+		return *x.CollectionID
+	}
+	return ""
+}
+
+func (x *AIMediaCollectionMessage) GetExpectedMediaCount() uint32 {
+	if x != nil && x.ExpectedMediaCount != nil {
+		return *x.ExpectedMediaCount
+	}
+	return 0
+}
+
+func (x *AIMediaCollectionMessage) GetHasGlobalCaption() bool {
+	if x != nil && x.HasGlobalCaption != nil {
+		return *x.HasGlobalCaption
+	}
+	return false
+}
+
+type HatchMetadataSync struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []byte                 `protobuf:"bytes,1,opt,name=data" json:"data,omitempty"`
+	TimestampMS   *int64                 `protobuf:"varint,2,opt,name=timestampMS" json:"timestampMS,omitempty"`
+	RequestID     *string                `protobuf:"bytes,3,opt,name=requestID" json:"requestID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HatchMetadataSync) Reset() {
+	*x = HatchMetadataSync{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HatchMetadataSync) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HatchMetadataSync) ProtoMessage() {}
+
+func (x *HatchMetadataSync) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HatchMetadataSync.ProtoReflect.Descriptor instead.
+func (*HatchMetadataSync) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *HatchMetadataSync) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *HatchMetadataSync) GetTimestampMS() int64 {
+	if x != nil && x.TimestampMS != nil {
+		return *x.TimestampMS
+	}
+	return 0
+}
+
+func (x *HatchMetadataSync) GetRequestID() string {
+	if x != nil && x.RequestID != nil {
+		return *x.RequestID
+	}
+	return ""
+}
+
+type AIMetadataOperation struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	HatchMetadataSync *HatchMetadataSync     `protobuf:"bytes,1,opt,name=hatchMetadataSync" json:"hatchMetadataSync,omitempty"`
+	BizAiMetadataSync *BizAIMetadataSync     `protobuf:"bytes,2,opt,name=bizAiMetadataSync" json:"bizAiMetadataSync,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AIMetadataOperation) Reset() {
+	*x = AIMetadataOperation{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AIMetadataOperation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AIMetadataOperation) ProtoMessage() {}
+
+func (x *AIMetadataOperation) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AIMetadataOperation.ProtoReflect.Descriptor instead.
+func (*AIMetadataOperation) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *AIMetadataOperation) GetHatchMetadataSync() *HatchMetadataSync {
+	if x != nil {
+		return x.HatchMetadataSync
+	}
+	return nil
+}
+
+func (x *AIMetadataOperation) GetBizAiMetadataSync() *BizAIMetadataSync {
+	if x != nil {
+		return x.BizAiMetadataSync
+	}
+	return nil
+}
+
+type BotCommandMetadata struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	CommandName        *string                `protobuf:"bytes,1,opt,name=commandName" json:"commandName,omitempty"`
+	CommandDescription *string                `protobuf:"bytes,2,opt,name=commandDescription" json:"commandDescription,omitempty"`
+	CommandPrompt      *string                `protobuf:"bytes,3,opt,name=commandPrompt" json:"commandPrompt,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *BotCommandMetadata) Reset() {
+	*x = BotCommandMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotCommandMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotCommandMetadata) ProtoMessage() {}
+
+func (x *BotCommandMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotCommandMetadata.ProtoReflect.Descriptor instead.
+func (*BotCommandMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *BotCommandMetadata) GetCommandName() string {
+	if x != nil && x.CommandName != nil {
+		return *x.CommandName
+	}
+	return ""
+}
+
+func (x *BotCommandMetadata) GetCommandDescription() string {
+	if x != nil && x.CommandDescription != nil {
+		return *x.CommandDescription
+	}
+	return ""
+}
+
+func (x *BotCommandMetadata) GetCommandPrompt() string {
+	if x != nil && x.CommandPrompt != nil {
+		return *x.CommandPrompt
+	}
+	return ""
+}
+
+type BotResolvedToolCallMetadata struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	ToolCallID               *string                `protobuf:"bytes,1,opt,name=toolCallID" json:"toolCallID,omitempty"`
+	ResolutionDataSerialized *string                `protobuf:"bytes,2,opt,name=resolutionDataSerialized" json:"resolutionDataSerialized,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *BotResolvedToolCallMetadata) Reset() {
+	*x = BotResolvedToolCallMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotResolvedToolCallMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotResolvedToolCallMetadata) ProtoMessage() {}
+
+func (x *BotResolvedToolCallMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotResolvedToolCallMetadata.ProtoReflect.Descriptor instead.
+func (*BotResolvedToolCallMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *BotResolvedToolCallMetadata) GetToolCallID() string {
+	if x != nil && x.ToolCallID != nil {
+		return *x.ToolCallID
+	}
+	return ""
+}
+
+func (x *BotResolvedToolCallMetadata) GetResolutionDataSerialized() string {
+	if x != nil && x.ResolutionDataSerialized != nil {
+		return *x.ResolutionDataSerialized
+	}
+	return ""
+}
+
+type BotPttPromptMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Transcript    *string                `protobuf:"bytes,1,opt,name=transcript" json:"transcript,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotPttPromptMetadata) Reset() {
+	*x = BotPttPromptMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotPttPromptMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotPttPromptMetadata) ProtoMessage() {}
+
+func (x *BotPttPromptMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotPttPromptMetadata.ProtoReflect.Descriptor instead.
+func (*BotPttPromptMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *BotPttPromptMetadata) GetTranscript() string {
+	if x != nil && x.Transcript != nil {
+		return *x.Transcript
+	}
+	return ""
+}
+
+type BotInterjectionMetadata struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	TargetPromptMessageID  *string                `protobuf:"bytes,1,opt,name=targetPromptMessageID" json:"targetPromptMessageID,omitempty"`
+	FoldedPromptMessageIDs []string               `protobuf:"bytes,2,rep,name=foldedPromptMessageIDs" json:"foldedPromptMessageIDs,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *BotInterjectionMetadata) Reset() {
+	*x = BotInterjectionMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotInterjectionMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotInterjectionMetadata) ProtoMessage() {}
+
+func (x *BotInterjectionMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotInterjectionMetadata.ProtoReflect.Descriptor instead.
+func (*BotInterjectionMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *BotInterjectionMetadata) GetTargetPromptMessageID() string {
+	if x != nil && x.TargetPromptMessageID != nil {
+		return *x.TargetPromptMessageID
+	}
+	return ""
+}
+
+func (x *BotInterjectionMetadata) GetFoldedPromptMessageIDs() []string {
+	if x != nil {
+		return x.FoldedPromptMessageIDs
+	}
+	return nil
+}
+
+type BotResponsePartMetadata struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	MorePartsExpected *bool                  `protobuf:"varint,1,opt,name=morePartsExpected" json:"morePartsExpected,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *BotResponsePartMetadata) Reset() {
+	*x = BotResponsePartMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotResponsePartMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotResponsePartMetadata) ProtoMessage() {}
+
+func (x *BotResponsePartMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotResponsePartMetadata.ProtoReflect.Descriptor instead.
+func (*BotResponsePartMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *BotResponsePartMetadata) GetMorePartsExpected() bool {
+	if x != nil && x.MorePartsExpected != nil {
+		return *x.MorePartsExpected
+	}
+	return false
+}
+
+type BotPromptTemplateMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PromptKey     *string                `protobuf:"bytes,1,opt,name=promptKey" json:"promptKey,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BotPromptTemplateMetadata) Reset() {
+	*x = BotPromptTemplateMetadata{}
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BotPromptTemplateMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BotPromptTemplateMetadata) ProtoMessage() {}
+
+func (x *BotPromptTemplateMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BotPromptTemplateMetadata.ProtoReflect.Descriptor instead.
+func (*BotPromptTemplateMetadata) Descriptor() ([]byte, []int) {
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *BotPromptTemplateMetadata) GetPromptKey() string {
+	if x != nil && x.PromptKey != nil {
+		return *x.PromptKey
+	}
+	return ""
 }
 
 type AISubscriptionUpsellMetadata struct {
@@ -5623,7 +5751,7 @@ type AISubscriptionUpsellMetadata struct {
 
 func (x *AISubscriptionUpsellMetadata) Reset() {
 	*x = AISubscriptionUpsellMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[45]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5635,7 +5763,7 @@ func (x *AISubscriptionUpsellMetadata) String() string {
 func (*AISubscriptionUpsellMetadata) ProtoMessage() {}
 
 func (x *AISubscriptionUpsellMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[45]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5648,7 +5776,7 @@ func (x *AISubscriptionUpsellMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AISubscriptionUpsellMetadata.ProtoReflect.Descriptor instead.
 func (*AISubscriptionUpsellMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{45}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AISubscriptionUpsellMetadata) GetRequestType() AISubscriptionRequestType {
@@ -5667,7 +5795,7 @@ type BotGroupMetadata struct {
 
 func (x *BotGroupMetadata) Reset() {
 	*x = BotGroupMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[46]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5679,7 +5807,7 @@ func (x *BotGroupMetadata) String() string {
 func (*BotGroupMetadata) ProtoMessage() {}
 
 func (x *BotGroupMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[46]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5692,7 +5820,7 @@ func (x *BotGroupMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotGroupMetadata.ProtoReflect.Descriptor instead.
 func (*BotGroupMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{46}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BotGroupMetadata) GetParticipantsMetadata() []*BotGroupParticipantMetadata {
@@ -5711,7 +5839,7 @@ type BotHistoryShareMetadata struct {
 
 func (x *BotHistoryShareMetadata) Reset() {
 	*x = BotHistoryShareMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[47]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5723,7 +5851,7 @@ func (x *BotHistoryShareMetadata) String() string {
 func (*BotHistoryShareMetadata) ProtoMessage() {}
 
 func (x *BotHistoryShareMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[47]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5736,7 +5864,7 @@ func (x *BotHistoryShareMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotHistoryShareMetadata.ProtoReflect.Descriptor instead.
 func (*BotHistoryShareMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{47}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *BotHistoryShareMetadata) GetParticipantsMetadata() []*BotGroupParticipantMetadata {
@@ -5756,7 +5884,7 @@ type BotRenderingConfigMetadata struct {
 
 func (x *BotRenderingConfigMetadata) Reset() {
 	*x = BotRenderingConfigMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[48]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5768,7 +5896,7 @@ func (x *BotRenderingConfigMetadata) String() string {
 func (*BotRenderingConfigMetadata) ProtoMessage() {}
 
 func (x *BotRenderingConfigMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[48]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5781,7 +5909,7 @@ func (x *BotRenderingConfigMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotRenderingConfigMetadata.ProtoReflect.Descriptor instead.
 func (*BotRenderingConfigMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{48}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *BotRenderingConfigMetadata) GetBloksVersioningID() string {
@@ -5807,7 +5935,7 @@ type BotGroupParticipantMetadata struct {
 
 func (x *BotGroupParticipantMetadata) Reset() {
 	*x = BotGroupParticipantMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[49]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5819,7 +5947,7 @@ func (x *BotGroupParticipantMetadata) String() string {
 func (*BotGroupParticipantMetadata) ProtoMessage() {}
 
 func (x *BotGroupParticipantMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[49]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5832,7 +5960,7 @@ func (x *BotGroupParticipantMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotGroupParticipantMetadata.ProtoReflect.Descriptor instead.
 func (*BotGroupParticipantMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{49}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *BotGroupParticipantMetadata) GetBotFbid() string {
@@ -5853,7 +5981,7 @@ type ForwardedAIBotMessageInfo struct {
 
 func (x *ForwardedAIBotMessageInfo) Reset() {
 	*x = ForwardedAIBotMessageInfo{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[50]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5865,7 +5993,7 @@ func (x *ForwardedAIBotMessageInfo) String() string {
 func (*ForwardedAIBotMessageInfo) ProtoMessage() {}
 
 func (x *ForwardedAIBotMessageInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[50]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5878,7 +6006,7 @@ func (x *ForwardedAIBotMessageInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForwardedAIBotMessageInfo.ProtoReflect.Descriptor instead.
 func (*ForwardedAIBotMessageInfo) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{50}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ForwardedAIBotMessageInfo) GetBotName() string {
@@ -5912,7 +6040,7 @@ type BotMessageSharingInfo struct {
 
 func (x *BotMessageSharingInfo) Reset() {
 	*x = BotMessageSharingInfo{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[51]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5924,7 +6052,7 @@ func (x *BotMessageSharingInfo) String() string {
 func (*BotMessageSharingInfo) ProtoMessage() {}
 
 func (x *BotMessageSharingInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[51]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5937,7 +6065,7 @@ func (x *BotMessageSharingInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotMessageSharingInfo.ProtoReflect.Descriptor instead.
 func (*BotMessageSharingInfo) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{51}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *BotMessageSharingInfo) GetBotEntryPointOrigin() BotMetricsEntryPoint {
@@ -5964,7 +6092,7 @@ type AIRichResponseUnifiedResponse struct {
 
 func (x *AIRichResponseUnifiedResponse) Reset() {
 	*x = AIRichResponseUnifiedResponse{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[52]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5976,7 +6104,7 @@ func (x *AIRichResponseUnifiedResponse) String() string {
 func (*AIRichResponseUnifiedResponse) ProtoMessage() {}
 
 func (x *AIRichResponseUnifiedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[52]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5989,7 +6117,7 @@ func (x *AIRichResponseUnifiedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIRichResponseUnifiedResponse.ProtoReflect.Descriptor instead.
 func (*AIRichResponseUnifiedResponse) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{52}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *AIRichResponseUnifiedResponse) GetData() []byte {
@@ -6016,7 +6144,7 @@ type AIRegenerateMetadata struct {
 
 func (x *AIRegenerateMetadata) Reset() {
 	*x = AIRegenerateMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[53]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6028,7 +6156,7 @@ func (x *AIRegenerateMetadata) String() string {
 func (*AIRegenerateMetadata) ProtoMessage() {}
 
 func (x *AIRegenerateMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[53]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6041,7 +6169,7 @@ func (x *AIRegenerateMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIRegenerateMetadata.ProtoReflect.Descriptor instead.
 func (*AIRegenerateMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{53}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *AIRegenerateMetadata) GetMessageKey() *waCommon.MessageKey {
@@ -6069,7 +6197,7 @@ type SessionTransparencyMetadata struct {
 
 func (x *SessionTransparencyMetadata) Reset() {
 	*x = SessionTransparencyMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[54]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6081,7 +6209,7 @@ func (x *SessionTransparencyMetadata) String() string {
 func (*SessionTransparencyMetadata) ProtoMessage() {}
 
 func (x *SessionTransparencyMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[54]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6094,7 +6222,7 @@ func (x *SessionTransparencyMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionTransparencyMetadata.ProtoReflect.Descriptor instead.
 func (*SessionTransparencyMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{54}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *SessionTransparencyMetadata) GetDisclaimerText() string {
@@ -6127,7 +6255,7 @@ type BotAgentMetadata struct {
 
 func (x *BotAgentMetadata) Reset() {
 	*x = BotAgentMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[55]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6139,7 +6267,7 @@ func (x *BotAgentMetadata) String() string {
 func (*BotAgentMetadata) ProtoMessage() {}
 
 func (x *BotAgentMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[55]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6152,7 +6280,7 @@ func (x *BotAgentMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotAgentMetadata.ProtoReflect.Descriptor instead.
 func (*BotAgentMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{55}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *BotAgentMetadata) GetDeepLinkMetadata() *BotAgentDeepLinkMetadata {
@@ -6172,7 +6300,7 @@ type BotAgentDeepLinkMetadata struct {
 
 func (x *BotAgentDeepLinkMetadata) Reset() {
 	*x = BotAgentDeepLinkMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[56]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6184,7 +6312,7 @@ func (x *BotAgentDeepLinkMetadata) String() string {
 func (*BotAgentDeepLinkMetadata) ProtoMessage() {}
 
 func (x *BotAgentDeepLinkMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[56]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6197,7 +6325,7 @@ func (x *BotAgentDeepLinkMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotAgentDeepLinkMetadata.ProtoReflect.Descriptor instead.
 func (*BotAgentDeepLinkMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{56}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *BotAgentDeepLinkMetadata) GetToken() string {
@@ -6224,7 +6352,7 @@ type AIProvenance struct {
 
 func (x *AIProvenance) Reset() {
 	*x = AIProvenance{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[57]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6236,7 +6364,7 @@ func (x *AIProvenance) String() string {
 func (*AIProvenance) ProtoMessage() {}
 
 func (x *AIProvenance) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[57]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6249,7 +6377,7 @@ func (x *AIProvenance) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIProvenance.ProtoReflect.Descriptor instead.
 func (*AIProvenance) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{57}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AIProvenance) GetC2PaMetadata() *AIProvenance_Metadata {
@@ -6276,7 +6404,7 @@ type BotSignatureVerificationUseCaseProof_CertificateSKI struct {
 
 func (x *BotSignatureVerificationUseCaseProof_CertificateSKI) Reset() {
 	*x = BotSignatureVerificationUseCaseProof_CertificateSKI{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[58]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6288,7 +6416,7 @@ func (x *BotSignatureVerificationUseCaseProof_CertificateSKI) String() string {
 func (*BotSignatureVerificationUseCaseProof_CertificateSKI) ProtoMessage() {}
 
 func (x *BotSignatureVerificationUseCaseProof_CertificateSKI) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[58]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6333,7 +6461,7 @@ type BotProgressIndicatorMetadata_BotPlanningStepMetadata struct {
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata) Reset() {
 	*x = BotProgressIndicatorMetadata_BotPlanningStepMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[59]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6345,7 +6473,7 @@ func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata) String() string {
 func (*BotProgressIndicatorMetadata_BotPlanningStepMetadata) ProtoMessage() {}
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[59]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6421,7 +6549,7 @@ type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourc
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata) Reset() {
 	*x = BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[60]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6434,7 +6562,7 @@ func (*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSou
 }
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[60]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6482,7 +6610,7 @@ type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSection
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata) Reset() {
 	*x = BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[61]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6495,7 +6623,7 @@ func (*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSecti
 }
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[61]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6544,7 +6672,7 @@ type BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourc
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata) Reset() {
 	*x = BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[62]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6557,7 +6685,7 @@ func (*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSou
 }
 
 func (x *BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[62]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6612,7 +6740,7 @@ type BotQuotaMetadata_BotFeatureQuotaMetadata struct {
 
 func (x *BotQuotaMetadata_BotFeatureQuotaMetadata) Reset() {
 	*x = BotQuotaMetadata_BotFeatureQuotaMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[63]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6624,7 +6752,7 @@ func (x *BotQuotaMetadata_BotFeatureQuotaMetadata) String() string {
 func (*BotQuotaMetadata_BotFeatureQuotaMetadata) ProtoMessage() {}
 
 func (x *BotQuotaMetadata_BotFeatureQuotaMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[63]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6676,7 +6804,7 @@ type BotSourcesMetadata_BotSourceItem struct {
 
 func (x *BotSourcesMetadata_BotSourceItem) Reset() {
 	*x = BotSourcesMetadata_BotSourceItem{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[64]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6688,7 +6816,7 @@ func (x *BotSourcesMetadata_BotSourceItem) String() string {
 func (*BotSourcesMetadata_BotSourceItem) ProtoMessage() {}
 
 func (x *BotSourcesMetadata_BotSourceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[64]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6763,7 +6891,7 @@ type AIThreadInfo_AIThreadClientInfo struct {
 
 func (x *AIThreadInfo_AIThreadClientInfo) Reset() {
 	*x = AIThreadInfo_AIThreadClientInfo{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[65]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6775,7 +6903,7 @@ func (x *AIThreadInfo_AIThreadClientInfo) String() string {
 func (*AIThreadInfo_AIThreadClientInfo) ProtoMessage() {}
 
 func (x *AIThreadInfo_AIThreadClientInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[65]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6814,7 +6942,7 @@ type AIThreadInfo_AIThreadServerInfo struct {
 
 func (x *AIThreadInfo_AIThreadServerInfo) Reset() {
 	*x = AIThreadInfo_AIThreadServerInfo{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[66]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6826,7 +6954,7 @@ func (x *AIThreadInfo_AIThreadServerInfo) String() string {
 func (*AIThreadInfo_AIThreadServerInfo) ProtoMessage() {}
 
 func (x *AIThreadInfo_AIThreadServerInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[66]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6866,7 +6994,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata struct {
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[67]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6878,7 +7006,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata) String() string {
 func (*BotFeedbackMessage_SideBySideSurveyMetadata) ProtoMessage() {}
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[67]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6891,7 +7019,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata) ProtoReflect() protoreflec
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata) GetSelectedRequestID() string {
@@ -6974,7 +7102,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[68]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6987,7 +7115,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[68]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7000,7 +7128,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData) GetSurveyID() uint32 {
@@ -7077,7 +7205,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData s
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[69]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7089,7 +7217,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsDa
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData) ProtoMessage() {}
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[69]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7102,7 +7230,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsDa
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 1}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 1}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData) GetTessaEvent() string {
@@ -7135,7 +7263,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[70]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7148,7 +7276,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[70]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7161,7 +7289,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0, 0}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData) GetAbandonDwellTimeMSString() string {
@@ -7181,7 +7309,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[71]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7194,7 +7322,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[71]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7207,7 +7335,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0, 1}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0, 1}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData) GetResponseDwellTimeMSString() string {
@@ -7232,7 +7360,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[72]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7245,7 +7373,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[72]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7258,7 +7386,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0, 2}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0, 2}
 }
 
 type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData struct {
@@ -7271,7 +7399,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[73]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7284,7 +7412,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[73]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7297,7 +7425,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0, 3}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0, 3}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData) GetIsSurveyExpired() bool {
@@ -7323,7 +7451,7 @@ type BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalytics
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData) Reset() {
 	*x = BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[74]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7336,7 +7464,7 @@ func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyti
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[74]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7349,7 +7477,7 @@ func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnaly
 
 // Deprecated: Use BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData.ProtoReflect.Descriptor instead.
 func (*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{16, 0, 0, 4}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{17, 0, 0, 4}
 }
 
 func (x *BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData) GetIsSurveyExpired() bool {
@@ -7375,7 +7503,7 @@ type AIHomeState_AIHomeOption struct {
 
 func (x *AIHomeState_AIHomeOption) Reset() {
 	*x = AIHomeState_AIHomeOption{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[75]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7387,7 +7515,7 @@ func (x *AIHomeState_AIHomeOption) String() string {
 func (*AIHomeState_AIHomeOption) ProtoMessage() {}
 
 func (x *AIHomeState_AIHomeOption) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[75]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7400,7 +7528,7 @@ func (x *AIHomeState_AIHomeOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIHomeState_AIHomeOption.ProtoReflect.Descriptor instead.
 func (*AIHomeState_AIHomeOption) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{18, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *AIHomeState_AIHomeOption) GetType() AIHomeState_AIHomeOption_AIHomeActionType {
@@ -7472,7 +7600,7 @@ type BizAIMetadataSync_ServerEvent struct {
 
 func (x *BizAIMetadataSync_ServerEvent) Reset() {
 	*x = BizAIMetadataSync_ServerEvent{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[76]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7484,7 +7612,7 @@ func (x *BizAIMetadataSync_ServerEvent) String() string {
 func (*BizAIMetadataSync_ServerEvent) ProtoMessage() {}
 
 func (x *BizAIMetadataSync_ServerEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[76]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7497,7 +7625,7 @@ func (x *BizAIMetadataSync_ServerEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BizAIMetadataSync_ServerEvent.ProtoReflect.Descriptor instead.
 func (*BizAIMetadataSync_ServerEvent) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{21, 0}
 }
 
 func (x *BizAIMetadataSync_ServerEvent) GetEvent() isBizAIMetadataSync_ServerEvent_Event {
@@ -7551,7 +7679,7 @@ type BizAIMetadataSync_ServerEvent_AgentOnboardingStarted struct {
 
 func (x *BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) Reset() {
 	*x = BizAIMetadataSync_ServerEvent_AgentOnboardingStarted{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[77]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7563,7 +7691,7 @@ func (x *BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) String() string {
 func (*BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) ProtoMessage() {}
 
 func (x *BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[77]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7576,7 +7704,7 @@ func (x *BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) ProtoReflect() pr
 
 // Deprecated: Use BizAIMetadataSync_ServerEvent_AgentOnboardingStarted.ProtoReflect.Descriptor instead.
 func (*BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{20, 0, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{21, 0, 0}
 }
 
 func (x *BizAIMetadataSync_ServerEvent_AgentOnboardingStarted) GetComposerBlockDurationSecs() int64 {
@@ -7596,7 +7724,7 @@ type BotRenderingMetadata_Keyword struct {
 
 func (x *BotRenderingMetadata_Keyword) Reset() {
 	*x = BotRenderingMetadata_Keyword{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[78]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7608,7 +7736,7 @@ func (x *BotRenderingMetadata_Keyword) String() string {
 func (*BotRenderingMetadata_Keyword) ProtoMessage() {}
 
 func (x *BotRenderingMetadata_Keyword) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[78]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7621,7 +7749,7 @@ func (x *BotRenderingMetadata_Keyword) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BotRenderingMetadata_Keyword.ProtoReflect.Descriptor instead.
 func (*BotRenderingMetadata_Keyword) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{28, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{29, 0}
 }
 
 func (x *BotRenderingMetadata_Keyword) GetValue() string {
@@ -7648,7 +7776,7 @@ type InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart struct {
 
 func (x *InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) Reset() {
 	*x = InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[79]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7660,7 +7788,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) String() str
 func (*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) ProtoMessage() {}
 
 func (x *InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[79]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7673,7 +7801,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) ProtoReflect
 
 // Deprecated: Use InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart.ProtoReflect.Descriptor instead.
 func (*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{32, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{33, 0}
 }
 
 func (x *InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart) GetText() string {
@@ -7701,7 +7829,7 @@ type InThreadSurveyMetadata_InThreadSurveyOption struct {
 
 func (x *InThreadSurveyMetadata_InThreadSurveyOption) Reset() {
 	*x = InThreadSurveyMetadata_InThreadSurveyOption{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[80]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7713,7 +7841,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyOption) String() string {
 func (*InThreadSurveyMetadata_InThreadSurveyOption) ProtoMessage() {}
 
 func (x *InThreadSurveyMetadata_InThreadSurveyOption) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[80]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7726,7 +7854,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyOption) ProtoReflect() protoreflec
 
 // Deprecated: Use InThreadSurveyMetadata_InThreadSurveyOption.ProtoReflect.Descriptor instead.
 func (*InThreadSurveyMetadata_InThreadSurveyOption) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{32, 1}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{33, 1}
 }
 
 func (x *InThreadSurveyMetadata_InThreadSurveyOption) GetStringValue() string {
@@ -7761,7 +7889,7 @@ type InThreadSurveyMetadata_InThreadSurveyQuestion struct {
 
 func (x *InThreadSurveyMetadata_InThreadSurveyQuestion) Reset() {
 	*x = InThreadSurveyMetadata_InThreadSurveyQuestion{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[81]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7773,7 +7901,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyQuestion) String() string {
 func (*InThreadSurveyMetadata_InThreadSurveyQuestion) ProtoMessage() {}
 
 func (x *InThreadSurveyMetadata_InThreadSurveyQuestion) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[81]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7786,7 +7914,7 @@ func (x *InThreadSurveyMetadata_InThreadSurveyQuestion) ProtoReflect() protorefl
 
 // Deprecated: Use InThreadSurveyMetadata_InThreadSurveyQuestion.ProtoReflect.Descriptor instead.
 func (*InThreadSurveyMetadata_InThreadSurveyQuestion) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{32, 2}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{33, 2}
 }
 
 func (x *InThreadSurveyMetadata_InThreadSurveyQuestion) GetQuestionText() string {
@@ -7821,7 +7949,7 @@ type BotUnifiedResponseMutation_MediaDetailsMetadata struct {
 
 func (x *BotUnifiedResponseMutation_MediaDetailsMetadata) Reset() {
 	*x = BotUnifiedResponseMutation_MediaDetailsMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[82]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7833,7 +7961,7 @@ func (x *BotUnifiedResponseMutation_MediaDetailsMetadata) String() string {
 func (*BotUnifiedResponseMutation_MediaDetailsMetadata) ProtoMessage() {}
 
 func (x *BotUnifiedResponseMutation_MediaDetailsMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[82]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7846,7 +7974,7 @@ func (x *BotUnifiedResponseMutation_MediaDetailsMetadata) ProtoReflect() protore
 
 // Deprecated: Use BotUnifiedResponseMutation_MediaDetailsMetadata.ProtoReflect.Descriptor instead.
 func (*BotUnifiedResponseMutation_MediaDetailsMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{34, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{35, 0}
 }
 
 func (x *BotUnifiedResponseMutation_MediaDetailsMetadata) GetID() string {
@@ -7880,7 +8008,7 @@ type BotUnifiedResponseMutation_SideBySideMetadata struct {
 
 func (x *BotUnifiedResponseMutation_SideBySideMetadata) Reset() {
 	*x = BotUnifiedResponseMutation_SideBySideMetadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[83]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7892,7 +8020,7 @@ func (x *BotUnifiedResponseMutation_SideBySideMetadata) String() string {
 func (*BotUnifiedResponseMutation_SideBySideMetadata) ProtoMessage() {}
 
 func (x *BotUnifiedResponseMutation_SideBySideMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[83]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7905,7 +8033,7 @@ func (x *BotUnifiedResponseMutation_SideBySideMetadata) ProtoReflect() protorefl
 
 // Deprecated: Use BotUnifiedResponseMutation_SideBySideMetadata.ProtoReflect.Descriptor instead.
 func (*BotUnifiedResponseMutation_SideBySideMetadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{34, 1}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{35, 1}
 }
 
 func (x *BotUnifiedResponseMutation_SideBySideMetadata) GetPrimaryResponseID() string {
@@ -7932,7 +8060,7 @@ type AIProvenance_Metadata struct {
 
 func (x *AIProvenance_Metadata) Reset() {
 	*x = AIProvenance_Metadata{}
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[84]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7944,7 +8072,7 @@ func (x *AIProvenance_Metadata) String() string {
 func (*AIProvenance_Metadata) ProtoMessage() {}
 
 func (x *AIProvenance_Metadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[84]
+	mi := &file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7957,7 +8085,7 @@ func (x *AIProvenance_Metadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIProvenance_Metadata.ProtoReflect.Descriptor instead.
 func (*AIProvenance_Metadata) Descriptor() ([]byte, []int) {
-	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{57, 0}
+	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP(), []int{58, 0}
 }
 
 func (x *AIProvenance_Metadata) GetCreatedWithGenAi() bool {
@@ -8132,9 +8260,9 @@ const file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc = "" +
 	"\aUNKNOWN\x10\x00\x12\v\n" +
 	"\aPLANNED\x10\x01\x12\r\n" +
 	"\tEXECUTING\x10\x02\x12\f\n" +
-	"\bFINISHED\x10\x03\"\x8d\x1d\n" +
+	"\bFINISHED\x10\x03\"\xea\x1d\n" +
 	"\x15BotCapabilityMetadata\x12c\n" +
-	"\fcapabilities\x18\x01 \x03(\x0e2?.WAWebProtobufsAICommon.BotCapabilityMetadata.BotCapabilityTypeR\fcapabilities\"\x8e\x1c\n" +
+	"\fcapabilities\x18\x01 \x03(\x0e2?.WAWebProtobufsAICommon.BotCapabilityMetadata.BotCapabilityTypeR\fcapabilities\"\xeb\x1c\n" +
 	"\x11BotCapabilityType\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\x16\n" +
 	"\x12PROGRESS_INDICATOR\x10\x01\x12\x19\n" +
@@ -8237,7 +8365,9 @@ const file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc = "" +
 	"/AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED\x10`\x121\n" +
 	"-RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING\x10a\x12#\n" +
 	"\x1fAI_MUSE_WALLET_SETUP_UR_ENABLED\x10b\x12)\n" +
-	"%AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED\x10c\"\xd8\x01\n" +
+	"%AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED\x10c\x12,\n" +
+	"(AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED\x10d\x12-\n" +
+	")HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED\x10e\"\xd8\x01\n" +
 	"\x18BotModeSelectionMetadata\x12Y\n" +
 	"\x04mode\x18\x01 \x03(\x0e2E.WAWebProtobufsAICommon.BotModeSelectionMetadata.BotUserSelectionModeR\x04mode\x12\"\n" +
 	"\foverrideMode\x18\x02 \x03(\rR\foverrideMode\"=\n" +
@@ -8311,7 +8441,64 @@ const file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc = "" +
 	"\tSIDE_CHAT\x10\x03\x12\x17\n" +
 	"\x13PRIVATE_SEARCH_CHAT\x10\x04\x1a*\n" +
 	"\x12AIThreadServerInfo\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\"\xe1\x1f\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\"\xaf\"\n" +
+	"\vBotMetadata\x12\x1c\n" +
+	"\tpersonaID\x18\x02 \x01(\tR\tpersonaID\x12Q\n" +
+	"\x0epluginMetadata\x18\x03 \x01(\v2).WAWebProtobufsAICommon.BotPluginMetadataR\x0epluginMetadata\x12l\n" +
+	"\x17suggestedPromptMetadata\x18\x04 \x01(\v22.WAWebProtobufsAICommon.BotSuggestedPromptMetadataR\x17suggestedPromptMetadata\x12\x1e\n" +
+	"\n" +
+	"invokerJID\x18\x05 \x01(\tR\n" +
+	"invokerJID\x12T\n" +
+	"\x0fsessionMetadata\x18\x06 \x01(\v2*.WAWebProtobufsAICommon.BotSessionMetadataR\x0fsessionMetadata\x12K\n" +
+	"\fmemuMetadata\x18\a \x01(\v2'.WAWebProtobufsAICommon.BotMemuMetadataR\fmemuMetadata\x12\x1a\n" +
+	"\btimezone\x18\b \x01(\tR\btimezone\x12W\n" +
+	"\x10reminderMetadata\x18\t \x01(\v2+.WAWebProtobufsAICommon.BotReminderMetadataR\x10reminderMetadata\x12N\n" +
+	"\rmodelMetadata\x18\n" +
+	" \x01(\v2(.WAWebProtobufsAICommon.BotModelMetadataR\rmodelMetadata\x124\n" +
+	"\x15messageDisclaimerText\x18\v \x01(\tR\x15messageDisclaimerText\x12r\n" +
+	"\x19progressIndicatorMetadata\x18\f \x01(\v24.WAWebProtobufsAICommon.BotProgressIndicatorMetadataR\x19progressIndicatorMetadata\x12]\n" +
+	"\x12capabilityMetadata\x18\r \x01(\v2-.WAWebProtobufsAICommon.BotCapabilityMetadataR\x12capabilityMetadata\x12T\n" +
+	"\x0fimagineMetadata\x18\x0e \x01(\v2*.WAWebProtobufsAICommon.BotImagineMetadataR\x0fimagineMetadata\x12Q\n" +
+	"\x0ememoryMetadata\x18\x0f \x01(\v2).WAWebProtobufsAICommon.BotMemoryMetadataR\x0ememoryMetadata\x12Z\n" +
+	"\x11renderingMetadata\x18\x10 \x01(\v2,.WAWebProtobufsAICommon.BotRenderingMetadataR\x11renderingMetadata\x12Z\n" +
+	"\x12botMetricsMetadata\x18\x11 \x01(\v2*.WAWebProtobufsAICommon.BotMetricsMetadataR\x12botMetricsMetadata\x12o\n" +
+	"\x19botLinkedAccountsMetadata\x18\x12 \x01(\v21.WAWebProtobufsAICommon.BotLinkedAccountsMetadataR\x19botLinkedAccountsMetadata\x12l\n" +
+	"\x1brichResponseSourcesMetadata\x18\x13 \x01(\v2*.WAWebProtobufsAICommon.BotSourcesMetadataR\x1brichResponseSourcesMetadata\x124\n" +
+	"\x15aiConversationContext\x18\x14 \x01(\fR\x15aiConversationContext\x12u\n" +
+	"\x1bbotPromotionMessageMetadata\x18\x15 \x01(\v23.WAWebProtobufsAICommon.BotPromotionMessageMetadataR\x1bbotPromotionMessageMetadata\x12l\n" +
+	"\x18botModeSelectionMetadata\x18\x16 \x01(\v20.WAWebProtobufsAICommon.BotModeSelectionMetadataR\x18botModeSelectionMetadata\x12T\n" +
+	"\x10botQuotaMetadata\x18\x17 \x01(\v2(.WAWebProtobufsAICommon.BotQuotaMetadataR\x10botQuotaMetadata\x12l\n" +
+	"\x18botAgeCollectionMetadata\x18\x18 \x01(\v20.WAWebProtobufsAICommon.BotAgeCollectionMetadataR\x18botAgeCollectionMetadata\x12@\n" +
+	"\x1bconversationStarterPromptID\x18\x19 \x01(\tR\x1bconversationStarterPromptID\x12$\n" +
+	"\rbotResponseID\x18\x1a \x01(\tR\rbotResponseID\x12l\n" +
+	"\x14verificationMetadata\x18\x1b \x01(\v28.WAWebProtobufsAICommon.BotSignatureVerificationMetadataR\x14verificationMetadata\x12l\n" +
+	"\x17unifiedResponseMutation\x18\x1c \x01(\v22.WAWebProtobufsAICommon.BotUnifiedResponseMutationR\x17unifiedResponseMutation\x12l\n" +
+	"\x18botMessageOriginMetadata\x18\x1d \x01(\v20.WAWebProtobufsAICommon.BotMessageOriginMetadataR\x18botMessageOriginMetadata\x12f\n" +
+	"\x16inThreadSurveyMetadata\x18\x1e \x01(\v2..WAWebProtobufsAICommon.InThreadSurveyMetadataR\x16inThreadSurveyMetadata\x12J\n" +
+	"\rbotThreadInfo\x18\x1f \x01(\v2$.WAWebProtobufsAICommon.AIThreadInfoR\rbotThreadInfo\x12\\\n" +
+	"\x12regenerateMetadata\x18  \x01(\v2,.WAWebProtobufsAICommon.AIRegenerateMetadataR\x12regenerateMetadata\x12u\n" +
+	"\x1bsessionTransparencyMetadata\x18! \x01(\v23.WAWebProtobufsAICommon.SessionTransparencyMetadataR\x1bsessionTransparencyMetadata\x12r\n" +
+	"\x1abotDocumentMessageMetadata\x18\" \x01(\v22.WAWebProtobufsAICommon.BotDocumentMessageMetadataR\x1abotDocumentMessageMetadata\x12T\n" +
+	"\x10botGroupMetadata\x18# \x01(\v2(.WAWebProtobufsAICommon.BotGroupMetadataR\x10botGroupMetadata\x12r\n" +
+	"\x1abotRenderingConfigMetadata\x18$ \x01(\v22.WAWebProtobufsAICommon.BotRenderingConfigMetadataR\x1abotRenderingConfigMetadata\x12x\n" +
+	"\x1cbotInfrastructureDiagnostics\x18% \x01(\v24.WAWebProtobufsAICommon.BotInfrastructureDiagnosticsR\x1cbotInfrastructureDiagnostics\x12o\n" +
+	"\x19aiMediaCollectionMetadata\x18& \x01(\v21.WAWebProtobufsAICommon.AIMediaCollectionMetadataR\x19aiMediaCollectionMetadata\x12T\n" +
+	"\x0fcommandMetadata\x18' \x01(\v2*.WAWebProtobufsAICommon.BotCommandMetadataR\x0fcommandMetadata\x12o\n" +
+	"\x18resolvedToolCallMetadata\x18( \x01(\v23.WAWebProtobufsAICommon.BotResolvedToolCallMetadataR\x18resolvedToolCallMetadata\x12t\n" +
+	"\x1asubscriptionUpsellMetadata\x18) \x01(\v24.WAWebProtobufsAICommon.AISubscriptionUpsellMetadataR\x1asubscriptionUpsellMetadata\x12Z\n" +
+	"\x11pttPromptMetadata\x18* \x01(\v2,.WAWebProtobufsAICommon.BotPttPromptMetadataR\x11pttPromptMetadata\x12i\n" +
+	"\x17botHistoryShareMetadata\x18+ \x01(\v2/.WAWebProtobufsAICommon.BotHistoryShareMetadataR\x17botHistoryShareMetadata\x124\n" +
+	"\x15responseStoppedByUser\x18, \x01(\bR\x15responseStoppedByUser\x12c\n" +
+	"\x14interjectionMetadata\x18- \x01(\v2/.WAWebProtobufsAICommon.BotInterjectionMetadataR\x14interjectionMetadata\x12c\n" +
+	"\x14responsePartMetadata\x18. \x01(\v2/.WAWebProtobufsAICommon.BotResponsePartMetadataR\x14responsePartMetadata\x12i\n" +
+	"\x16promptTemplateMetadata\x18/ \x01(\v21.WAWebProtobufsAICommon.BotPromptTemplateMetadataR\x16promptTemplateMetadata\x12Q\n" +
+	"\vstreamPhase\x180 \x01(\x0e2/.WAWebProtobufsAICommon.BotMetadata.StreamPhaseR\vstreamPhase\x12+\n" +
+	"\x10internalMetadata\x18\xe7\a \x01(\fR\x10internalMetadata\">\n" +
+	"\vStreamPhase\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\t\n" +
+	"\x05FIRST\x10\x01\x12\t\n" +
+	"\x05INNER\x10\x02\x12\b\n" +
+	"\x04LAST\x10\x03\"\xe1\x1f\n" +
 	"\x12BotFeedbackMessage\x124\n" +
 	"\n" +
 	"messageKey\x18\x01 \x01(\v2\x14.WACommon.MessageKeyR\n" +
@@ -8573,57 +8760,9 @@ const file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc = "" +
 	"\x15targetPromptMessageID\x18\x01 \x01(\tR\x15targetPromptMessageID\x126\n" +
 	"\x16foldedPromptMessageIDs\x18\x02 \x03(\tR\x16foldedPromptMessageIDs\"G\n" +
 	"\x17BotResponsePartMetadata\x12,\n" +
-	"\x11morePartsExpected\x18\x01 \x01(\bR\x11morePartsExpected\"\xb1 \n" +
-	"\vBotMetadata\x12\x1c\n" +
-	"\tpersonaID\x18\x02 \x01(\tR\tpersonaID\x12Q\n" +
-	"\x0epluginMetadata\x18\x03 \x01(\v2).WAWebProtobufsAICommon.BotPluginMetadataR\x0epluginMetadata\x12l\n" +
-	"\x17suggestedPromptMetadata\x18\x04 \x01(\v22.WAWebProtobufsAICommon.BotSuggestedPromptMetadataR\x17suggestedPromptMetadata\x12\x1e\n" +
-	"\n" +
-	"invokerJID\x18\x05 \x01(\tR\n" +
-	"invokerJID\x12T\n" +
-	"\x0fsessionMetadata\x18\x06 \x01(\v2*.WAWebProtobufsAICommon.BotSessionMetadataR\x0fsessionMetadata\x12K\n" +
-	"\fmemuMetadata\x18\a \x01(\v2'.WAWebProtobufsAICommon.BotMemuMetadataR\fmemuMetadata\x12\x1a\n" +
-	"\btimezone\x18\b \x01(\tR\btimezone\x12W\n" +
-	"\x10reminderMetadata\x18\t \x01(\v2+.WAWebProtobufsAICommon.BotReminderMetadataR\x10reminderMetadata\x12N\n" +
-	"\rmodelMetadata\x18\n" +
-	" \x01(\v2(.WAWebProtobufsAICommon.BotModelMetadataR\rmodelMetadata\x124\n" +
-	"\x15messageDisclaimerText\x18\v \x01(\tR\x15messageDisclaimerText\x12r\n" +
-	"\x19progressIndicatorMetadata\x18\f \x01(\v24.WAWebProtobufsAICommon.BotProgressIndicatorMetadataR\x19progressIndicatorMetadata\x12]\n" +
-	"\x12capabilityMetadata\x18\r \x01(\v2-.WAWebProtobufsAICommon.BotCapabilityMetadataR\x12capabilityMetadata\x12T\n" +
-	"\x0fimagineMetadata\x18\x0e \x01(\v2*.WAWebProtobufsAICommon.BotImagineMetadataR\x0fimagineMetadata\x12Q\n" +
-	"\x0ememoryMetadata\x18\x0f \x01(\v2).WAWebProtobufsAICommon.BotMemoryMetadataR\x0ememoryMetadata\x12Z\n" +
-	"\x11renderingMetadata\x18\x10 \x01(\v2,.WAWebProtobufsAICommon.BotRenderingMetadataR\x11renderingMetadata\x12Z\n" +
-	"\x12botMetricsMetadata\x18\x11 \x01(\v2*.WAWebProtobufsAICommon.BotMetricsMetadataR\x12botMetricsMetadata\x12o\n" +
-	"\x19botLinkedAccountsMetadata\x18\x12 \x01(\v21.WAWebProtobufsAICommon.BotLinkedAccountsMetadataR\x19botLinkedAccountsMetadata\x12l\n" +
-	"\x1brichResponseSourcesMetadata\x18\x13 \x01(\v2*.WAWebProtobufsAICommon.BotSourcesMetadataR\x1brichResponseSourcesMetadata\x124\n" +
-	"\x15aiConversationContext\x18\x14 \x01(\fR\x15aiConversationContext\x12u\n" +
-	"\x1bbotPromotionMessageMetadata\x18\x15 \x01(\v23.WAWebProtobufsAICommon.BotPromotionMessageMetadataR\x1bbotPromotionMessageMetadata\x12l\n" +
-	"\x18botModeSelectionMetadata\x18\x16 \x01(\v20.WAWebProtobufsAICommon.BotModeSelectionMetadataR\x18botModeSelectionMetadata\x12T\n" +
-	"\x10botQuotaMetadata\x18\x17 \x01(\v2(.WAWebProtobufsAICommon.BotQuotaMetadataR\x10botQuotaMetadata\x12l\n" +
-	"\x18botAgeCollectionMetadata\x18\x18 \x01(\v20.WAWebProtobufsAICommon.BotAgeCollectionMetadataR\x18botAgeCollectionMetadata\x12@\n" +
-	"\x1bconversationStarterPromptID\x18\x19 \x01(\tR\x1bconversationStarterPromptID\x12$\n" +
-	"\rbotResponseID\x18\x1a \x01(\tR\rbotResponseID\x12l\n" +
-	"\x14verificationMetadata\x18\x1b \x01(\v28.WAWebProtobufsAICommon.BotSignatureVerificationMetadataR\x14verificationMetadata\x12l\n" +
-	"\x17unifiedResponseMutation\x18\x1c \x01(\v22.WAWebProtobufsAICommon.BotUnifiedResponseMutationR\x17unifiedResponseMutation\x12l\n" +
-	"\x18botMessageOriginMetadata\x18\x1d \x01(\v20.WAWebProtobufsAICommon.BotMessageOriginMetadataR\x18botMessageOriginMetadata\x12f\n" +
-	"\x16inThreadSurveyMetadata\x18\x1e \x01(\v2..WAWebProtobufsAICommon.InThreadSurveyMetadataR\x16inThreadSurveyMetadata\x12J\n" +
-	"\rbotThreadInfo\x18\x1f \x01(\v2$.WAWebProtobufsAICommon.AIThreadInfoR\rbotThreadInfo\x12\\\n" +
-	"\x12regenerateMetadata\x18  \x01(\v2,.WAWebProtobufsAICommon.AIRegenerateMetadataR\x12regenerateMetadata\x12u\n" +
-	"\x1bsessionTransparencyMetadata\x18! \x01(\v23.WAWebProtobufsAICommon.SessionTransparencyMetadataR\x1bsessionTransparencyMetadata\x12r\n" +
-	"\x1abotDocumentMessageMetadata\x18\" \x01(\v22.WAWebProtobufsAICommon.BotDocumentMessageMetadataR\x1abotDocumentMessageMetadata\x12T\n" +
-	"\x10botGroupMetadata\x18# \x01(\v2(.WAWebProtobufsAICommon.BotGroupMetadataR\x10botGroupMetadata\x12r\n" +
-	"\x1abotRenderingConfigMetadata\x18$ \x01(\v22.WAWebProtobufsAICommon.BotRenderingConfigMetadataR\x1abotRenderingConfigMetadata\x12x\n" +
-	"\x1cbotInfrastructureDiagnostics\x18% \x01(\v24.WAWebProtobufsAICommon.BotInfrastructureDiagnosticsR\x1cbotInfrastructureDiagnostics\x12o\n" +
-	"\x19aiMediaCollectionMetadata\x18& \x01(\v21.WAWebProtobufsAICommon.AIMediaCollectionMetadataR\x19aiMediaCollectionMetadata\x12T\n" +
-	"\x0fcommandMetadata\x18' \x01(\v2*.WAWebProtobufsAICommon.BotCommandMetadataR\x0fcommandMetadata\x12o\n" +
-	"\x18resolvedToolCallMetadata\x18( \x01(\v23.WAWebProtobufsAICommon.BotResolvedToolCallMetadataR\x18resolvedToolCallMetadata\x12t\n" +
-	"\x1asubscriptionUpsellMetadata\x18) \x01(\v24.WAWebProtobufsAICommon.AISubscriptionUpsellMetadataR\x1asubscriptionUpsellMetadata\x12Z\n" +
-	"\x11pttPromptMetadata\x18* \x01(\v2,.WAWebProtobufsAICommon.BotPttPromptMetadataR\x11pttPromptMetadata\x12i\n" +
-	"\x17botHistoryShareMetadata\x18+ \x01(\v2/.WAWebProtobufsAICommon.BotHistoryShareMetadataR\x17botHistoryShareMetadata\x124\n" +
-	"\x15responseStoppedByUser\x18, \x01(\bR\x15responseStoppedByUser\x12c\n" +
-	"\x14interjectionMetadata\x18- \x01(\v2/.WAWebProtobufsAICommon.BotInterjectionMetadataR\x14interjectionMetadata\x12c\n" +
-	"\x14responsePartMetadata\x18. \x01(\v2/.WAWebProtobufsAICommon.BotResponsePartMetadataR\x14responsePartMetadata\x12+\n" +
-	"\x10internalMetadata\x18\xe7\a \x01(\fR\x10internalMetadata\"s\n" +
+	"\x11morePartsExpected\x18\x01 \x01(\bR\x11morePartsExpected\"9\n" +
+	"\x19BotPromptTemplateMetadata\x12\x1c\n" +
+	"\tpromptKey\x18\x01 \x01(\tR\tpromptKey\"s\n" +
 	"\x1cAISubscriptionUpsellMetadata\x12S\n" +
 	"\vrequestType\x18\x01 \x01(\x0e21.WAWebProtobufsAICommon.AISubscriptionRequestTypeR\vrequestType\"{\n" +
 	"\x10BotGroupMetadata\x12g\n" +
@@ -8760,8 +8899,8 @@ func file_waAICommon_WAWebProtobufsAICommon_proto_rawDescGZIP() []byte {
 	return file_waAICommon_WAWebProtobufsAICommon_proto_rawDescData
 }
 
-var file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes = make([]protoimpl.EnumInfo, 34)
-var file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
+var file_waAICommon_WAWebProtobufsAICommon_proto_enumTypes = make([]protoimpl.EnumInfo, 35)
+var file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_waAICommon_WAWebProtobufsAICommon_proto_goTypes = []any{
 	(BotMetricsEntryPoint)(0),                                                         // 0: WAWebProtobufsAICommon.BotMetricsEntryPoint
 	(BotMetricsThreadEntryPoint)(0),                                                   // 1: WAWebProtobufsAICommon.BotMetricsThreadEntryPoint
@@ -8789,228 +8928,232 @@ var file_waAICommon_WAWebProtobufsAICommon_proto_goTypes = []any{
 	(BotSourcesMetadata_BotSourceItem_SourceProvider)(0),         // 23: WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem.SourceProvider
 	(BotMessageOrigin_BotMessageOriginType)(0),                   // 24: WAWebProtobufsAICommon.BotMessageOrigin.BotMessageOriginType
 	(AIThreadInfo_AIThreadClientInfo_AIThreadType)(0),            // 25: WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo.AIThreadType
-	(BotFeedbackMessage_ReportKind)(0),                           // 26: WAWebProtobufsAICommon.BotFeedbackMessage.ReportKind
-	(BotFeedbackMessage_BotFeedbackKindMultiplePositive)(0),      // 27: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKindMultiplePositive
-	(BotFeedbackMessage_BotFeedbackKindMultipleNegative)(0),      // 28: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKindMultipleNegative
-	(BotFeedbackMessage_BotFeedbackKind)(0),                      // 29: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKind
-	(BotDocumentMessageMetadata_DocumentPluginType)(0),           // 30: WAWebProtobufsAICommon.BotDocumentMessageMetadata.DocumentPluginType
-	(AIHomeState_AIHomeOption_AIHomeActionType)(0),               // 31: WAWebProtobufsAICommon.AIHomeState.AIHomeOption.AIHomeActionType
-	(BotInfrastructureDiagnostics_BotBackend)(0),                 // 32: WAWebProtobufsAICommon.BotInfrastructureDiagnostics.BotBackend
-	(BizAIMetadataSync_ServerEvent_ProtocolEvent)(0),             // 33: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.ProtocolEvent
-	(*BotPluginMetadata)(nil),                                    // 34: WAWebProtobufsAICommon.BotPluginMetadata
-	(*BotLinkedAccount)(nil),                                     // 35: WAWebProtobufsAICommon.BotLinkedAccount
-	(*BotSignatureVerificationUseCaseProof)(nil),                 // 36: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof
-	(*BotPromotionMessageMetadata)(nil),                          // 37: WAWebProtobufsAICommon.BotPromotionMessageMetadata
-	(*BotMediaMetadata)(nil),                                     // 38: WAWebProtobufsAICommon.BotMediaMetadata
-	(*BotReminderMetadata)(nil),                                  // 39: WAWebProtobufsAICommon.BotReminderMetadata
-	(*BotModelMetadata)(nil),                                     // 40: WAWebProtobufsAICommon.BotModelMetadata
-	(*BotProgressIndicatorMetadata)(nil),                         // 41: WAWebProtobufsAICommon.BotProgressIndicatorMetadata
-	(*BotCapabilityMetadata)(nil),                                // 42: WAWebProtobufsAICommon.BotCapabilityMetadata
-	(*BotModeSelectionMetadata)(nil),                             // 43: WAWebProtobufsAICommon.BotModeSelectionMetadata
-	(*BotQuotaMetadata)(nil),                                     // 44: WAWebProtobufsAICommon.BotQuotaMetadata
-	(*BotImagineMetadata)(nil),                                   // 45: WAWebProtobufsAICommon.BotImagineMetadata
-	(*BotAgeCollectionMetadata)(nil),                             // 46: WAWebProtobufsAICommon.BotAgeCollectionMetadata
-	(*BotSourcesMetadata)(nil),                                   // 47: WAWebProtobufsAICommon.BotSourcesMetadata
-	(*BotMessageOrigin)(nil),                                     // 48: WAWebProtobufsAICommon.BotMessageOrigin
-	(*AIThreadInfo)(nil),                                         // 49: WAWebProtobufsAICommon.AIThreadInfo
-	(*BotFeedbackMessage)(nil),                                   // 50: WAWebProtobufsAICommon.BotFeedbackMessage
-	(*BotDocumentMessageMetadata)(nil),                           // 51: WAWebProtobufsAICommon.BotDocumentMessageMetadata
-	(*AIHomeState)(nil),                                          // 52: WAWebProtobufsAICommon.AIHomeState
-	(*BotInfrastructureDiagnostics)(nil),                         // 53: WAWebProtobufsAICommon.BotInfrastructureDiagnostics
-	(*BizAIMetadataSync)(nil),                                    // 54: WAWebProtobufsAICommon.BizAIMetadataSync
-	(*BotSuggestedPromptMetadata)(nil),                           // 55: WAWebProtobufsAICommon.BotSuggestedPromptMetadata
-	(*BotPromptSuggestions)(nil),                                 // 56: WAWebProtobufsAICommon.BotPromptSuggestions
-	(*BotPromptSuggestion)(nil),                                  // 57: WAWebProtobufsAICommon.BotPromptSuggestion
-	(*BotLinkedAccountsMetadata)(nil),                            // 58: WAWebProtobufsAICommon.BotLinkedAccountsMetadata
-	(*BotMemoryMetadata)(nil),                                    // 59: WAWebProtobufsAICommon.BotMemoryMetadata
-	(*BotMemoryFact)(nil),                                        // 60: WAWebProtobufsAICommon.BotMemoryFact
-	(*BotSignatureVerificationMetadata)(nil),                     // 61: WAWebProtobufsAICommon.BotSignatureVerificationMetadata
-	(*BotRenderingMetadata)(nil),                                 // 62: WAWebProtobufsAICommon.BotRenderingMetadata
-	(*BotMetricsMetadata)(nil),                                   // 63: WAWebProtobufsAICommon.BotMetricsMetadata
-	(*BotSessionMetadata)(nil),                                   // 64: WAWebProtobufsAICommon.BotSessionMetadata
-	(*BotMemuMetadata)(nil),                                      // 65: WAWebProtobufsAICommon.BotMemuMetadata
-	(*InThreadSurveyMetadata)(nil),                               // 66: WAWebProtobufsAICommon.InThreadSurveyMetadata
-	(*BotMessageOriginMetadata)(nil),                             // 67: WAWebProtobufsAICommon.BotMessageOriginMetadata
-	(*BotUnifiedResponseMutation)(nil),                           // 68: WAWebProtobufsAICommon.BotUnifiedResponseMutation
-	(*AIMediaCollectionMetadata)(nil),                            // 69: WAWebProtobufsAICommon.AIMediaCollectionMetadata
-	(*AIMediaCollectionMessage)(nil),                             // 70: WAWebProtobufsAICommon.AIMediaCollectionMessage
-	(*HatchMetadataSync)(nil),                                    // 71: WAWebProtobufsAICommon.HatchMetadataSync
-	(*AIMetadataOperation)(nil),                                  // 72: WAWebProtobufsAICommon.AIMetadataOperation
-	(*BotCommandMetadata)(nil),                                   // 73: WAWebProtobufsAICommon.BotCommandMetadata
-	(*BotResolvedToolCallMetadata)(nil),                          // 74: WAWebProtobufsAICommon.BotResolvedToolCallMetadata
-	(*BotPttPromptMetadata)(nil),                                 // 75: WAWebProtobufsAICommon.BotPttPromptMetadata
-	(*BotInterjectionMetadata)(nil),                              // 76: WAWebProtobufsAICommon.BotInterjectionMetadata
-	(*BotResponsePartMetadata)(nil),                              // 77: WAWebProtobufsAICommon.BotResponsePartMetadata
-	(*BotMetadata)(nil),                                          // 78: WAWebProtobufsAICommon.BotMetadata
-	(*AISubscriptionUpsellMetadata)(nil),                         // 79: WAWebProtobufsAICommon.AISubscriptionUpsellMetadata
-	(*BotGroupMetadata)(nil),                                     // 80: WAWebProtobufsAICommon.BotGroupMetadata
-	(*BotHistoryShareMetadata)(nil),                              // 81: WAWebProtobufsAICommon.BotHistoryShareMetadata
-	(*BotRenderingConfigMetadata)(nil),                           // 82: WAWebProtobufsAICommon.BotRenderingConfigMetadata
-	(*BotGroupParticipantMetadata)(nil),                          // 83: WAWebProtobufsAICommon.BotGroupParticipantMetadata
-	(*ForwardedAIBotMessageInfo)(nil),                            // 84: WAWebProtobufsAICommon.ForwardedAIBotMessageInfo
-	(*BotMessageSharingInfo)(nil),                                // 85: WAWebProtobufsAICommon.BotMessageSharingInfo
-	(*AIRichResponseUnifiedResponse)(nil),                        // 86: WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	(*AIRegenerateMetadata)(nil),                                 // 87: WAWebProtobufsAICommon.AIRegenerateMetadata
-	(*SessionTransparencyMetadata)(nil),                          // 88: WAWebProtobufsAICommon.SessionTransparencyMetadata
-	(*BotAgentMetadata)(nil),                                     // 89: WAWebProtobufsAICommon.BotAgentMetadata
-	(*BotAgentDeepLinkMetadata)(nil),                             // 90: WAWebProtobufsAICommon.BotAgentDeepLinkMetadata
-	(*AIProvenance)(nil),                                         // 91: WAWebProtobufsAICommon.AIProvenance
-	(*BotSignatureVerificationUseCaseProof_CertificateSKI)(nil),  // 92: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI
-	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata)(nil), // 93: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata
-	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata)(nil),                                   // 94: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata
-	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata)(nil),                                     // 95: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata
-	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata)(nil),                                    // 96: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata
-	(*BotQuotaMetadata_BotFeatureQuotaMetadata)(nil),                                                                                // 97: WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata
-	(*BotSourcesMetadata_BotSourceItem)(nil),                                                                                        // 98: WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem
-	(*AIThreadInfo_AIThreadClientInfo)(nil),                                                                                         // 99: WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo
-	(*AIThreadInfo_AIThreadServerInfo)(nil),                                                                                         // 100: WAWebProtobufsAICommon.AIThreadInfo.AIThreadServerInfo
-	(*BotFeedbackMessage_SideBySideSurveyMetadata)(nil),                                                                             // 101: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData)(nil),                                         // 102: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData)(nil),                                               // 103: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData)(nil),        // 104: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData)(nil),       // 105: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData)(nil), // 106: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData)(nil),       // 107: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData
-	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData)(nil),  // 108: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData
-	(*AIHomeState_AIHomeOption)(nil),                                                                                                // 109: WAWebProtobufsAICommon.AIHomeState.AIHomeOption
-	(*BizAIMetadataSync_ServerEvent)(nil),                                                                                           // 110: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent
-	(*BizAIMetadataSync_ServerEvent_AgentOnboardingStarted)(nil),                                                                    // 111: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.AgentOnboardingStarted
-	(*BotRenderingMetadata_Keyword)(nil),                                                                                            // 112: WAWebProtobufsAICommon.BotRenderingMetadata.Keyword
-	(*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart)(nil),                                                               // 113: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart
-	(*InThreadSurveyMetadata_InThreadSurveyOption)(nil),                                                                             // 114: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyOption
-	(*InThreadSurveyMetadata_InThreadSurveyQuestion)(nil),                                                                           // 115: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion
-	(*BotUnifiedResponseMutation_MediaDetailsMetadata)(nil),                                                                         // 116: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata
-	(*BotUnifiedResponseMutation_SideBySideMetadata)(nil),                                                                           // 117: WAWebProtobufsAICommon.BotUnifiedResponseMutation.SideBySideMetadata
-	(*AIProvenance_Metadata)(nil),                                                                                                   // 118: WAWebProtobufsAICommon.AIProvenance.Metadata
-	(*waCommon.MessageKey)(nil),                                                                                                     // 119: WACommon.MessageKey
+	(BotMetadata_StreamPhase)(0),                                 // 26: WAWebProtobufsAICommon.BotMetadata.StreamPhase
+	(BotFeedbackMessage_ReportKind)(0),                           // 27: WAWebProtobufsAICommon.BotFeedbackMessage.ReportKind
+	(BotFeedbackMessage_BotFeedbackKindMultiplePositive)(0),      // 28: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKindMultiplePositive
+	(BotFeedbackMessage_BotFeedbackKindMultipleNegative)(0),      // 29: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKindMultipleNegative
+	(BotFeedbackMessage_BotFeedbackKind)(0),                      // 30: WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKind
+	(BotDocumentMessageMetadata_DocumentPluginType)(0),           // 31: WAWebProtobufsAICommon.BotDocumentMessageMetadata.DocumentPluginType
+	(AIHomeState_AIHomeOption_AIHomeActionType)(0),               // 32: WAWebProtobufsAICommon.AIHomeState.AIHomeOption.AIHomeActionType
+	(BotInfrastructureDiagnostics_BotBackend)(0),                 // 33: WAWebProtobufsAICommon.BotInfrastructureDiagnostics.BotBackend
+	(BizAIMetadataSync_ServerEvent_ProtocolEvent)(0),             // 34: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.ProtocolEvent
+	(*BotPluginMetadata)(nil),                                    // 35: WAWebProtobufsAICommon.BotPluginMetadata
+	(*BotLinkedAccount)(nil),                                     // 36: WAWebProtobufsAICommon.BotLinkedAccount
+	(*BotSignatureVerificationUseCaseProof)(nil),                 // 37: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof
+	(*BotPromotionMessageMetadata)(nil),                          // 38: WAWebProtobufsAICommon.BotPromotionMessageMetadata
+	(*BotMediaMetadata)(nil),                                     // 39: WAWebProtobufsAICommon.BotMediaMetadata
+	(*BotReminderMetadata)(nil),                                  // 40: WAWebProtobufsAICommon.BotReminderMetadata
+	(*BotModelMetadata)(nil),                                     // 41: WAWebProtobufsAICommon.BotModelMetadata
+	(*BotProgressIndicatorMetadata)(nil),                         // 42: WAWebProtobufsAICommon.BotProgressIndicatorMetadata
+	(*BotCapabilityMetadata)(nil),                                // 43: WAWebProtobufsAICommon.BotCapabilityMetadata
+	(*BotModeSelectionMetadata)(nil),                             // 44: WAWebProtobufsAICommon.BotModeSelectionMetadata
+	(*BotQuotaMetadata)(nil),                                     // 45: WAWebProtobufsAICommon.BotQuotaMetadata
+	(*BotImagineMetadata)(nil),                                   // 46: WAWebProtobufsAICommon.BotImagineMetadata
+	(*BotAgeCollectionMetadata)(nil),                             // 47: WAWebProtobufsAICommon.BotAgeCollectionMetadata
+	(*BotSourcesMetadata)(nil),                                   // 48: WAWebProtobufsAICommon.BotSourcesMetadata
+	(*BotMessageOrigin)(nil),                                     // 49: WAWebProtobufsAICommon.BotMessageOrigin
+	(*AIThreadInfo)(nil),                                         // 50: WAWebProtobufsAICommon.AIThreadInfo
+	(*BotMetadata)(nil),                                          // 51: WAWebProtobufsAICommon.BotMetadata
+	(*BotFeedbackMessage)(nil),                                   // 52: WAWebProtobufsAICommon.BotFeedbackMessage
+	(*BotDocumentMessageMetadata)(nil),                           // 53: WAWebProtobufsAICommon.BotDocumentMessageMetadata
+	(*AIHomeState)(nil),                                          // 54: WAWebProtobufsAICommon.AIHomeState
+	(*BotInfrastructureDiagnostics)(nil),                         // 55: WAWebProtobufsAICommon.BotInfrastructureDiagnostics
+	(*BizAIMetadataSync)(nil),                                    // 56: WAWebProtobufsAICommon.BizAIMetadataSync
+	(*BotSuggestedPromptMetadata)(nil),                           // 57: WAWebProtobufsAICommon.BotSuggestedPromptMetadata
+	(*BotPromptSuggestions)(nil),                                 // 58: WAWebProtobufsAICommon.BotPromptSuggestions
+	(*BotPromptSuggestion)(nil),                                  // 59: WAWebProtobufsAICommon.BotPromptSuggestion
+	(*BotLinkedAccountsMetadata)(nil),                            // 60: WAWebProtobufsAICommon.BotLinkedAccountsMetadata
+	(*BotMemoryMetadata)(nil),                                    // 61: WAWebProtobufsAICommon.BotMemoryMetadata
+	(*BotMemoryFact)(nil),                                        // 62: WAWebProtobufsAICommon.BotMemoryFact
+	(*BotSignatureVerificationMetadata)(nil),                     // 63: WAWebProtobufsAICommon.BotSignatureVerificationMetadata
+	(*BotRenderingMetadata)(nil),                                 // 64: WAWebProtobufsAICommon.BotRenderingMetadata
+	(*BotMetricsMetadata)(nil),                                   // 65: WAWebProtobufsAICommon.BotMetricsMetadata
+	(*BotSessionMetadata)(nil),                                   // 66: WAWebProtobufsAICommon.BotSessionMetadata
+	(*BotMemuMetadata)(nil),                                      // 67: WAWebProtobufsAICommon.BotMemuMetadata
+	(*InThreadSurveyMetadata)(nil),                               // 68: WAWebProtobufsAICommon.InThreadSurveyMetadata
+	(*BotMessageOriginMetadata)(nil),                             // 69: WAWebProtobufsAICommon.BotMessageOriginMetadata
+	(*BotUnifiedResponseMutation)(nil),                           // 70: WAWebProtobufsAICommon.BotUnifiedResponseMutation
+	(*AIMediaCollectionMetadata)(nil),                            // 71: WAWebProtobufsAICommon.AIMediaCollectionMetadata
+	(*AIMediaCollectionMessage)(nil),                             // 72: WAWebProtobufsAICommon.AIMediaCollectionMessage
+	(*HatchMetadataSync)(nil),                                    // 73: WAWebProtobufsAICommon.HatchMetadataSync
+	(*AIMetadataOperation)(nil),                                  // 74: WAWebProtobufsAICommon.AIMetadataOperation
+	(*BotCommandMetadata)(nil),                                   // 75: WAWebProtobufsAICommon.BotCommandMetadata
+	(*BotResolvedToolCallMetadata)(nil),                          // 76: WAWebProtobufsAICommon.BotResolvedToolCallMetadata
+	(*BotPttPromptMetadata)(nil),                                 // 77: WAWebProtobufsAICommon.BotPttPromptMetadata
+	(*BotInterjectionMetadata)(nil),                              // 78: WAWebProtobufsAICommon.BotInterjectionMetadata
+	(*BotResponsePartMetadata)(nil),                              // 79: WAWebProtobufsAICommon.BotResponsePartMetadata
+	(*BotPromptTemplateMetadata)(nil),                            // 80: WAWebProtobufsAICommon.BotPromptTemplateMetadata
+	(*AISubscriptionUpsellMetadata)(nil),                         // 81: WAWebProtobufsAICommon.AISubscriptionUpsellMetadata
+	(*BotGroupMetadata)(nil),                                     // 82: WAWebProtobufsAICommon.BotGroupMetadata
+	(*BotHistoryShareMetadata)(nil),                              // 83: WAWebProtobufsAICommon.BotHistoryShareMetadata
+	(*BotRenderingConfigMetadata)(nil),                           // 84: WAWebProtobufsAICommon.BotRenderingConfigMetadata
+	(*BotGroupParticipantMetadata)(nil),                          // 85: WAWebProtobufsAICommon.BotGroupParticipantMetadata
+	(*ForwardedAIBotMessageInfo)(nil),                            // 86: WAWebProtobufsAICommon.ForwardedAIBotMessageInfo
+	(*BotMessageSharingInfo)(nil),                                // 87: WAWebProtobufsAICommon.BotMessageSharingInfo
+	(*AIRichResponseUnifiedResponse)(nil),                        // 88: WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	(*AIRegenerateMetadata)(nil),                                 // 89: WAWebProtobufsAICommon.AIRegenerateMetadata
+	(*SessionTransparencyMetadata)(nil),                          // 90: WAWebProtobufsAICommon.SessionTransparencyMetadata
+	(*BotAgentMetadata)(nil),                                     // 91: WAWebProtobufsAICommon.BotAgentMetadata
+	(*BotAgentDeepLinkMetadata)(nil),                             // 92: WAWebProtobufsAICommon.BotAgentDeepLinkMetadata
+	(*AIProvenance)(nil),                                         // 93: WAWebProtobufsAICommon.AIProvenance
+	(*BotSignatureVerificationUseCaseProof_CertificateSKI)(nil),  // 94: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI
+	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata)(nil), // 95: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata
+	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourcesMetadata)(nil),                                   // 96: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata
+	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningStepSectionMetadata)(nil),                                     // 97: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata
+	(*BotProgressIndicatorMetadata_BotPlanningStepMetadata_BotPlanningSearchSourceMetadata)(nil),                                    // 98: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata
+	(*BotQuotaMetadata_BotFeatureQuotaMetadata)(nil),                                                                                // 99: WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata
+	(*BotSourcesMetadata_BotSourceItem)(nil),                                                                                        // 100: WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem
+	(*AIThreadInfo_AIThreadClientInfo)(nil),                                                                                         // 101: WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo
+	(*AIThreadInfo_AIThreadServerInfo)(nil),                                                                                         // 102: WAWebProtobufsAICommon.AIThreadInfo.AIThreadServerInfo
+	(*BotFeedbackMessage_SideBySideSurveyMetadata)(nil),                                                                             // 103: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData)(nil),                                         // 104: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SideBySideSurveyAnalyticsData)(nil),                                               // 105: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyAbandonEventData)(nil),        // 106: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyResponseEventData)(nil),       // 107: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCardImpressionEventData)(nil), // 108: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAClickEventData)(nil),       // 109: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData
+	(*BotFeedbackMessage_SideBySideSurveyMetadata_SidebySideSurveyMetaAiAnalyticsData_SideBySideSurveyCTAImpressionEventData)(nil),  // 110: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData
+	(*AIHomeState_AIHomeOption)(nil),                                                                                                // 111: WAWebProtobufsAICommon.AIHomeState.AIHomeOption
+	(*BizAIMetadataSync_ServerEvent)(nil),                                                                                           // 112: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent
+	(*BizAIMetadataSync_ServerEvent_AgentOnboardingStarted)(nil),                                                                    // 113: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.AgentOnboardingStarted
+	(*BotRenderingMetadata_Keyword)(nil),                                                                                            // 114: WAWebProtobufsAICommon.BotRenderingMetadata.Keyword
+	(*InThreadSurveyMetadata_InThreadSurveyPrivacyStatementPart)(nil),                                                               // 115: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart
+	(*InThreadSurveyMetadata_InThreadSurveyOption)(nil),                                                                             // 116: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyOption
+	(*InThreadSurveyMetadata_InThreadSurveyQuestion)(nil),                                                                           // 117: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion
+	(*BotUnifiedResponseMutation_MediaDetailsMetadata)(nil),                                                                         // 118: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata
+	(*BotUnifiedResponseMutation_SideBySideMetadata)(nil),                                                                           // 119: WAWebProtobufsAICommon.BotUnifiedResponseMutation.SideBySideMetadata
+	(*AIProvenance_Metadata)(nil),                                                                                                   // 120: WAWebProtobufsAICommon.AIProvenance.Metadata
+	(*waCommon.MessageKey)(nil),                                                                                                     // 121: WACommon.MessageKey
 }
 var file_waAICommon_WAWebProtobufsAICommon_proto_depIdxs = []int32{
 	6,   // 0: WAWebProtobufsAICommon.BotPluginMetadata.provider:type_name -> WAWebProtobufsAICommon.BotPluginMetadata.SearchProvider
 	5,   // 1: WAWebProtobufsAICommon.BotPluginMetadata.pluginType:type_name -> WAWebProtobufsAICommon.BotPluginMetadata.PluginType
-	119, // 2: WAWebProtobufsAICommon.BotPluginMetadata.parentPluginMessageKey:type_name -> WACommon.MessageKey
+	121, // 2: WAWebProtobufsAICommon.BotPluginMetadata.parentPluginMessageKey:type_name -> WACommon.MessageKey
 	5,   // 3: WAWebProtobufsAICommon.BotPluginMetadata.deprecatedField:type_name -> WAWebProtobufsAICommon.BotPluginMetadata.PluginType
 	5,   // 4: WAWebProtobufsAICommon.BotPluginMetadata.parentPluginType:type_name -> WAWebProtobufsAICommon.BotPluginMetadata.PluginType
 	7,   // 5: WAWebProtobufsAICommon.BotLinkedAccount.type:type_name -> WAWebProtobufsAICommon.BotLinkedAccount.BotLinkedAccountType
 	8,   // 6: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.useCase:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.BotSignatureUseCase
-	92,  // 7: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.certificateChainSki:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI
+	94,  // 7: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.certificateChainSki:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI
 	9,   // 8: WAWebProtobufsAICommon.BotPromotionMessageMetadata.promotionType:type_name -> WAWebProtobufsAICommon.BotPromotionMessageMetadata.BotPromotionType
 	10,  // 9: WAWebProtobufsAICommon.BotMediaMetadata.orientationType:type_name -> WAWebProtobufsAICommon.BotMediaMetadata.OrientationType
-	119, // 10: WAWebProtobufsAICommon.BotReminderMetadata.requestMessageKey:type_name -> WACommon.MessageKey
+	121, // 10: WAWebProtobufsAICommon.BotReminderMetadata.requestMessageKey:type_name -> WACommon.MessageKey
 	12,  // 11: WAWebProtobufsAICommon.BotReminderMetadata.action:type_name -> WAWebProtobufsAICommon.BotReminderMetadata.ReminderAction
 	11,  // 12: WAWebProtobufsAICommon.BotReminderMetadata.frequency:type_name -> WAWebProtobufsAICommon.BotReminderMetadata.ReminderFrequency
 	14,  // 13: WAWebProtobufsAICommon.BotModelMetadata.modelType:type_name -> WAWebProtobufsAICommon.BotModelMetadata.ModelType
 	13,  // 14: WAWebProtobufsAICommon.BotModelMetadata.premiumModelStatus:type_name -> WAWebProtobufsAICommon.BotModelMetadata.PremiumModelStatus
-	93,  // 15: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.stepsMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata
+	95,  // 15: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.stepsMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata
 	18,  // 16: WAWebProtobufsAICommon.BotCapabilityMetadata.capabilities:type_name -> WAWebProtobufsAICommon.BotCapabilityMetadata.BotCapabilityType
 	19,  // 17: WAWebProtobufsAICommon.BotModeSelectionMetadata.mode:type_name -> WAWebProtobufsAICommon.BotModeSelectionMetadata.BotUserSelectionMode
-	97,  // 18: WAWebProtobufsAICommon.BotQuotaMetadata.botFeatureQuotaMetadata:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata
+	99,  // 18: WAWebProtobufsAICommon.BotQuotaMetadata.botFeatureQuotaMetadata:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata
 	21,  // 19: WAWebProtobufsAICommon.BotImagineMetadata.imagineType:type_name -> WAWebProtobufsAICommon.BotImagineMetadata.ImagineType
 	22,  // 20: WAWebProtobufsAICommon.BotAgeCollectionMetadata.ageCollectionType:type_name -> WAWebProtobufsAICommon.BotAgeCollectionMetadata.AgeCollectionType
-	98,  // 21: WAWebProtobufsAICommon.BotSourcesMetadata.sources:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem
+	100, // 21: WAWebProtobufsAICommon.BotSourcesMetadata.sources:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem
 	24,  // 22: WAWebProtobufsAICommon.BotMessageOrigin.type:type_name -> WAWebProtobufsAICommon.BotMessageOrigin.BotMessageOriginType
-	100, // 23: WAWebProtobufsAICommon.AIThreadInfo.serverInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadServerInfo
-	99,  // 24: WAWebProtobufsAICommon.AIThreadInfo.clientInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo
-	119, // 25: WAWebProtobufsAICommon.BotFeedbackMessage.messageKey:type_name -> WACommon.MessageKey
-	29,  // 26: WAWebProtobufsAICommon.BotFeedbackMessage.kind:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKind
-	26,  // 27: WAWebProtobufsAICommon.BotFeedbackMessage.kindReport:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.ReportKind
-	101, // 28: WAWebProtobufsAICommon.BotFeedbackMessage.sideBySideSurveyMetadata:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata
-	30,  // 29: WAWebProtobufsAICommon.BotDocumentMessageMetadata.pluginType:type_name -> WAWebProtobufsAICommon.BotDocumentMessageMetadata.DocumentPluginType
-	109, // 30: WAWebProtobufsAICommon.AIHomeState.capabilityOptions:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption
-	109, // 31: WAWebProtobufsAICommon.AIHomeState.conversationOptions:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption
-	32,  // 32: WAWebProtobufsAICommon.BotInfrastructureDiagnostics.botBackend:type_name -> WAWebProtobufsAICommon.BotInfrastructureDiagnostics.BotBackend
-	110, // 33: WAWebProtobufsAICommon.BizAIMetadataSync.serverEvent:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent
-	56,  // 34: WAWebProtobufsAICommon.BotSuggestedPromptMetadata.promptSuggestions:type_name -> WAWebProtobufsAICommon.BotPromptSuggestions
-	57,  // 35: WAWebProtobufsAICommon.BotPromptSuggestions.suggestions:type_name -> WAWebProtobufsAICommon.BotPromptSuggestion
-	35,  // 36: WAWebProtobufsAICommon.BotLinkedAccountsMetadata.accounts:type_name -> WAWebProtobufsAICommon.BotLinkedAccount
-	60,  // 37: WAWebProtobufsAICommon.BotMemoryMetadata.addedFacts:type_name -> WAWebProtobufsAICommon.BotMemoryFact
-	60,  // 38: WAWebProtobufsAICommon.BotMemoryMetadata.removedFacts:type_name -> WAWebProtobufsAICommon.BotMemoryFact
-	36,  // 39: WAWebProtobufsAICommon.BotSignatureVerificationMetadata.proofs:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof
-	112, // 40: WAWebProtobufsAICommon.BotRenderingMetadata.keywords:type_name -> WAWebProtobufsAICommon.BotRenderingMetadata.Keyword
-	0,   // 41: WAWebProtobufsAICommon.BotMetricsMetadata.destinationEntryPoint:type_name -> WAWebProtobufsAICommon.BotMetricsEntryPoint
-	1,   // 42: WAWebProtobufsAICommon.BotMetricsMetadata.threadOrigin:type_name -> WAWebProtobufsAICommon.BotMetricsThreadEntryPoint
-	2,   // 43: WAWebProtobufsAICommon.BotSessionMetadata.sessionSource:type_name -> WAWebProtobufsAICommon.BotSessionSource
-	38,  // 44: WAWebProtobufsAICommon.BotMemuMetadata.faceImages:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
-	115, // 45: WAWebProtobufsAICommon.InThreadSurveyMetadata.questions:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion
-	113, // 46: WAWebProtobufsAICommon.InThreadSurveyMetadata.privacyStatementParts:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart
-	48,  // 47: WAWebProtobufsAICommon.BotMessageOriginMetadata.origins:type_name -> WAWebProtobufsAICommon.BotMessageOrigin
-	117, // 48: WAWebProtobufsAICommon.BotUnifiedResponseMutation.sbsMetadata:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation.SideBySideMetadata
-	116, // 49: WAWebProtobufsAICommon.BotUnifiedResponseMutation.mediaDetailsMetadataList:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata
-	71,  // 50: WAWebProtobufsAICommon.AIMetadataOperation.hatchMetadataSync:type_name -> WAWebProtobufsAICommon.HatchMetadataSync
-	54,  // 51: WAWebProtobufsAICommon.AIMetadataOperation.bizAiMetadataSync:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync
-	34,  // 52: WAWebProtobufsAICommon.BotMetadata.pluginMetadata:type_name -> WAWebProtobufsAICommon.BotPluginMetadata
-	55,  // 53: WAWebProtobufsAICommon.BotMetadata.suggestedPromptMetadata:type_name -> WAWebProtobufsAICommon.BotSuggestedPromptMetadata
-	64,  // 54: WAWebProtobufsAICommon.BotMetadata.sessionMetadata:type_name -> WAWebProtobufsAICommon.BotSessionMetadata
-	65,  // 55: WAWebProtobufsAICommon.BotMetadata.memuMetadata:type_name -> WAWebProtobufsAICommon.BotMemuMetadata
-	39,  // 56: WAWebProtobufsAICommon.BotMetadata.reminderMetadata:type_name -> WAWebProtobufsAICommon.BotReminderMetadata
-	40,  // 57: WAWebProtobufsAICommon.BotMetadata.modelMetadata:type_name -> WAWebProtobufsAICommon.BotModelMetadata
-	41,  // 58: WAWebProtobufsAICommon.BotMetadata.progressIndicatorMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata
-	42,  // 59: WAWebProtobufsAICommon.BotMetadata.capabilityMetadata:type_name -> WAWebProtobufsAICommon.BotCapabilityMetadata
-	45,  // 60: WAWebProtobufsAICommon.BotMetadata.imagineMetadata:type_name -> WAWebProtobufsAICommon.BotImagineMetadata
-	59,  // 61: WAWebProtobufsAICommon.BotMetadata.memoryMetadata:type_name -> WAWebProtobufsAICommon.BotMemoryMetadata
-	62,  // 62: WAWebProtobufsAICommon.BotMetadata.renderingMetadata:type_name -> WAWebProtobufsAICommon.BotRenderingMetadata
-	63,  // 63: WAWebProtobufsAICommon.BotMetadata.botMetricsMetadata:type_name -> WAWebProtobufsAICommon.BotMetricsMetadata
-	58,  // 64: WAWebProtobufsAICommon.BotMetadata.botLinkedAccountsMetadata:type_name -> WAWebProtobufsAICommon.BotLinkedAccountsMetadata
-	47,  // 65: WAWebProtobufsAICommon.BotMetadata.richResponseSourcesMetadata:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata
-	37,  // 66: WAWebProtobufsAICommon.BotMetadata.botPromotionMessageMetadata:type_name -> WAWebProtobufsAICommon.BotPromotionMessageMetadata
-	43,  // 67: WAWebProtobufsAICommon.BotMetadata.botModeSelectionMetadata:type_name -> WAWebProtobufsAICommon.BotModeSelectionMetadata
-	44,  // 68: WAWebProtobufsAICommon.BotMetadata.botQuotaMetadata:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata
-	46,  // 69: WAWebProtobufsAICommon.BotMetadata.botAgeCollectionMetadata:type_name -> WAWebProtobufsAICommon.BotAgeCollectionMetadata
-	61,  // 70: WAWebProtobufsAICommon.BotMetadata.verificationMetadata:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationMetadata
-	68,  // 71: WAWebProtobufsAICommon.BotMetadata.unifiedResponseMutation:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation
-	67,  // 72: WAWebProtobufsAICommon.BotMetadata.botMessageOriginMetadata:type_name -> WAWebProtobufsAICommon.BotMessageOriginMetadata
-	66,  // 73: WAWebProtobufsAICommon.BotMetadata.inThreadSurveyMetadata:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata
-	49,  // 74: WAWebProtobufsAICommon.BotMetadata.botThreadInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo
-	87,  // 75: WAWebProtobufsAICommon.BotMetadata.regenerateMetadata:type_name -> WAWebProtobufsAICommon.AIRegenerateMetadata
-	88,  // 76: WAWebProtobufsAICommon.BotMetadata.sessionTransparencyMetadata:type_name -> WAWebProtobufsAICommon.SessionTransparencyMetadata
-	51,  // 77: WAWebProtobufsAICommon.BotMetadata.botDocumentMessageMetadata:type_name -> WAWebProtobufsAICommon.BotDocumentMessageMetadata
-	80,  // 78: WAWebProtobufsAICommon.BotMetadata.botGroupMetadata:type_name -> WAWebProtobufsAICommon.BotGroupMetadata
-	82,  // 79: WAWebProtobufsAICommon.BotMetadata.botRenderingConfigMetadata:type_name -> WAWebProtobufsAICommon.BotRenderingConfigMetadata
-	53,  // 80: WAWebProtobufsAICommon.BotMetadata.botInfrastructureDiagnostics:type_name -> WAWebProtobufsAICommon.BotInfrastructureDiagnostics
-	69,  // 81: WAWebProtobufsAICommon.BotMetadata.aiMediaCollectionMetadata:type_name -> WAWebProtobufsAICommon.AIMediaCollectionMetadata
-	73,  // 82: WAWebProtobufsAICommon.BotMetadata.commandMetadata:type_name -> WAWebProtobufsAICommon.BotCommandMetadata
-	74,  // 83: WAWebProtobufsAICommon.BotMetadata.resolvedToolCallMetadata:type_name -> WAWebProtobufsAICommon.BotResolvedToolCallMetadata
-	79,  // 84: WAWebProtobufsAICommon.BotMetadata.subscriptionUpsellMetadata:type_name -> WAWebProtobufsAICommon.AISubscriptionUpsellMetadata
-	75,  // 85: WAWebProtobufsAICommon.BotMetadata.pttPromptMetadata:type_name -> WAWebProtobufsAICommon.BotPttPromptMetadata
-	81,  // 86: WAWebProtobufsAICommon.BotMetadata.botHistoryShareMetadata:type_name -> WAWebProtobufsAICommon.BotHistoryShareMetadata
-	76,  // 87: WAWebProtobufsAICommon.BotMetadata.interjectionMetadata:type_name -> WAWebProtobufsAICommon.BotInterjectionMetadata
-	77,  // 88: WAWebProtobufsAICommon.BotMetadata.responsePartMetadata:type_name -> WAWebProtobufsAICommon.BotResponsePartMetadata
-	3,   // 89: WAWebProtobufsAICommon.AISubscriptionUpsellMetadata.requestType:type_name -> WAWebProtobufsAICommon.AISubscriptionRequestType
-	83,  // 90: WAWebProtobufsAICommon.BotGroupMetadata.participantsMetadata:type_name -> WAWebProtobufsAICommon.BotGroupParticipantMetadata
-	83,  // 91: WAWebProtobufsAICommon.BotHistoryShareMetadata.participantsMetadata:type_name -> WAWebProtobufsAICommon.BotGroupParticipantMetadata
-	0,   // 92: WAWebProtobufsAICommon.BotMessageSharingInfo.botEntryPointOrigin:type_name -> WAWebProtobufsAICommon.BotMetricsEntryPoint
-	119, // 93: WAWebProtobufsAICommon.AIRegenerateMetadata.messageKey:type_name -> WACommon.MessageKey
-	4,   // 94: WAWebProtobufsAICommon.SessionTransparencyMetadata.sessionTransparencyType:type_name -> WAWebProtobufsAICommon.SessionTransparencyType
-	90,  // 95: WAWebProtobufsAICommon.BotAgentMetadata.deepLinkMetadata:type_name -> WAWebProtobufsAICommon.BotAgentDeepLinkMetadata
-	118, // 96: WAWebProtobufsAICommon.AIProvenance.c2PaMetadata:type_name -> WAWebProtobufsAICommon.AIProvenance.Metadata
-	118, // 97: WAWebProtobufsAICommon.AIProvenance.iptcMetadata:type_name -> WAWebProtobufsAICommon.AIProvenance.Metadata
-	8,   // 98: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI.useCase:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.BotSignatureUseCase
-	94,  // 99: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.sourcesMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata
-	16,  // 100: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.status:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.PlanningStepStatus
-	95,  // 101: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.sections:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata
-	17,  // 102: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.provider:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.BotPlanningSearchSourceProvider
-	96,  // 103: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata.sourcesMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata
-	15,  // 104: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata.provider:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotSearchSourceProvider
-	20,  // 105: WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata.featureType:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata.BotFeatureType
-	23,  // 106: WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem.provider:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem.SourceProvider
-	25,  // 107: WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo.type:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo.AIThreadType
-	103, // 108: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.analyticsData:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData
-	102, // 109: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.metaAiAnalyticsData:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData
-	108, // 110: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.ctaImpressionEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData
-	107, // 111: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.ctaClickEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData
-	106, // 112: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.cardImpressionEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData
-	105, // 113: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.responseEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData
-	104, // 114: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.abandonEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData
-	31,  // 115: WAWebProtobufsAICommon.AIHomeState.AIHomeOption.type:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption.AIHomeActionType
-	33,  // 116: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.protocolEvent:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.ProtocolEvent
-	111, // 117: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.agentOnboardingStarted:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.AgentOnboardingStarted
-	114, // 118: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion.questionOptions:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyOption
-	38,  // 119: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata.highResMedia:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
-	38,  // 120: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata.previewMedia:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
-	121, // [121:121] is the sub-list for method output_type
-	121, // [121:121] is the sub-list for method input_type
-	121, // [121:121] is the sub-list for extension type_name
-	121, // [121:121] is the sub-list for extension extendee
-	0,   // [0:121] is the sub-list for field type_name
+	102, // 23: WAWebProtobufsAICommon.AIThreadInfo.serverInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadServerInfo
+	101, // 24: WAWebProtobufsAICommon.AIThreadInfo.clientInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo
+	35,  // 25: WAWebProtobufsAICommon.BotMetadata.pluginMetadata:type_name -> WAWebProtobufsAICommon.BotPluginMetadata
+	57,  // 26: WAWebProtobufsAICommon.BotMetadata.suggestedPromptMetadata:type_name -> WAWebProtobufsAICommon.BotSuggestedPromptMetadata
+	66,  // 27: WAWebProtobufsAICommon.BotMetadata.sessionMetadata:type_name -> WAWebProtobufsAICommon.BotSessionMetadata
+	67,  // 28: WAWebProtobufsAICommon.BotMetadata.memuMetadata:type_name -> WAWebProtobufsAICommon.BotMemuMetadata
+	40,  // 29: WAWebProtobufsAICommon.BotMetadata.reminderMetadata:type_name -> WAWebProtobufsAICommon.BotReminderMetadata
+	41,  // 30: WAWebProtobufsAICommon.BotMetadata.modelMetadata:type_name -> WAWebProtobufsAICommon.BotModelMetadata
+	42,  // 31: WAWebProtobufsAICommon.BotMetadata.progressIndicatorMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata
+	43,  // 32: WAWebProtobufsAICommon.BotMetadata.capabilityMetadata:type_name -> WAWebProtobufsAICommon.BotCapabilityMetadata
+	46,  // 33: WAWebProtobufsAICommon.BotMetadata.imagineMetadata:type_name -> WAWebProtobufsAICommon.BotImagineMetadata
+	61,  // 34: WAWebProtobufsAICommon.BotMetadata.memoryMetadata:type_name -> WAWebProtobufsAICommon.BotMemoryMetadata
+	64,  // 35: WAWebProtobufsAICommon.BotMetadata.renderingMetadata:type_name -> WAWebProtobufsAICommon.BotRenderingMetadata
+	65,  // 36: WAWebProtobufsAICommon.BotMetadata.botMetricsMetadata:type_name -> WAWebProtobufsAICommon.BotMetricsMetadata
+	60,  // 37: WAWebProtobufsAICommon.BotMetadata.botLinkedAccountsMetadata:type_name -> WAWebProtobufsAICommon.BotLinkedAccountsMetadata
+	48,  // 38: WAWebProtobufsAICommon.BotMetadata.richResponseSourcesMetadata:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata
+	38,  // 39: WAWebProtobufsAICommon.BotMetadata.botPromotionMessageMetadata:type_name -> WAWebProtobufsAICommon.BotPromotionMessageMetadata
+	44,  // 40: WAWebProtobufsAICommon.BotMetadata.botModeSelectionMetadata:type_name -> WAWebProtobufsAICommon.BotModeSelectionMetadata
+	45,  // 41: WAWebProtobufsAICommon.BotMetadata.botQuotaMetadata:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata
+	47,  // 42: WAWebProtobufsAICommon.BotMetadata.botAgeCollectionMetadata:type_name -> WAWebProtobufsAICommon.BotAgeCollectionMetadata
+	63,  // 43: WAWebProtobufsAICommon.BotMetadata.verificationMetadata:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationMetadata
+	70,  // 44: WAWebProtobufsAICommon.BotMetadata.unifiedResponseMutation:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation
+	69,  // 45: WAWebProtobufsAICommon.BotMetadata.botMessageOriginMetadata:type_name -> WAWebProtobufsAICommon.BotMessageOriginMetadata
+	68,  // 46: WAWebProtobufsAICommon.BotMetadata.inThreadSurveyMetadata:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata
+	50,  // 47: WAWebProtobufsAICommon.BotMetadata.botThreadInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo
+	89,  // 48: WAWebProtobufsAICommon.BotMetadata.regenerateMetadata:type_name -> WAWebProtobufsAICommon.AIRegenerateMetadata
+	90,  // 49: WAWebProtobufsAICommon.BotMetadata.sessionTransparencyMetadata:type_name -> WAWebProtobufsAICommon.SessionTransparencyMetadata
+	53,  // 50: WAWebProtobufsAICommon.BotMetadata.botDocumentMessageMetadata:type_name -> WAWebProtobufsAICommon.BotDocumentMessageMetadata
+	82,  // 51: WAWebProtobufsAICommon.BotMetadata.botGroupMetadata:type_name -> WAWebProtobufsAICommon.BotGroupMetadata
+	84,  // 52: WAWebProtobufsAICommon.BotMetadata.botRenderingConfigMetadata:type_name -> WAWebProtobufsAICommon.BotRenderingConfigMetadata
+	55,  // 53: WAWebProtobufsAICommon.BotMetadata.botInfrastructureDiagnostics:type_name -> WAWebProtobufsAICommon.BotInfrastructureDiagnostics
+	71,  // 54: WAWebProtobufsAICommon.BotMetadata.aiMediaCollectionMetadata:type_name -> WAWebProtobufsAICommon.AIMediaCollectionMetadata
+	75,  // 55: WAWebProtobufsAICommon.BotMetadata.commandMetadata:type_name -> WAWebProtobufsAICommon.BotCommandMetadata
+	76,  // 56: WAWebProtobufsAICommon.BotMetadata.resolvedToolCallMetadata:type_name -> WAWebProtobufsAICommon.BotResolvedToolCallMetadata
+	81,  // 57: WAWebProtobufsAICommon.BotMetadata.subscriptionUpsellMetadata:type_name -> WAWebProtobufsAICommon.AISubscriptionUpsellMetadata
+	77,  // 58: WAWebProtobufsAICommon.BotMetadata.pttPromptMetadata:type_name -> WAWebProtobufsAICommon.BotPttPromptMetadata
+	83,  // 59: WAWebProtobufsAICommon.BotMetadata.botHistoryShareMetadata:type_name -> WAWebProtobufsAICommon.BotHistoryShareMetadata
+	78,  // 60: WAWebProtobufsAICommon.BotMetadata.interjectionMetadata:type_name -> WAWebProtobufsAICommon.BotInterjectionMetadata
+	79,  // 61: WAWebProtobufsAICommon.BotMetadata.responsePartMetadata:type_name -> WAWebProtobufsAICommon.BotResponsePartMetadata
+	80,  // 62: WAWebProtobufsAICommon.BotMetadata.promptTemplateMetadata:type_name -> WAWebProtobufsAICommon.BotPromptTemplateMetadata
+	26,  // 63: WAWebProtobufsAICommon.BotMetadata.streamPhase:type_name -> WAWebProtobufsAICommon.BotMetadata.StreamPhase
+	121, // 64: WAWebProtobufsAICommon.BotFeedbackMessage.messageKey:type_name -> WACommon.MessageKey
+	30,  // 65: WAWebProtobufsAICommon.BotFeedbackMessage.kind:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.BotFeedbackKind
+	27,  // 66: WAWebProtobufsAICommon.BotFeedbackMessage.kindReport:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.ReportKind
+	103, // 67: WAWebProtobufsAICommon.BotFeedbackMessage.sideBySideSurveyMetadata:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata
+	31,  // 68: WAWebProtobufsAICommon.BotDocumentMessageMetadata.pluginType:type_name -> WAWebProtobufsAICommon.BotDocumentMessageMetadata.DocumentPluginType
+	111, // 69: WAWebProtobufsAICommon.AIHomeState.capabilityOptions:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption
+	111, // 70: WAWebProtobufsAICommon.AIHomeState.conversationOptions:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption
+	33,  // 71: WAWebProtobufsAICommon.BotInfrastructureDiagnostics.botBackend:type_name -> WAWebProtobufsAICommon.BotInfrastructureDiagnostics.BotBackend
+	112, // 72: WAWebProtobufsAICommon.BizAIMetadataSync.serverEvent:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent
+	58,  // 73: WAWebProtobufsAICommon.BotSuggestedPromptMetadata.promptSuggestions:type_name -> WAWebProtobufsAICommon.BotPromptSuggestions
+	59,  // 74: WAWebProtobufsAICommon.BotPromptSuggestions.suggestions:type_name -> WAWebProtobufsAICommon.BotPromptSuggestion
+	36,  // 75: WAWebProtobufsAICommon.BotLinkedAccountsMetadata.accounts:type_name -> WAWebProtobufsAICommon.BotLinkedAccount
+	62,  // 76: WAWebProtobufsAICommon.BotMemoryMetadata.addedFacts:type_name -> WAWebProtobufsAICommon.BotMemoryFact
+	62,  // 77: WAWebProtobufsAICommon.BotMemoryMetadata.removedFacts:type_name -> WAWebProtobufsAICommon.BotMemoryFact
+	37,  // 78: WAWebProtobufsAICommon.BotSignatureVerificationMetadata.proofs:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof
+	114, // 79: WAWebProtobufsAICommon.BotRenderingMetadata.keywords:type_name -> WAWebProtobufsAICommon.BotRenderingMetadata.Keyword
+	0,   // 80: WAWebProtobufsAICommon.BotMetricsMetadata.destinationEntryPoint:type_name -> WAWebProtobufsAICommon.BotMetricsEntryPoint
+	1,   // 81: WAWebProtobufsAICommon.BotMetricsMetadata.threadOrigin:type_name -> WAWebProtobufsAICommon.BotMetricsThreadEntryPoint
+	2,   // 82: WAWebProtobufsAICommon.BotSessionMetadata.sessionSource:type_name -> WAWebProtobufsAICommon.BotSessionSource
+	39,  // 83: WAWebProtobufsAICommon.BotMemuMetadata.faceImages:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
+	117, // 84: WAWebProtobufsAICommon.InThreadSurveyMetadata.questions:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion
+	115, // 85: WAWebProtobufsAICommon.InThreadSurveyMetadata.privacyStatementParts:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyPrivacyStatementPart
+	49,  // 86: WAWebProtobufsAICommon.BotMessageOriginMetadata.origins:type_name -> WAWebProtobufsAICommon.BotMessageOrigin
+	119, // 87: WAWebProtobufsAICommon.BotUnifiedResponseMutation.sbsMetadata:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation.SideBySideMetadata
+	118, // 88: WAWebProtobufsAICommon.BotUnifiedResponseMutation.mediaDetailsMetadataList:type_name -> WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata
+	73,  // 89: WAWebProtobufsAICommon.AIMetadataOperation.hatchMetadataSync:type_name -> WAWebProtobufsAICommon.HatchMetadataSync
+	56,  // 90: WAWebProtobufsAICommon.AIMetadataOperation.bizAiMetadataSync:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync
+	3,   // 91: WAWebProtobufsAICommon.AISubscriptionUpsellMetadata.requestType:type_name -> WAWebProtobufsAICommon.AISubscriptionRequestType
+	85,  // 92: WAWebProtobufsAICommon.BotGroupMetadata.participantsMetadata:type_name -> WAWebProtobufsAICommon.BotGroupParticipantMetadata
+	85,  // 93: WAWebProtobufsAICommon.BotHistoryShareMetadata.participantsMetadata:type_name -> WAWebProtobufsAICommon.BotGroupParticipantMetadata
+	0,   // 94: WAWebProtobufsAICommon.BotMessageSharingInfo.botEntryPointOrigin:type_name -> WAWebProtobufsAICommon.BotMetricsEntryPoint
+	121, // 95: WAWebProtobufsAICommon.AIRegenerateMetadata.messageKey:type_name -> WACommon.MessageKey
+	4,   // 96: WAWebProtobufsAICommon.SessionTransparencyMetadata.sessionTransparencyType:type_name -> WAWebProtobufsAICommon.SessionTransparencyType
+	92,  // 97: WAWebProtobufsAICommon.BotAgentMetadata.deepLinkMetadata:type_name -> WAWebProtobufsAICommon.BotAgentDeepLinkMetadata
+	120, // 98: WAWebProtobufsAICommon.AIProvenance.c2PaMetadata:type_name -> WAWebProtobufsAICommon.AIProvenance.Metadata
+	120, // 99: WAWebProtobufsAICommon.AIProvenance.iptcMetadata:type_name -> WAWebProtobufsAICommon.AIProvenance.Metadata
+	8,   // 100: WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.CertificateSKI.useCase:type_name -> WAWebProtobufsAICommon.BotSignatureVerificationUseCaseProof.BotSignatureUseCase
+	96,  // 101: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.sourcesMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata
+	16,  // 102: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.status:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.PlanningStepStatus
+	97,  // 103: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.sections:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata
+	17,  // 104: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.provider:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourcesMetadata.BotPlanningSearchSourceProvider
+	98,  // 105: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningStepSectionMetadata.sourcesMetadata:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata
+	15,  // 106: WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotPlanningSearchSourceMetadata.provider:type_name -> WAWebProtobufsAICommon.BotProgressIndicatorMetadata.BotPlanningStepMetadata.BotSearchSourceProvider
+	20,  // 107: WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata.featureType:type_name -> WAWebProtobufsAICommon.BotQuotaMetadata.BotFeatureQuotaMetadata.BotFeatureType
+	23,  // 108: WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem.provider:type_name -> WAWebProtobufsAICommon.BotSourcesMetadata.BotSourceItem.SourceProvider
+	25,  // 109: WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo.type:type_name -> WAWebProtobufsAICommon.AIThreadInfo.AIThreadClientInfo.AIThreadType
+	105, // 110: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.analyticsData:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SideBySideSurveyAnalyticsData
+	104, // 111: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.metaAiAnalyticsData:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData
+	110, // 112: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.ctaImpressionEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAImpressionEventData
+	109, // 113: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.ctaClickEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCTAClickEventData
+	108, // 114: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.cardImpressionEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyCardImpressionEventData
+	107, // 115: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.responseEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyResponseEventData
+	106, // 116: WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.abandonEvent:type_name -> WAWebProtobufsAICommon.BotFeedbackMessage.SideBySideSurveyMetadata.SidebySideSurveyMetaAiAnalyticsData.SideBySideSurveyAbandonEventData
+	32,  // 117: WAWebProtobufsAICommon.AIHomeState.AIHomeOption.type:type_name -> WAWebProtobufsAICommon.AIHomeState.AIHomeOption.AIHomeActionType
+	34,  // 118: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.protocolEvent:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.ProtocolEvent
+	113, // 119: WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.agentOnboardingStarted:type_name -> WAWebProtobufsAICommon.BizAIMetadataSync.ServerEvent.AgentOnboardingStarted
+	116, // 120: WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyQuestion.questionOptions:type_name -> WAWebProtobufsAICommon.InThreadSurveyMetadata.InThreadSurveyOption
+	39,  // 121: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata.highResMedia:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
+	39,  // 122: WAWebProtobufsAICommon.BotUnifiedResponseMutation.MediaDetailsMetadata.previewMedia:type_name -> WAWebProtobufsAICommon.BotMediaMetadata
+	123, // [123:123] is the sub-list for method output_type
+	123, // [123:123] is the sub-list for method input_type
+	123, // [123:123] is the sub-list for extension type_name
+	123, // [123:123] is the sub-list for extension extendee
+	0,   // [0:123] is the sub-list for field type_name
 }
 
 func init() { file_waAICommon_WAWebProtobufsAICommon_proto_init() }
@@ -9018,10 +9161,10 @@ func file_waAICommon_WAWebProtobufsAICommon_proto_init() {
 	if File_waAICommon_WAWebProtobufsAICommon_proto != nil {
 		return
 	}
-	file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[20].OneofWrappers = []any{
+	file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[21].OneofWrappers = []any{
 		(*BizAIMetadataSync_ServerEvent_)(nil),
 	}
-	file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[76].OneofWrappers = []any{
+	file_waAICommon_WAWebProtobufsAICommon_proto_msgTypes[77].OneofWrappers = []any{
 		(*BizAIMetadataSync_ServerEvent_ProtocolEvent_)(nil),
 		(*BizAIMetadataSync_ServerEvent_AgentOnboardingStarted_)(nil),
 	}
@@ -9030,8 +9173,8 @@ func file_waAICommon_WAWebProtobufsAICommon_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc), len(file_waAICommon_WAWebProtobufsAICommon_proto_rawDesc)),
-			NumEnums:      34,
-			NumMessages:   85,
+			NumEnums:      35,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
