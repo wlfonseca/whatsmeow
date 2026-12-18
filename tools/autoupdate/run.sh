@@ -36,6 +36,7 @@ SKIP_PROTOS="waCommon/WACommon.proto"
 # Arquivos gerados: em conflito no merge do upstream, vale a versão do upstream (e a geração refaz se o WA Web estiver à frente).
 GENERATED_RE='^(proto/|store/clientpayload\.go$)'
 
+ORIG_ARGS=("$@")
 PUSH=0; FORCE=0; SKIP_MEOW=0; FORK_ONLY=0; OLD_MODULES=""
 for a in "$@"; do
 	case "$a" in
@@ -138,7 +139,14 @@ fi
 ensure_tools
 if [[ $GENERATE == 1 ]]; then
 	LIVE="$("$NODE" "$HERE/fetch.mjs" "$CACHE/waweb")"
-	[[ "$LIVE" == "$REV" ]] || die "a revisão mudou durante o download ($REV -> $LIVE); rodar de novo"
+	if [[ "$LIVE" != "$REV" ]]; then
+		# Rollout do WA Web: o servidor alterna duas revisões. Recomeça do zero (a decisão por revisão só anda para a frente).
+		TRY="${AUTOUPDATE_RETRY:-0}"
+		((TRY < 4)) || die "a revisão segue alternando durante o download ($REV -> $LIVE) depois de $TRY novas tentativas"
+		log "a revisão mudou durante o download ($REV -> $LIVE); nova tentativa $((TRY + 1))/4 em 60s"
+		sleep 60
+		AUTOUPDATE_RETRY=$((TRY + 1)) exec "$0" "${ORIG_ARGS[@]}"
+	fi
 fi
 SNAP="$CACHE/waweb/$REV"
 
