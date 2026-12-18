@@ -96,10 +96,10 @@ func TestWAMDestinationAndDevice(t *testing.T) {
 		}
 	}
 	own := types.NewJID("5511", types.DefaultUserServer)
-	if wamDevice(own, types.NewADJID("5511", 0, 3)) != wam.DeviceMyCompanion {
+	if wamDevice(own, types.EmptyJID, types.NewADJID("5511", 0, 3)) != wam.DeviceMyCompanion {
 		t.Error("meu aparelho companheiro")
 	}
-	if wamDevice(own, types.NewJID("5522", types.DefaultUserServer)) != wam.DeviceOtherPrimary {
+	if wamDevice(own, types.EmptyJID, types.NewJID("5522", types.DefaultUserServer)) != wam.DeviceOtherPrimary {
 		t.Error("celular de outra pessoa")
 	}
 }
@@ -114,5 +114,16 @@ func TestWAMSendDestinationFromChat(t *testing.T) {
 	}
 	if wamSendDestination(wamWithChat(context.Background(), types.StatusBroadcastJID)) != wam.DestinationStatus {
 		t.Error("status")
+	}
+}
+
+func TestWAMDeviceRecognizesOwnLID(t *testing.T) {
+	own := types.NewJID("5511", types.DefaultUserServer)
+	ownLID := types.NewJID("9999", types.HiddenUserServer)
+	if wamDevice(own, ownLID, types.NewJID("9999", types.HiddenUserServer)) != wam.DeviceMyPrimary {
+		t.Error("meu próprio LID é meu aparelho principal")
+	}
+	if wamDevice(own, ownLID, types.NewADJID("9999", 0, 2)) != wam.DeviceMyCompanion {
+		t.Error("companheiro com meu LID")
 	}
 }

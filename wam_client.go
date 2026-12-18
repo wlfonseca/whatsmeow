@@ -108,8 +108,8 @@ func wamDestination(chat types.JID) int {
 	return wam.DestinationIndividual
 }
 
-func wamDevice(own, jid types.JID) int {
-	mine := jid.User == own.User
+func wamDevice(own, ownLID, jid types.JID) int {
+	mine := jid.User == own.User || (ownLID.User != "" && jid.User == ownLID.User)
 	if jid.Device != 0 {
 		if mine {
 			return wam.DeviceMyCompanion
@@ -146,7 +146,7 @@ func (cli *Client) wamSent(ctx context.Context, to types.JID, encAttrs waBinary.
 		p := wam.SendParams{
 			CiphertextType: ct,
 			Destination:    wamSendDestination(ctx),
-			ReceiverDevice: wamDevice(cli.getOwnID(), to),
+			ReceiverDevice: wamDevice(cli.getOwnID(), cli.getOwnLID(), to),
 			IsLid:          to.Server == types.HiddenUserServer,
 			RetryCount:     retry,
 			MediaType:      mt,
@@ -171,7 +171,7 @@ func (cli *Client) wamReceived(info *types.MessageInfo, child *waBinary.Node, re
 		p := wam.RecvParams{
 			CiphertextType: ct,
 			Destination:    wamDestination(info.Chat),
-			SenderDevice:   wamDevice(cli.getOwnID(), info.Sender),
+			SenderDevice:   wamDevice(cli.getOwnID(), cli.getOwnLID(), info.Sender),
 			IsLid:          info.Sender.Server == types.HiddenUserServer,
 			RetryCount:     retryCount,
 			MediaType:      mt,
