@@ -172,6 +172,8 @@ STAGE="$CACHE/stage/$REV"
 rm -rf "$STAGE" && mkdir -p "$STAGE"
 GEN_PROTOS=()
 NOT_INCLUDED=()
+COLLISIONS=()
+BLOCKED=()
 SKIPPED=()
 if [[ $GENERATE == 0 ]]; then
 	log "sem geração de protos"
@@ -191,6 +193,12 @@ else
 			NOT_INCLUDED+=("$f")
 			continue
 		fi
+		# O WA Web pode trazer o mesmo pacote Go sob dois nomes de arquivo (ex.: WACert e WAWebProtobufsCert):
+		# copiar o segundo redeclara os tipos. Fica de fora e vai para o relatório.
+		if [[ ! -f "$FORK_RUN/proto/$f" ]] && compgen -G "$FORK_RUN/proto/$(dirname "$f")/*.proto" >/dev/null; then
+			COLLISIONS+=("$f")
+			continue
+		fi
 		if ! cmp -s "$f" "$FORK_RUN/proto/$f"; then
 			mkdir -p "$FORK_RUN/proto/$(dirname "$f")"
 			cp "$f" "$FORK_RUN/proto/$f"
@@ -198,6 +206,27 @@ else
 		fi
 	done
 	cd - >/dev/null
+	# Proto atualizado que importa arquivo que o fork não tem (ex.: o import trocou para a variante colidente):
+	# não dá para gerar; volta para a versão da base e vai para o relatório. Repete até estabilizar.
+	changed=1
+	while ((changed)); do
+		changed=0
+		KEEP=()
+		for f in "${GEN_PROTOS[@]}"; do
+			missing=""
+			while read -r imp; do
+				[[ -f "$FORK_RUN/proto/$imp" ]] || missing="$imp"
+			done < <(sed -n 's/^import "\(.*\)";/\1/p' "$FORK_RUN/proto/$f")
+			if [[ -n "$missing" ]]; then
+				git -C "$FORK_RUN" checkout -q -- "proto/$f" 2>/dev/null || rm -f "$FORK_RUN/proto/$f"
+				BLOCKED+=("$f (importa $missing, que o fork não tem)")
+				changed=1
+			else
+				KEEP+=("$f")
+			fi
+		done
+		GEN_PROTOS=("${KEEP[@]}")
+	done
 	if ((${#GEN_PROTOS[@]} > 0)); then
 		log "regenerando ${#GEN_PROTOS[@]} .pb.go"
 		(cd "$FORK_RUN/proto" && PATH="$TOOLBIN:$PATH" "$PROTOC" --go_out=. --go_opt=paths=source_relative "${GEN_PROTOS[@]}")
@@ -275,6 +304,8 @@ write_report() {
 		printf -- '- %s\n' "${GEN_PROTOS[@]:-nenhum}"
 		echo
 		echo "Fora do fork (módulo novo sem import): ${NOT_INCLUDED[*]:-nenhum}. Não regenerados de propósito (fonte não é só o WA Web): ${SKIPPED[*]:-nenhum}."
+		echo
+		echo "Colisão de pacote (mesmo diretório Go com outro nome de arquivo; não copiados): ${COLLISIONS[*]:-nenhum}. Atualização bloqueada por import ausente (mantidos na versão da base; revisar à mão): ${BLOCKED[*]:-nenhum}."
 		echo
 		echo "Não cobertos pelo WA Web nesta execução (Messenger/Instagram ou carregados sob demanda; inalterados e não verificados): ${UNCOVERED:-nenhum}"
 		echo
