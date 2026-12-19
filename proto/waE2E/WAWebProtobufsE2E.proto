@@ -348,6 +348,13 @@ message ChatModeFutureProof {
 		BLOCKED = 2;
 	}
 
+	message InternalPilotTrigger {
+	}
+
+	oneof trigger {
+		InternalPilotTrigger internalPilot = 20;
+	}
+
 	optional ChatMode chatMode = 1;
 }
 
@@ -2124,6 +2131,7 @@ message Message {
 	optional VideoMessage instantVideoMessage = 140;
 	optional PaymentDetailsMessage paymentDetailsMessage = 141;
 	optional FutureProofMessage audioStickerPackMessage = 142;
+	optional UpiQrImageMessage upiQrImageMessage = 143;
 }
 
 message AlbumMessage {
@@ -2451,6 +2459,11 @@ message LiveLocationMessage {
 	optional uint32 timeOffset = 8;
 	optional bytes JPEGThumbnail = 16;
 	optional ContextInfo contextInfo = 17;
+}
+
+message UpiQrImageMessage {
+	optional ImageMessage imageMessage = 1;
+	optional bool isPaymentRequest = 2;
 }
 
 message SplitPaymentUpdateMessage {
