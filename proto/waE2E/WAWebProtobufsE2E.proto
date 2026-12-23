@@ -385,6 +385,13 @@ message RequestLocationUpdateMessage {
 }
 
 message EventInviteMessage {
+	enum CoverImageOrigin {
+		COVER_IMAGE_ORIGIN_UNKNOWN = 0;
+		COVER_IMAGE_ORIGIN_USER_IMAGE = 1;
+		COVER_IMAGE_ORIGIN_AI_GENERATED = 2;
+		COVER_IMAGE_ORIGIN_PRESET_LIBRARY = 3;
+	}
+
 	enum EventStatus {
 		UNKNOWN = 0;
 		ACTIVE = 1;
@@ -408,6 +415,7 @@ message EventInviteMessage {
 	optional string locationName = 11;
 	optional int64 lastUpdatedTSUsec = 12;
 	optional EventStatus status = 13;
+	optional CoverImageOrigin coverImageOrigin = 14;
 }
 
 message GroupInviteMessage {
