@@ -867,6 +867,210 @@ func (AgentStateRootProvisioningResponse_Status) EnumDescriptor() ([]byte, []int
 	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{1, 0}
 }
 
+type UserDataDeletionResponse_Status int32
+
+const (
+	UserDataDeletionResponse_STATUS_UNKNOWN UserDataDeletionResponse_Status = 0
+	UserDataDeletionResponse_DELETED        UserDataDeletionResponse_Status = 1
+	UserDataDeletionResponse_INVALID        UserDataDeletionResponse_Status = 2
+	UserDataDeletionResponse_RETRY          UserDataDeletionResponse_Status = 3
+	UserDataDeletionResponse_REFUSED        UserDataDeletionResponse_Status = 4
+	UserDataDeletionResponse_AUTH_REQUIRED  UserDataDeletionResponse_Status = 5
+)
+
+// Enum value maps for UserDataDeletionResponse_Status.
+var (
+	UserDataDeletionResponse_Status_name = map[int32]string{
+		0: "STATUS_UNKNOWN",
+		1: "DELETED",
+		2: "INVALID",
+		3: "RETRY",
+		4: "REFUSED",
+		5: "AUTH_REQUIRED",
+	}
+	UserDataDeletionResponse_Status_value = map[string]int32{
+		"STATUS_UNKNOWN": 0,
+		"DELETED":        1,
+		"INVALID":        2,
+		"RETRY":          3,
+		"REFUSED":        4,
+		"AUTH_REQUIRED":  5,
+	}
+)
+
+func (x UserDataDeletionResponse_Status) Enum() *UserDataDeletionResponse_Status {
+	p := new(UserDataDeletionResponse_Status)
+	*p = x
+	return p
+}
+
+func (x UserDataDeletionResponse_Status) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UserDataDeletionResponse_Status) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[13].Descriptor()
+}
+
+func (UserDataDeletionResponse_Status) Type() protoreflect.EnumType {
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[13]
+}
+
+func (x UserDataDeletionResponse_Status) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *UserDataDeletionResponse_Status) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = UserDataDeletionResponse_Status(num)
+	return nil
+}
+
+// Deprecated: Use UserDataDeletionResponse_Status.Descriptor instead.
+func (UserDataDeletionResponse_Status) EnumDescriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2, 0}
+}
+
+type UserDataDeletionResponse_Step_Outcome int32
+
+const (
+	UserDataDeletionResponse_Step_OUTCOME_UNKNOWN   UserDataDeletionResponse_Step_Outcome = 0
+	UserDataDeletionResponse_Step_DONE              UserDataDeletionResponse_Step_Outcome = 1
+	UserDataDeletionResponse_Step_NOTHING_TO_DELETE UserDataDeletionResponse_Step_Outcome = 2
+	UserDataDeletionResponse_Step_FAILED            UserDataDeletionResponse_Step_Outcome = 3
+	UserDataDeletionResponse_Step_NOT_RUN           UserDataDeletionResponse_Step_Outcome = 4
+)
+
+// Enum value maps for UserDataDeletionResponse_Step_Outcome.
+var (
+	UserDataDeletionResponse_Step_Outcome_name = map[int32]string{
+		0: "OUTCOME_UNKNOWN",
+		1: "DONE",
+		2: "NOTHING_TO_DELETE",
+		3: "FAILED",
+		4: "NOT_RUN",
+	}
+	UserDataDeletionResponse_Step_Outcome_value = map[string]int32{
+		"OUTCOME_UNKNOWN":   0,
+		"DONE":              1,
+		"NOTHING_TO_DELETE": 2,
+		"FAILED":            3,
+		"NOT_RUN":           4,
+	}
+)
+
+func (x UserDataDeletionResponse_Step_Outcome) Enum() *UserDataDeletionResponse_Step_Outcome {
+	p := new(UserDataDeletionResponse_Step_Outcome)
+	*p = x
+	return p
+}
+
+func (x UserDataDeletionResponse_Step_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UserDataDeletionResponse_Step_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[14].Descriptor()
+}
+
+func (UserDataDeletionResponse_Step_Outcome) Type() protoreflect.EnumType {
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[14]
+}
+
+func (x UserDataDeletionResponse_Step_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *UserDataDeletionResponse_Step_Outcome) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = UserDataDeletionResponse_Step_Outcome(num)
+	return nil
+}
+
+// Deprecated: Use UserDataDeletionResponse_Step_Outcome.Descriptor instead.
+func (UserDataDeletionResponse_Step_Outcome) EnumDescriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2, 0, 0}
+}
+
+type UserDataDeletionResponse_Step_Kind int32
+
+const (
+	UserDataDeletionResponse_Step_KIND_UNKNOWN   UserDataDeletionResponse_Step_Kind = 0
+	UserDataDeletionResponse_Step_INDEXING_LIST  UserDataDeletionResponse_Step_Kind = 1
+	UserDataDeletionResponse_Step_INDEX_STORE    UserDataDeletionResponse_Step_Kind = 2
+	UserDataDeletionResponse_Step_METADATA_STORE UserDataDeletionResponse_Step_Kind = 3
+	UserDataDeletionResponse_Step_KG_STORE       UserDataDeletionResponse_Step_Kind = 4
+	UserDataDeletionResponse_Step_GAIA_RECORD    UserDataDeletionResponse_Step_Kind = 5
+	UserDataDeletionResponse_Step_STORAGE_KEYS   UserDataDeletionResponse_Step_Kind = 6
+)
+
+// Enum value maps for UserDataDeletionResponse_Step_Kind.
+var (
+	UserDataDeletionResponse_Step_Kind_name = map[int32]string{
+		0: "KIND_UNKNOWN",
+		1: "INDEXING_LIST",
+		2: "INDEX_STORE",
+		3: "METADATA_STORE",
+		4: "KG_STORE",
+		5: "GAIA_RECORD",
+		6: "STORAGE_KEYS",
+	}
+	UserDataDeletionResponse_Step_Kind_value = map[string]int32{
+		"KIND_UNKNOWN":   0,
+		"INDEXING_LIST":  1,
+		"INDEX_STORE":    2,
+		"METADATA_STORE": 3,
+		"KG_STORE":       4,
+		"GAIA_RECORD":    5,
+		"STORAGE_KEYS":   6,
+	}
+)
+
+func (x UserDataDeletionResponse_Step_Kind) Enum() *UserDataDeletionResponse_Step_Kind {
+	p := new(UserDataDeletionResponse_Step_Kind)
+	*p = x
+	return p
+}
+
+func (x UserDataDeletionResponse_Step_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UserDataDeletionResponse_Step_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[15].Descriptor()
+}
+
+func (UserDataDeletionResponse_Step_Kind) Type() protoreflect.EnumType {
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[15]
+}
+
+func (x UserDataDeletionResponse_Step_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *UserDataDeletionResponse_Step_Kind) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = UserDataDeletionResponse_Step_Kind(num)
+	return nil
+}
+
+// Deprecated: Use UserDataDeletionResponse_Step_Kind.Descriptor instead.
+func (UserDataDeletionResponse_Step_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2, 0, 1}
+}
+
 type MetadataSnapshotResponse_Status int32
 
 const (
@@ -903,11 +1107,11 @@ func (x MetadataSnapshotResponse_Status) String() string {
 }
 
 func (MetadataSnapshotResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[13].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[16].Descriptor()
 }
 
 func (MetadataSnapshotResponse_Status) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[13]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[16]
 }
 
 func (x MetadataSnapshotResponse_Status) Number() protoreflect.EnumNumber {
@@ -926,7 +1130,140 @@ func (x *MetadataSnapshotResponse_Status) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use MetadataSnapshotResponse_Status.Descriptor instead.
 func (MetadataSnapshotResponse_Status) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{3, 0}
+}
+
+type UserDataIndexStatusResponse_LabyrinthRead int32
+
+const (
+	UserDataIndexStatusResponse_LABYRINTH_READ_UNKNOWN UserDataIndexStatusResponse_LabyrinthRead = 0
+	UserDataIndexStatusResponse_READ_OK                UserDataIndexStatusResponse_LabyrinthRead = 1
+	UserDataIndexStatusResponse_READ_REFUSED           UserDataIndexStatusResponse_LabyrinthRead = 2
+	UserDataIndexStatusResponse_READ_FAILED            UserDataIndexStatusResponse_LabyrinthRead = 3
+	UserDataIndexStatusResponse_NO_READ_BUNDLE         UserDataIndexStatusResponse_LabyrinthRead = 4
+)
+
+// Enum value maps for UserDataIndexStatusResponse_LabyrinthRead.
+var (
+	UserDataIndexStatusResponse_LabyrinthRead_name = map[int32]string{
+		0: "LABYRINTH_READ_UNKNOWN",
+		1: "READ_OK",
+		2: "READ_REFUSED",
+		3: "READ_FAILED",
+		4: "NO_READ_BUNDLE",
+	}
+	UserDataIndexStatusResponse_LabyrinthRead_value = map[string]int32{
+		"LABYRINTH_READ_UNKNOWN": 0,
+		"READ_OK":                1,
+		"READ_REFUSED":           2,
+		"READ_FAILED":            3,
+		"NO_READ_BUNDLE":         4,
+	}
+)
+
+func (x UserDataIndexStatusResponse_LabyrinthRead) Enum() *UserDataIndexStatusResponse_LabyrinthRead {
+	p := new(UserDataIndexStatusResponse_LabyrinthRead)
+	*p = x
+	return p
+}
+
+func (x UserDataIndexStatusResponse_LabyrinthRead) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UserDataIndexStatusResponse_LabyrinthRead) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[17].Descriptor()
+}
+
+func (UserDataIndexStatusResponse_LabyrinthRead) Type() protoreflect.EnumType {
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[17]
+}
+
+func (x UserDataIndexStatusResponse_LabyrinthRead) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *UserDataIndexStatusResponse_LabyrinthRead) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = UserDataIndexStatusResponse_LabyrinthRead(num)
+	return nil
+}
+
+// Deprecated: Use UserDataIndexStatusResponse_LabyrinthRead.Descriptor instead.
+func (UserDataIndexStatusResponse_LabyrinthRead) EnumDescriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{4, 0}
+}
+
+type UserDataIndexStatusResponse_Status int32
+
+const (
+	UserDataIndexStatusResponse_STATUS_UNKNOWN UserDataIndexStatusResponse_Status = 0
+	UserDataIndexStatusResponse_OK             UserDataIndexStatusResponse_Status = 1
+	UserDataIndexStatusResponse_REFUSED        UserDataIndexStatusResponse_Status = 2
+	UserDataIndexStatusResponse_INVALID        UserDataIndexStatusResponse_Status = 3
+	UserDataIndexStatusResponse_RETRY          UserDataIndexStatusResponse_Status = 4
+	UserDataIndexStatusResponse_AUTH_REQUIRED  UserDataIndexStatusResponse_Status = 5
+)
+
+// Enum value maps for UserDataIndexStatusResponse_Status.
+var (
+	UserDataIndexStatusResponse_Status_name = map[int32]string{
+		0: "STATUS_UNKNOWN",
+		1: "OK",
+		2: "REFUSED",
+		3: "INVALID",
+		4: "RETRY",
+		5: "AUTH_REQUIRED",
+	}
+	UserDataIndexStatusResponse_Status_value = map[string]int32{
+		"STATUS_UNKNOWN": 0,
+		"OK":             1,
+		"REFUSED":        2,
+		"INVALID":        3,
+		"RETRY":          4,
+		"AUTH_REQUIRED":  5,
+	}
+)
+
+func (x UserDataIndexStatusResponse_Status) Enum() *UserDataIndexStatusResponse_Status {
+	p := new(UserDataIndexStatusResponse_Status)
+	*p = x
+	return p
+}
+
+func (x UserDataIndexStatusResponse_Status) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UserDataIndexStatusResponse_Status) Descriptor() protoreflect.EnumDescriptor {
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[18].Descriptor()
+}
+
+func (UserDataIndexStatusResponse_Status) Type() protoreflect.EnumType {
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[18]
+}
+
+func (x UserDataIndexStatusResponse_Status) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *UserDataIndexStatusResponse_Status) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = UserDataIndexStatusResponse_Status(num)
+	return nil
+}
+
+// Deprecated: Use UserDataIndexStatusResponse_Status.Descriptor instead.
+func (UserDataIndexStatusResponse_Status) EnumDescriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{4, 1}
 }
 
 type TEEMessage_TEEMessageType int32
@@ -1013,11 +1350,11 @@ func (x TEEMessage_TEEMessageType) String() string {
 }
 
 func (TEEMessage_TEEMessageType) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[14].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[19].Descriptor()
 }
 
 func (TEEMessage_TEEMessageType) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[14]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[19]
 }
 
 func (x TEEMessage_TEEMessageType) Number() protoreflect.EnumNumber {
@@ -1036,7 +1373,7 @@ func (x *TEEMessage_TEEMessageType) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use TEEMessage_TEEMessageType.Descriptor instead.
 func (TEEMessage_TEEMessageType) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{3, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{5, 0}
 }
 
 type CreateATaskAction_Repeat int32
@@ -1072,11 +1409,11 @@ func (x CreateATaskAction_Repeat) String() string {
 }
 
 func (CreateATaskAction_Repeat) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[15].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[20].Descriptor()
 }
 
 func (CreateATaskAction_Repeat) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[15]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[20]
 }
 
 func (x CreateATaskAction_Repeat) Number() protoreflect.EnumNumber {
@@ -1095,7 +1432,7 @@ func (x *CreateATaskAction_Repeat) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use CreateATaskAction_Repeat.Descriptor instead.
 func (CreateATaskAction_Repeat) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{4, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6, 0}
 }
 
 type PSIConversation_PSIConversationType int32
@@ -1134,11 +1471,11 @@ func (x PSIConversation_PSIConversationType) String() string {
 }
 
 func (PSIConversation_PSIConversationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[16].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[21].Descriptor()
 }
 
 func (PSIConversation_PSIConversationType) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[16]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[21]
 }
 
 func (x PSIConversation_PSIConversationType) Number() protoreflect.EnumNumber {
@@ -1157,7 +1494,7 @@ func (x *PSIConversation_PSIConversationType) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use PSIConversation_PSIConversationType.Descriptor instead.
 func (PSIConversation_PSIConversationType) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{5, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{7, 0}
 }
 
 type PSIToolQueryPlan_PSIToolQueryPlanLastNScope int32
@@ -1190,11 +1527,11 @@ func (x PSIToolQueryPlan_PSIToolQueryPlanLastNScope) String() string {
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanLastNScope) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[17].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[22].Descriptor()
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanLastNScope) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[17]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[22]
 }
 
 func (x PSIToolQueryPlan_PSIToolQueryPlanLastNScope) Number() protoreflect.EnumNumber {
@@ -1213,7 +1550,7 @@ func (x *PSIToolQueryPlan_PSIToolQueryPlanLastNScope) UnmarshalJSON(b []byte) er
 
 // Deprecated: Use PSIToolQueryPlan_PSIToolQueryPlanLastNScope.Descriptor instead.
 func (PSIToolQueryPlan_PSIToolQueryPlanLastNScope) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8, 0}
 }
 
 type PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy int32
@@ -1246,11 +1583,11 @@ func (x PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) String() string {
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[18].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[23].Descriptor()
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[18]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[23]
 }
 
 func (x PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) Number() protoreflect.EnumNumber {
@@ -1269,7 +1606,7 @@ func (x *PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) UnmarshalJSON(b []byte
 
 // Deprecated: Use PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy.Descriptor instead.
 func (PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6, 1}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8, 1}
 }
 
 type PSIToolQueryPlan_PSIToolQueryPlanScope int32
@@ -1302,11 +1639,11 @@ func (x PSIToolQueryPlan_PSIToolQueryPlanScope) String() string {
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanScope) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[19].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[24].Descriptor()
 }
 
 func (PSIToolQueryPlan_PSIToolQueryPlanScope) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[19]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[24]
 }
 
 func (x PSIToolQueryPlan_PSIToolQueryPlanScope) Number() protoreflect.EnumNumber {
@@ -1325,7 +1662,7 @@ func (x *PSIToolQueryPlan_PSIToolQueryPlanScope) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use PSIToolQueryPlan_PSIToolQueryPlanScope.Descriptor instead.
 func (PSIToolQueryPlan_PSIToolQueryPlanScope) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6, 2}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8, 2}
 }
 
 type TEEClientToolResponse_PlanStatus int32
@@ -1367,11 +1704,11 @@ func (x TEEClientToolResponse_PlanStatus) String() string {
 }
 
 func (TEEClientToolResponse_PlanStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[20].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[25].Descriptor()
 }
 
 func (TEEClientToolResponse_PlanStatus) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[20]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[25]
 }
 
 func (x TEEClientToolResponse_PlanStatus) Number() protoreflect.EnumNumber {
@@ -1390,7 +1727,7 @@ func (x *TEEClientToolResponse_PlanStatus) UnmarshalJSON(b []byte) error {
 
 // Deprecated: Use TEEClientToolResponse_PlanStatus.Descriptor instead.
 func (TEEClientToolResponse_PlanStatus) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{7, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{9, 0}
 }
 
 type WAMessageAdditionalInfo_MediaDigestSource int32
@@ -1426,11 +1763,11 @@ func (x WAMessageAdditionalInfo_MediaDigestSource) String() string {
 }
 
 func (WAMessageAdditionalInfo_MediaDigestSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[21].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[26].Descriptor()
 }
 
 func (WAMessageAdditionalInfo_MediaDigestSource) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[21]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[26]
 }
 
 func (x WAMessageAdditionalInfo_MediaDigestSource) Number() protoreflect.EnumNumber {
@@ -1449,7 +1786,7 @@ func (x *WAMessageAdditionalInfo_MediaDigestSource) UnmarshalJSON(b []byte) erro
 
 // Deprecated: Use WAMessageAdditionalInfo_MediaDigestSource.Descriptor instead.
 func (WAMessageAdditionalInfo_MediaDigestSource) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{10, 0}
 }
 
 type GroupParticipationResponse_NotTriggeredReason int32
@@ -1494,11 +1831,11 @@ func (x GroupParticipationResponse_NotTriggeredReason) String() string {
 }
 
 func (GroupParticipationResponse_NotTriggeredReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[22].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[27].Descriptor()
 }
 
 func (GroupParticipationResponse_NotTriggeredReason) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[22]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[27]
 }
 
 func (x GroupParticipationResponse_NotTriggeredReason) Number() protoreflect.EnumNumber {
@@ -1517,7 +1854,7 @@ func (x *GroupParticipationResponse_NotTriggeredReason) UnmarshalJSON(b []byte) 
 
 // Deprecated: Use GroupParticipationResponse_NotTriggeredReason.Descriptor instead.
 func (GroupParticipationResponse_NotTriggeredReason) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{9, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{11, 0}
 }
 
 type GroupParticipationResponse_TriggeredReason int32
@@ -1562,11 +1899,11 @@ func (x GroupParticipationResponse_TriggeredReason) String() string {
 }
 
 func (GroupParticipationResponse_TriggeredReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[23].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[28].Descriptor()
 }
 
 func (GroupParticipationResponse_TriggeredReason) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[23]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[28]
 }
 
 func (x GroupParticipationResponse_TriggeredReason) Number() protoreflect.EnumNumber {
@@ -1585,7 +1922,7 @@ func (x *GroupParticipationResponse_TriggeredReason) UnmarshalJSON(b []byte) err
 
 // Deprecated: Use GroupParticipationResponse_TriggeredReason.Descriptor instead.
 func (GroupParticipationResponse_TriggeredReason) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{9, 1}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{11, 1}
 }
 
 type AletheiaResponse_ValidationResult_ResultCode int32
@@ -1642,11 +1979,11 @@ func (x AletheiaResponse_ValidationResult_ResultCode) String() string {
 }
 
 func (AletheiaResponse_ValidationResult_ResultCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[24].Descriptor()
+	return file_waAITee_WAWebProtobufsAITee_proto_enumTypes[29].Descriptor()
 }
 
 func (AletheiaResponse_ValidationResult_ResultCode) Type() protoreflect.EnumType {
-	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[24]
+	return &file_waAITee_WAWebProtobufsAITee_proto_enumTypes[29]
 }
 
 func (x AletheiaResponse_ValidationResult_ResultCode) Number() protoreflect.EnumNumber {
@@ -1665,13 +2002,15 @@ func (x *AletheiaResponse_ValidationResult_ResultCode) UnmarshalJSON(b []byte) e
 
 // Deprecated: Use AletheiaResponse_ValidationResult_ResultCode.Descriptor instead.
 func (AletheiaResponse_ValidationResult_ResultCode) EnumDescriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{10, 0, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{12, 0, 0}
 }
 
 type UserDataAccessProvisioningResponse struct {
 	state                    protoimpl.MessageState                     `protogen:"open.v1"`
 	Status                   *UserDataAccessProvisioningResponse_Status `protobuf:"varint,1,opt,name=status,enum=WAWebProtobufsAITee.UserDataAccessProvisioningResponse_Status" json:"status,omitempty"`
 	AgentStateRootEnrollment *AgentStateRootProvisioningResponse        `protobuf:"bytes,2,opt,name=agentStateRootEnrollment" json:"agentStateRootEnrollment,omitempty"`
+	IndexStatus              *UserDataIndexStatusResponse               `protobuf:"bytes,3,opt,name=indexStatus" json:"indexStatus,omitempty"`
+	Deletion                 *UserDataDeletionResponse                  `protobuf:"bytes,4,opt,name=deletion" json:"deletion,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -1720,6 +2059,20 @@ func (x *UserDataAccessProvisioningResponse) GetAgentStateRootEnrollment() *Agen
 	return nil
 }
 
+func (x *UserDataAccessProvisioningResponse) GetIndexStatus() *UserDataIndexStatusResponse {
+	if x != nil {
+		return x.IndexStatus
+	}
+	return nil
+}
+
+func (x *UserDataAccessProvisioningResponse) GetDeletion() *UserDataDeletionResponse {
+	if x != nil {
+		return x.Deletion
+	}
+	return nil
+}
+
 type AgentStateRootProvisioningResponse struct {
 	state         protoimpl.MessageState                     `protogen:"open.v1"`
 	Status        *AgentStateRootProvisioningResponse_Status `protobuf:"varint,1,opt,name=status,enum=WAWebProtobufsAITee.AgentStateRootProvisioningResponse_Status" json:"status,omitempty"`
@@ -1764,6 +2117,58 @@ func (x *AgentStateRootProvisioningResponse) GetStatus() AgentStateRootProvision
 	return AgentStateRootProvisioningResponse_STATUS_UNSPECIFIED
 }
 
+type UserDataDeletionResponse struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Status        *UserDataDeletionResponse_Status `protobuf:"varint,1,opt,name=status,enum=WAWebProtobufsAITee.UserDataDeletionResponse_Status" json:"status,omitempty"`
+	Steps         []*UserDataDeletionResponse_Step `protobuf:"bytes,2,rep,name=steps" json:"steps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserDataDeletionResponse) Reset() {
+	*x = UserDataDeletionResponse{}
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDataDeletionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDataDeletionResponse) ProtoMessage() {}
+
+func (x *UserDataDeletionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDataDeletionResponse.ProtoReflect.Descriptor instead.
+func (*UserDataDeletionResponse) Descriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UserDataDeletionResponse) GetStatus() UserDataDeletionResponse_Status {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return UserDataDeletionResponse_STATUS_UNKNOWN
+}
+
+func (x *UserDataDeletionResponse) GetSteps() []*UserDataDeletionResponse_Step {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
 type MetadataSnapshotResponse struct {
 	state         protoimpl.MessageState           `protogen:"open.v1"`
 	Status        *MetadataSnapshotResponse_Status `protobuf:"varint,1,opt,name=status,enum=WAWebProtobufsAITee.MetadataSnapshotResponse_Status" json:"status,omitempty"`
@@ -1773,7 +2178,7 @@ type MetadataSnapshotResponse struct {
 
 func (x *MetadataSnapshotResponse) Reset() {
 	*x = MetadataSnapshotResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[2]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1785,7 +2190,7 @@ func (x *MetadataSnapshotResponse) String() string {
 func (*MetadataSnapshotResponse) ProtoMessage() {}
 
 func (x *MetadataSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[2]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1798,7 +2203,7 @@ func (x *MetadataSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*MetadataSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *MetadataSnapshotResponse) GetStatus() MetadataSnapshotResponse_Status {
@@ -1806,6 +2211,202 @@ func (x *MetadataSnapshotResponse) GetStatus() MetadataSnapshotResponse_Status {
 		return *x.Status
 	}
 	return MetadataSnapshotResponse_STATUS_UNKNOWN
+}
+
+type UserDataIndexStatusResponse struct {
+	state            protoimpl.MessageState                     `protogen:"open.v1"`
+	Status           *UserDataIndexStatusResponse_Status        `protobuf:"varint,1,opt,name=status,enum=WAWebProtobufsAITee.UserDataIndexStatusResponse_Status" json:"status,omitempty"`
+	NowMS            *int64                                     `protobuf:"varint,2,opt,name=nowMS" json:"nowMS,omitempty"`
+	IndexExists      *bool                                      `protobuf:"varint,3,opt,name=indexExists" json:"indexExists,omitempty"`
+	IndexStartedMS   *int64                                     `protobuf:"varint,5,opt,name=indexStartedMS" json:"indexStartedMS,omitempty"`
+	MessagesIndexed  *int64                                     `protobuf:"varint,6,opt,name=messagesIndexed" json:"messagesIndexed,omitempty"`
+	NewestMessageMS  *int64                                     `protobuf:"varint,7,opt,name=newestMessageMS" json:"newestMessageMS,omitempty"`
+	OldestMessageMS  *int64                                     `protobuf:"varint,8,opt,name=oldestMessageMS" json:"oldestMessageMS,omitempty"`
+	ChatsTotal       *int32                                     `protobuf:"varint,9,opt,name=chatsTotal" json:"chatsTotal,omitempty"`
+	ChatsComplete    *int32                                     `protobuf:"varint,10,opt,name=chatsComplete" json:"chatsComplete,omitempty"`
+	ChatsAtOldest    *int32                                     `protobuf:"varint,11,opt,name=chatsAtOldest" json:"chatsAtOldest,omitempty"`
+	ChatsBackfilling *int32                                     `protobuf:"varint,12,opt,name=chatsBackfilling" json:"chatsBackfilling,omitempty"`
+	ChatsNotStarted  *int32                                     `protobuf:"varint,13,opt,name=chatsNotStarted" json:"chatsNotStarted,omitempty"`
+	ChatsStopped     *int32                                     `protobuf:"varint,14,opt,name=chatsStopped" json:"chatsStopped,omitempty"`
+	ChatsWithGap     *int32                                     `protobuf:"varint,15,opt,name=chatsWithGap" json:"chatsWithGap,omitempty"`
+	ChatsNewerUnread *int32                                     `protobuf:"varint,16,opt,name=chatsNewerUnread" json:"chatsNewerUnread,omitempty"`
+	ChatsOlderUnread *int32                                     `protobuf:"varint,17,opt,name=chatsOlderUnread" json:"chatsOlderUnread,omitempty"`
+	BackfillPausedAt *int64                                     `protobuf:"varint,19,opt,name=backfillPausedAt" json:"backfillPausedAt,omitempty"`
+	InIndexingList   *bool                                      `protobuf:"varint,24,opt,name=inIndexingList" json:"inIndexingList,omitempty"`
+	NextPassAtMS     *int64                                     `protobuf:"varint,25,opt,name=nextPassAtMS" json:"nextPassAtMS,omitempty"`
+	LabyrinthRead    *UserDataIndexStatusResponse_LabyrinthRead `protobuf:"varint,27,opt,name=labyrinthRead,enum=WAWebProtobufsAITee.UserDataIndexStatusResponse_LabyrinthRead" json:"labyrinthRead,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UserDataIndexStatusResponse) Reset() {
+	*x = UserDataIndexStatusResponse{}
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDataIndexStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDataIndexStatusResponse) ProtoMessage() {}
+
+func (x *UserDataIndexStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDataIndexStatusResponse.ProtoReflect.Descriptor instead.
+func (*UserDataIndexStatusResponse) Descriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UserDataIndexStatusResponse) GetStatus() UserDataIndexStatusResponse_Status {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return UserDataIndexStatusResponse_STATUS_UNKNOWN
+}
+
+func (x *UserDataIndexStatusResponse) GetNowMS() int64 {
+	if x != nil && x.NowMS != nil {
+		return *x.NowMS
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetIndexExists() bool {
+	if x != nil && x.IndexExists != nil {
+		return *x.IndexExists
+	}
+	return false
+}
+
+func (x *UserDataIndexStatusResponse) GetIndexStartedMS() int64 {
+	if x != nil && x.IndexStartedMS != nil {
+		return *x.IndexStartedMS
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetMessagesIndexed() int64 {
+	if x != nil && x.MessagesIndexed != nil {
+		return *x.MessagesIndexed
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetNewestMessageMS() int64 {
+	if x != nil && x.NewestMessageMS != nil {
+		return *x.NewestMessageMS
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetOldestMessageMS() int64 {
+	if x != nil && x.OldestMessageMS != nil {
+		return *x.OldestMessageMS
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsTotal() int32 {
+	if x != nil && x.ChatsTotal != nil {
+		return *x.ChatsTotal
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsComplete() int32 {
+	if x != nil && x.ChatsComplete != nil {
+		return *x.ChatsComplete
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsAtOldest() int32 {
+	if x != nil && x.ChatsAtOldest != nil {
+		return *x.ChatsAtOldest
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsBackfilling() int32 {
+	if x != nil && x.ChatsBackfilling != nil {
+		return *x.ChatsBackfilling
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsNotStarted() int32 {
+	if x != nil && x.ChatsNotStarted != nil {
+		return *x.ChatsNotStarted
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsStopped() int32 {
+	if x != nil && x.ChatsStopped != nil {
+		return *x.ChatsStopped
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsWithGap() int32 {
+	if x != nil && x.ChatsWithGap != nil {
+		return *x.ChatsWithGap
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsNewerUnread() int32 {
+	if x != nil && x.ChatsNewerUnread != nil {
+		return *x.ChatsNewerUnread
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetChatsOlderUnread() int32 {
+	if x != nil && x.ChatsOlderUnread != nil {
+		return *x.ChatsOlderUnread
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetBackfillPausedAt() int64 {
+	if x != nil && x.BackfillPausedAt != nil {
+		return *x.BackfillPausedAt
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetInIndexingList() bool {
+	if x != nil && x.InIndexingList != nil {
+		return *x.InIndexingList
+	}
+	return false
+}
+
+func (x *UserDataIndexStatusResponse) GetNextPassAtMS() int64 {
+	if x != nil && x.NextPassAtMS != nil {
+		return *x.NextPassAtMS
+	}
+	return 0
+}
+
+func (x *UserDataIndexStatusResponse) GetLabyrinthRead() UserDataIndexStatusResponse_LabyrinthRead {
+	if x != nil && x.LabyrinthRead != nil {
+		return *x.LabyrinthRead
+	}
+	return UserDataIndexStatusResponse_LABYRINTH_READ_UNKNOWN
 }
 
 type TEEMessage struct {
@@ -1829,13 +2430,14 @@ type TEEMessage struct {
 	E2EMessage             []byte                     `protobuf:"bytes,17,opt,name=e2EMessage" json:"e2EMessage,omitempty"`
 	RetrievalRank          *int32                     `protobuf:"varint,19,opt,name=retrievalRank" json:"retrievalRank,omitempty"`
 	SenderDeviceID         *uint32                    `protobuf:"varint,22,opt,name=senderDeviceID" json:"senderDeviceID,omitempty"`
+	SenderPrimaryIk        []byte                     `protobuf:"bytes,23,opt,name=senderPrimaryIk" json:"senderPrimaryIk,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
 func (x *TEEMessage) Reset() {
 	*x = TEEMessage{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[3]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1847,7 +2449,7 @@ func (x *TEEMessage) String() string {
 func (*TEEMessage) ProtoMessage() {}
 
 func (x *TEEMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[3]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1860,7 +2462,7 @@ func (x *TEEMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEMessage.ProtoReflect.Descriptor instead.
 func (*TEEMessage) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{3}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TEEMessage) GetType() TEEMessage_TEEMessageType {
@@ -1996,6 +2598,13 @@ func (x *TEEMessage) GetSenderDeviceID() uint32 {
 	return 0
 }
 
+func (x *TEEMessage) GetSenderPrimaryIk() []byte {
+	if x != nil {
+		return x.SenderPrimaryIk
+	}
+	return nil
+}
+
 type CreateATaskAction struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Title         *string                   `protobuf:"bytes,1,req,name=title" json:"title,omitempty"`
@@ -2007,7 +2616,7 @@ type CreateATaskAction struct {
 
 func (x *CreateATaskAction) Reset() {
 	*x = CreateATaskAction{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[4]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2019,7 +2628,7 @@ func (x *CreateATaskAction) String() string {
 func (*CreateATaskAction) ProtoMessage() {}
 
 func (x *CreateATaskAction) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[4]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2032,7 +2641,7 @@ func (x *CreateATaskAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateATaskAction.ProtoReflect.Descriptor instead.
 func (*CreateATaskAction) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{4}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateATaskAction) GetTitle() string {
@@ -2067,7 +2676,7 @@ type PSIConversation struct {
 
 func (x *PSIConversation) Reset() {
 	*x = PSIConversation{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[5]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2079,7 +2688,7 @@ func (x *PSIConversation) String() string {
 func (*PSIConversation) ProtoMessage() {}
 
 func (x *PSIConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[5]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2092,7 +2701,7 @@ func (x *PSIConversation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIConversation.ProtoReflect.Descriptor instead.
 func (*PSIConversation) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{5}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PSIConversation) GetMessages() []*TEEMessage {
@@ -2144,7 +2753,7 @@ type PSIToolQueryPlan struct {
 
 func (x *PSIToolQueryPlan) Reset() {
 	*x = PSIToolQueryPlan{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[6]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2156,7 +2765,7 @@ func (x *PSIToolQueryPlan) String() string {
 func (*PSIToolQueryPlan) ProtoMessage() {}
 
 func (x *PSIToolQueryPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[6]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2169,7 +2778,7 @@ func (x *PSIToolQueryPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIToolQueryPlan.ProtoReflect.Descriptor instead.
 func (*PSIToolQueryPlan) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{6}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PSIToolQueryPlan) GetConversations() []string {
@@ -2326,7 +2935,7 @@ type TEEClientToolResponse struct {
 
 func (x *TEEClientToolResponse) Reset() {
 	*x = TEEClientToolResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[7]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2338,7 +2947,7 @@ func (x *TEEClientToolResponse) String() string {
 func (*TEEClientToolResponse) ProtoMessage() {}
 
 func (x *TEEClientToolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[7]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2351,7 +2960,7 @@ func (x *TEEClientToolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEClientToolResponse.ProtoReflect.Descriptor instead.
 func (*TEEClientToolResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{7}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TEEClientToolResponse) GetToolCallID() string {
@@ -2416,7 +3025,7 @@ type WAMessageAdditionalInfo struct {
 
 func (x *WAMessageAdditionalInfo) Reset() {
 	*x = WAMessageAdditionalInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[8]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2428,7 +3037,7 @@ func (x *WAMessageAdditionalInfo) String() string {
 func (*WAMessageAdditionalInfo) ProtoMessage() {}
 
 func (x *WAMessageAdditionalInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[8]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2441,7 +3050,7 @@ func (x *WAMessageAdditionalInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WAMessageAdditionalInfo.ProtoReflect.Descriptor instead.
 func (*WAMessageAdditionalInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{8}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *WAMessageAdditionalInfo) GetMessageID() string {
@@ -2541,7 +3150,7 @@ type GroupParticipationResponse struct {
 
 func (x *GroupParticipationResponse) Reset() {
 	*x = GroupParticipationResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[9]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2553,7 +3162,7 @@ func (x *GroupParticipationResponse) String() string {
 func (*GroupParticipationResponse) ProtoMessage() {}
 
 func (x *GroupParticipationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[9]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2566,7 +3175,7 @@ func (x *GroupParticipationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipationResponse.ProtoReflect.Descriptor instead.
 func (*GroupParticipationResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{9}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GroupParticipationResponse) GetValue() isGroupParticipationResponse_Value {
@@ -2619,7 +3228,7 @@ type AletheiaResponse struct {
 
 func (x *AletheiaResponse) Reset() {
 	*x = AletheiaResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[10]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2631,7 +3240,7 @@ func (x *AletheiaResponse) String() string {
 func (*AletheiaResponse) ProtoMessage() {}
 
 func (x *AletheiaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[10]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2644,7 +3253,7 @@ func (x *AletheiaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AletheiaResponse.ProtoReflect.Descriptor instead.
 func (*AletheiaResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{10}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *AletheiaResponse) GetResults() []*AletheiaResponse_ValidationResult {
@@ -2676,7 +3285,7 @@ type TEERequestMetadata struct {
 
 func (x *TEERequestMetadata) Reset() {
 	*x = TEERequestMetadata{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[11]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2688,7 +3297,7 @@ func (x *TEERequestMetadata) String() string {
 func (*TEERequestMetadata) ProtoMessage() {}
 
 func (x *TEERequestMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[11]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2701,7 +3310,7 @@ func (x *TEERequestMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEERequestMetadata.ProtoReflect.Descriptor instead.
 func (*TEERequestMetadata) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{11}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *TEERequestMetadata) GetIdentifier() string {
@@ -2811,7 +3420,7 @@ type TEERequestKVStorageKeys struct {
 
 func (x *TEERequestKVStorageKeys) Reset() {
 	*x = TEERequestKVStorageKeys{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[12]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2823,7 +3432,7 @@ func (x *TEERequestKVStorageKeys) String() string {
 func (*TEERequestKVStorageKeys) ProtoMessage() {}
 
 func (x *TEERequestKVStorageKeys) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[12]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2836,7 +3445,7 @@ func (x *TEERequestKVStorageKeys) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEERequestKVStorageKeys.ProtoReflect.Descriptor instead.
 func (*TEERequestKVStorageKeys) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{12}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *TEERequestKVStorageKeys) GetMiStoreEncKey() []byte {
@@ -2854,13 +3463,14 @@ type TEELabyrinthReadBundle struct {
 	Epochs              []*EpochRoot              `protobuf:"bytes,4,rep,name=epochs" json:"epochs,omitempty"`
 	OrfClientKey        []byte                    `protobuf:"bytes,5,opt,name=orfClientKey" json:"orfClientKey,omitempty"`
 	WaCanonicalUserFbid *uint64                   `protobuf:"varint,6,opt,name=waCanonicalUserFbid" json:"waCanonicalUserFbid,omitempty"`
+	InitialEpochRootKey []byte                    `protobuf:"bytes,7,opt,name=initialEpochRootKey" json:"initialEpochRootKey,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
 
 func (x *TEELabyrinthReadBundle) Reset() {
 	*x = TEELabyrinthReadBundle{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[13]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2872,7 +3482,7 @@ func (x *TEELabyrinthReadBundle) String() string {
 func (*TEELabyrinthReadBundle) ProtoMessage() {}
 
 func (x *TEELabyrinthReadBundle) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[13]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2885,7 +3495,7 @@ func (x *TEELabyrinthReadBundle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEELabyrinthReadBundle.ProtoReflect.Descriptor instead.
 func (*TEELabyrinthReadBundle) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{13}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *TEELabyrinthReadBundle) GetGraphqlAccessToken() []byte {
@@ -2930,6 +3540,13 @@ func (x *TEELabyrinthReadBundle) GetWaCanonicalUserFbid() uint64 {
 	return 0
 }
 
+func (x *TEELabyrinthReadBundle) GetInitialEpochRootKey() []byte {
+	if x != nil {
+		return x.InitialEpochRootKey
+	}
+	return nil
+}
+
 type TEELabyrinthContext struct {
 	state                      protoimpl.MessageState  `protogen:"open.v1"`
 	LabyrinthReadBundle        *TEELabyrinthReadBundle `protobuf:"bytes,1,opt,name=labyrinthReadBundle" json:"labyrinthReadBundle,omitempty"`
@@ -2940,7 +3557,7 @@ type TEELabyrinthContext struct {
 
 func (x *TEELabyrinthContext) Reset() {
 	*x = TEELabyrinthContext{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[14]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2952,7 +3569,7 @@ func (x *TEELabyrinthContext) String() string {
 func (*TEELabyrinthContext) ProtoMessage() {}
 
 func (x *TEELabyrinthContext) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[14]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2965,7 +3582,7 @@ func (x *TEELabyrinthContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEELabyrinthContext.ProtoReflect.Descriptor instead.
 func (*TEELabyrinthContext) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{14}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *TEELabyrinthContext) GetLabyrinthReadBundle() *TEELabyrinthReadBundle {
@@ -2995,7 +3612,7 @@ type TEELabyrinthThreadKeys struct {
 
 func (x *TEELabyrinthThreadKeys) Reset() {
 	*x = TEELabyrinthThreadKeys{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[15]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3007,7 +3624,7 @@ func (x *TEELabyrinthThreadKeys) String() string {
 func (*TEELabyrinthThreadKeys) ProtoMessage() {}
 
 func (x *TEELabyrinthThreadKeys) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[15]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3020,7 +3637,7 @@ func (x *TEELabyrinthThreadKeys) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEELabyrinthThreadKeys.ProtoReflect.Descriptor instead.
 func (*TEELabyrinthThreadKeys) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{15}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *TEELabyrinthThreadKeys) GetChatJID() string {
@@ -3054,7 +3671,7 @@ type TEEModelConfig struct {
 
 func (x *TEEModelConfig) Reset() {
 	*x = TEEModelConfig{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[16]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3066,7 +3683,7 @@ func (x *TEEModelConfig) String() string {
 func (*TEEModelConfig) ProtoMessage() {}
 
 func (x *TEEModelConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[16]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3079,7 +3696,7 @@ func (x *TEEModelConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEModelConfig.ProtoReflect.Descriptor instead.
 func (*TEEModelConfig) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{16}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *TEEModelConfig) GetPromptID() int64 {
@@ -3106,7 +3723,7 @@ type TEEPrefixCacheContext struct {
 
 func (x *TEEPrefixCacheContext) Reset() {
 	*x = TEEPrefixCacheContext{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[17]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3118,7 +3735,7 @@ func (x *TEEPrefixCacheContext) String() string {
 func (*TEEPrefixCacheContext) ProtoMessage() {}
 
 func (x *TEEPrefixCacheContext) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[17]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3131,7 +3748,7 @@ func (x *TEEPrefixCacheContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEPrefixCacheContext.ProtoReflect.Descriptor instead.
 func (*TEEPrefixCacheContext) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{17}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TEEPrefixCacheContext) GetCacheSalt() []byte {
@@ -3158,7 +3775,7 @@ type EpochRoot struct {
 
 func (x *EpochRoot) Reset() {
 	*x = EpochRoot{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[18]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3170,7 +3787,7 @@ func (x *EpochRoot) String() string {
 func (*EpochRoot) ProtoMessage() {}
 
 func (x *EpochRoot) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[18]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3183,7 +3800,7 @@ func (x *EpochRoot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EpochRoot.ProtoReflect.Descriptor instead.
 func (*EpochRoot) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{18}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *EpochRoot) GetEpochID() string {
@@ -3207,13 +3824,15 @@ type UserDataAccessProvisioningRequest struct {
 	UserRootKey              []byte                             `protobuf:"bytes,3,opt,name=userRootKey" json:"userRootKey,omitempty"`
 	IdentityToken            *IdentityToken                     `protobuf:"bytes,4,opt,name=identityToken" json:"identityToken,omitempty"`
 	AgentStateRootEnrollment *AgentStateRootProvisioningRequest `protobuf:"bytes,5,opt,name=agentStateRootEnrollment" json:"agentStateRootEnrollment,omitempty"`
+	IndexStatus              *UserDataIndexStatusRequest        `protobuf:"bytes,7,opt,name=indexStatus" json:"indexStatus,omitempty"`
+	Deletion                 *UserDataDeletionRequest           `protobuf:"bytes,8,opt,name=deletion" json:"deletion,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
 
 func (x *UserDataAccessProvisioningRequest) Reset() {
 	*x = UserDataAccessProvisioningRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[19]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3225,7 +3844,7 @@ func (x *UserDataAccessProvisioningRequest) String() string {
 func (*UserDataAccessProvisioningRequest) ProtoMessage() {}
 
 func (x *UserDataAccessProvisioningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[19]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3238,7 +3857,7 @@ func (x *UserDataAccessProvisioningRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UserDataAccessProvisioningRequest.ProtoReflect.Descriptor instead.
 func (*UserDataAccessProvisioningRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{19}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UserDataAccessProvisioningRequest) GetUserJID() string {
@@ -3276,6 +3895,20 @@ func (x *UserDataAccessProvisioningRequest) GetAgentStateRootEnrollment() *Agent
 	return nil
 }
 
+func (x *UserDataAccessProvisioningRequest) GetIndexStatus() *UserDataIndexStatusRequest {
+	if x != nil {
+		return x.IndexStatus
+	}
+	return nil
+}
+
+func (x *UserDataAccessProvisioningRequest) GetDeletion() *UserDataDeletionRequest {
+	if x != nil {
+		return x.Deletion
+	}
+	return nil
+}
+
 type AgentStateRootProvisioningRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	AgentStateRootKey []byte                 `protobuf:"bytes,1,opt,name=agentStateRootKey" json:"agentStateRootKey,omitempty"`
@@ -3286,7 +3919,7 @@ type AgentStateRootProvisioningRequest struct {
 
 func (x *AgentStateRootProvisioningRequest) Reset() {
 	*x = AgentStateRootProvisioningRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[20]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3298,7 +3931,7 @@ func (x *AgentStateRootProvisioningRequest) String() string {
 func (*AgentStateRootProvisioningRequest) ProtoMessage() {}
 
 func (x *AgentStateRootProvisioningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[20]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3311,7 +3944,7 @@ func (x *AgentStateRootProvisioningRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AgentStateRootProvisioningRequest.ProtoReflect.Descriptor instead.
 func (*AgentStateRootProvisioningRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{20}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AgentStateRootProvisioningRequest) GetAgentStateRootKey() []byte {
@@ -3328,6 +3961,42 @@ func (x *AgentStateRootProvisioningRequest) GetIdentityToken() *IdentityToken {
 	return nil
 }
 
+type UserDataDeletionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserDataDeletionRequest) Reset() {
+	*x = UserDataDeletionRequest{}
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDataDeletionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDataDeletionRequest) ProtoMessage() {}
+
+func (x *UserDataDeletionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDataDeletionRequest.ProtoReflect.Descriptor instead.
+func (*UserDataDeletionRequest) Descriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{23}
+}
+
 type MetadataSnapshotRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	HistorySync   []byte                 `protobuf:"bytes,1,opt,name=historySync" json:"historySync,omitempty"`
@@ -3338,7 +4007,7 @@ type MetadataSnapshotRequest struct {
 
 func (x *MetadataSnapshotRequest) Reset() {
 	*x = MetadataSnapshotRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[21]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3350,7 +4019,7 @@ func (x *MetadataSnapshotRequest) String() string {
 func (*MetadataSnapshotRequest) ProtoMessage() {}
 
 func (x *MetadataSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[21]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3363,7 +4032,7 @@ func (x *MetadataSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*MetadataSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{21}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MetadataSnapshotRequest) GetHistorySync() []byte {
@@ -3378,6 +4047,66 @@ func (x *MetadataSnapshotRequest) GetUserJID() string {
 		return *x.UserJID
 	}
 	return ""
+}
+
+type UserDataIndexStatusRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	UserJID            *string                `protobuf:"bytes,1,opt,name=userJID" json:"userJID,omitempty"`
+	GraphqlAccessToken []byte                 `protobuf:"bytes,2,opt,name=graphqlAccessToken" json:"graphqlAccessToken,omitempty"`
+	BackupDeviceID     *uint64                `protobuf:"varint,3,opt,name=backupDeviceID" json:"backupDeviceID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UserDataIndexStatusRequest) Reset() {
+	*x = UserDataIndexStatusRequest{}
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDataIndexStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDataIndexStatusRequest) ProtoMessage() {}
+
+func (x *UserDataIndexStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDataIndexStatusRequest.ProtoReflect.Descriptor instead.
+func (*UserDataIndexStatusRequest) Descriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *UserDataIndexStatusRequest) GetUserJID() string {
+	if x != nil && x.UserJID != nil {
+		return *x.UserJID
+	}
+	return ""
+}
+
+func (x *UserDataIndexStatusRequest) GetGraphqlAccessToken() []byte {
+	if x != nil {
+		return x.GraphqlAccessToken
+	}
+	return nil
+}
+
+func (x *UserDataIndexStatusRequest) GetBackupDeviceID() uint64 {
+	if x != nil && x.BackupDeviceID != nil {
+		return *x.BackupDeviceID
+	}
+	return 0
 }
 
 type TEERequest struct {
@@ -3410,7 +4139,7 @@ type TEERequest struct {
 
 func (x *TEERequest) Reset() {
 	*x = TEERequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[22]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3422,7 +4151,7 @@ func (x *TEERequest) String() string {
 func (*TEERequest) ProtoMessage() {}
 
 func (x *TEERequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[22]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3435,7 +4164,7 @@ func (x *TEERequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEERequest.ProtoReflect.Descriptor instead.
 func (*TEERequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{22}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *TEERequest) GetRequest() isTEERequest_Request {
@@ -3735,7 +4464,7 @@ type TEEToolCallInfo struct {
 
 func (x *TEEToolCallInfo) Reset() {
 	*x = TEEToolCallInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[23]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3747,7 +4476,7 @@ func (x *TEEToolCallInfo) String() string {
 func (*TEEToolCallInfo) ProtoMessage() {}
 
 func (x *TEEToolCallInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[23]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3760,7 +4489,7 @@ func (x *TEEToolCallInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEToolCallInfo.ProtoReflect.Descriptor instead.
 func (*TEEToolCallInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{23}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *TEEToolCallInfo) GetName() string {
@@ -3779,7 +4508,7 @@ type TEETelemetry struct {
 
 func (x *TEETelemetry) Reset() {
 	*x = TEETelemetry{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[24]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3791,7 +4520,7 @@ func (x *TEETelemetry) String() string {
 func (*TEETelemetry) ProtoMessage() {}
 
 func (x *TEETelemetry) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[24]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3804,7 +4533,7 @@ func (x *TEETelemetry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEETelemetry.ProtoReflect.Descriptor instead.
 func (*TEETelemetry) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{24}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TEETelemetry) GetToolCalls() []*TEEToolCallInfo {
@@ -3832,7 +4561,7 @@ type TEEResponseMetadata struct {
 
 func (x *TEEResponseMetadata) Reset() {
 	*x = TEEResponseMetadata{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[25]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3844,7 +4573,7 @@ func (x *TEEResponseMetadata) String() string {
 func (*TEEResponseMetadata) ProtoMessage() {}
 
 func (x *TEEResponseMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[25]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3857,7 +4586,7 @@ func (x *TEEResponseMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEResponseMetadata.ProtoReflect.Descriptor instead.
 func (*TEEResponseMetadata) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{25}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *TEEResponseMetadata) GetIdentifier() string {
@@ -3931,19 +4660,20 @@ func (x *TEEResponseMetadata) GetAgentStateRootStatus() AgentStateRootProvisioni
 }
 
 type TEEServerInitiatedSendRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SenderJID      *string                `protobuf:"bytes,1,opt,name=senderJID" json:"senderJID,omitempty"`
-	ChatJID        *string                `protobuf:"bytes,2,opt,name=chatJID" json:"chatJID,omitempty"`
-	ThreadKey      *string                `protobuf:"bytes,3,opt,name=threadKey" json:"threadKey,omitempty"`
-	SenderDeviceID *uint32                `protobuf:"varint,4,opt,name=senderDeviceID" json:"senderDeviceID,omitempty"`
-	Responses      []*TEEResponse         `protobuf:"bytes,5,rep,name=responses" json:"responses,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	SenderJID       *string                `protobuf:"bytes,1,opt,name=senderJID" json:"senderJID,omitempty"`
+	ChatJID         *string                `protobuf:"bytes,2,opt,name=chatJID" json:"chatJID,omitempty"`
+	ThreadKey       *string                `protobuf:"bytes,3,opt,name=threadKey" json:"threadKey,omitempty"`
+	SenderDeviceID  *uint32                `protobuf:"varint,4,opt,name=senderDeviceID" json:"senderDeviceID,omitempty"`
+	Responses       []*TEEResponse         `protobuf:"bytes,5,rep,name=responses" json:"responses,omitempty"`
+	SenderPrimaryIk []byte                 `protobuf:"bytes,6,opt,name=senderPrimaryIk" json:"senderPrimaryIk,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *TEEServerInitiatedSendRequest) Reset() {
 	*x = TEEServerInitiatedSendRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[26]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3955,7 +4685,7 @@ func (x *TEEServerInitiatedSendRequest) String() string {
 func (*TEEServerInitiatedSendRequest) ProtoMessage() {}
 
 func (x *TEEServerInitiatedSendRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[26]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3968,7 +4698,7 @@ func (x *TEEServerInitiatedSendRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEServerInitiatedSendRequest.ProtoReflect.Descriptor instead.
 func (*TEEServerInitiatedSendRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{26}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TEEServerInitiatedSendRequest) GetSenderJID() string {
@@ -4006,6 +4736,13 @@ func (x *TEEServerInitiatedSendRequest) GetResponses() []*TEEResponse {
 	return nil
 }
 
+func (x *TEEServerInitiatedSendRequest) GetSenderPrimaryIk() []byte {
+	if x != nil {
+		return x.SenderPrimaryIk
+	}
+	return nil
+}
+
 type TEEServerInitiatedSendResponse struct {
 	state         protoimpl.MessageState       `protogen:"open.v1"`
 	Outcomes      []*TEEServerInitiatedOutcome `protobuf:"bytes,1,rep,name=outcomes" json:"outcomes,omitempty"`
@@ -4015,7 +4752,7 @@ type TEEServerInitiatedSendResponse struct {
 
 func (x *TEEServerInitiatedSendResponse) Reset() {
 	*x = TEEServerInitiatedSendResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[27]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4027,7 +4764,7 @@ func (x *TEEServerInitiatedSendResponse) String() string {
 func (*TEEServerInitiatedSendResponse) ProtoMessage() {}
 
 func (x *TEEServerInitiatedSendResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[27]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4040,7 +4777,7 @@ func (x *TEEServerInitiatedSendResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEServerInitiatedSendResponse.ProtoReflect.Descriptor instead.
 func (*TEEServerInitiatedSendResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{27}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *TEEServerInitiatedSendResponse) GetOutcomes() []*TEEServerInitiatedOutcome {
@@ -4061,7 +4798,7 @@ type TEEServerInitiatedOutcome struct {
 
 func (x *TEEServerInitiatedOutcome) Reset() {
 	*x = TEEServerInitiatedOutcome{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[28]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4073,7 +4810,7 @@ func (x *TEEServerInitiatedOutcome) String() string {
 func (*TEEServerInitiatedOutcome) ProtoMessage() {}
 
 func (x *TEEServerInitiatedOutcome) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[28]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4086,7 +4823,7 @@ func (x *TEEServerInitiatedOutcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEServerInitiatedOutcome.ProtoReflect.Descriptor instead.
 func (*TEEServerInitiatedOutcome) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{28}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *TEEServerInitiatedOutcome) GetMessageID() string {
@@ -4120,7 +4857,7 @@ type DynamicArtifactDigest struct {
 
 func (x *DynamicArtifactDigest) Reset() {
 	*x = DynamicArtifactDigest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[29]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4132,7 +4869,7 @@ func (x *DynamicArtifactDigest) String() string {
 func (*DynamicArtifactDigest) ProtoMessage() {}
 
 func (x *DynamicArtifactDigest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[29]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4145,7 +4882,7 @@ func (x *DynamicArtifactDigest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DynamicArtifactDigest.ProtoReflect.Descriptor instead.
 func (*DynamicArtifactDigest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{29}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DynamicArtifactDigest) GetRawDigest() string {
@@ -4190,7 +4927,7 @@ type TEEResponse struct {
 
 func (x *TEEResponse) Reset() {
 	*x = TEEResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[30]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4202,7 +4939,7 @@ func (x *TEEResponse) String() string {
 func (*TEEResponse) ProtoMessage() {}
 
 func (x *TEEResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[30]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4215,7 +4952,7 @@ func (x *TEEResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEResponse.ProtoReflect.Descriptor instead.
 func (*TEEResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{30}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *TEEResponse) GetResponse() isTEEResponse_Response {
@@ -4486,7 +5223,7 @@ type TEEEncryptedMediaInfo struct {
 
 func (x *TEEEncryptedMediaInfo) Reset() {
 	*x = TEEEncryptedMediaInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[31]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4498,7 +5235,7 @@ func (x *TEEEncryptedMediaInfo) String() string {
 func (*TEEEncryptedMediaInfo) ProtoMessage() {}
 
 func (x *TEEEncryptedMediaInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[31]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4511,7 +5248,7 @@ func (x *TEEEncryptedMediaInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEEncryptedMediaInfo.ProtoReflect.Descriptor instead.
 func (*TEEEncryptedMediaInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{31}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *TEEEncryptedMediaInfo) GetType() TEEMessage_TEEMessageType {
@@ -4593,7 +5330,7 @@ type MediaDigestsResponse struct {
 
 func (x *MediaDigestsResponse) Reset() {
 	*x = MediaDigestsResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[32]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4605,7 +5342,7 @@ func (x *MediaDigestsResponse) String() string {
 func (*MediaDigestsResponse) ProtoMessage() {}
 
 func (x *MediaDigestsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[32]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4618,7 +5355,7 @@ func (x *MediaDigestsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaDigestsResponse.ProtoReflect.Descriptor instead.
 func (*MediaDigestsResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{32}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MediaDigestsResponse) GetMessages() []*TEEMessage {
@@ -4642,7 +5379,7 @@ type TEEMediaInfo struct {
 
 func (x *TEEMediaInfo) Reset() {
 	*x = TEEMediaInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[33]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4654,7 +5391,7 @@ func (x *TEEMediaInfo) String() string {
 func (*TEEMediaInfo) ProtoMessage() {}
 
 func (x *TEEMediaInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[33]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4667,7 +5404,7 @@ func (x *TEEMediaInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEMediaInfo.ProtoReflect.Descriptor instead.
 func (*TEEMediaInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{33}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TEEMediaInfo) GetMimetype() string {
@@ -4727,7 +5464,7 @@ type TEEMessageAddon struct {
 
 func (x *TEEMessageAddon) Reset() {
 	*x = TEEMessageAddon{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4739,7 +5476,7 @@ func (x *TEEMessageAddon) String() string {
 func (*TEEMessageAddon) ProtoMessage() {}
 
 func (x *TEEMessageAddon) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4752,7 +5489,7 @@ func (x *TEEMessageAddon) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEMessageAddon.ProtoReflect.Descriptor instead.
 func (*TEEMessageAddon) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{34}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *TEEMessageAddon) GetAddon() isTEEMessageAddon_Addon {
@@ -4815,7 +5552,7 @@ type SummaryRequest struct {
 
 func (x *SummaryRequest) Reset() {
 	*x = SummaryRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[35]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4827,7 +5564,7 @@ func (x *SummaryRequest) String() string {
 func (*SummaryRequest) ProtoMessage() {}
 
 func (x *SummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[35]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4840,7 +5577,7 @@ func (x *SummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SummaryRequest.ProtoReflect.Descriptor instead.
 func (*SummaryRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{35}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *SummaryRequest) GetMessages() []*TEEMessage {
@@ -4873,7 +5610,7 @@ type CheckIntegrityRequest struct {
 
 func (x *CheckIntegrityRequest) Reset() {
 	*x = CheckIntegrityRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[36]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4885,7 +5622,7 @@ func (x *CheckIntegrityRequest) String() string {
 func (*CheckIntegrityRequest) ProtoMessage() {}
 
 func (x *CheckIntegrityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[36]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4898,7 +5635,7 @@ func (x *CheckIntegrityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckIntegrityRequest.ProtoReflect.Descriptor instead.
 func (*CheckIntegrityRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{36}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CheckIntegrityRequest) GetMessages() []*TEEMessage {
@@ -4920,7 +5657,7 @@ type ActionSuggestionsRequest struct {
 
 func (x *ActionSuggestionsRequest) Reset() {
 	*x = ActionSuggestionsRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[37]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4932,7 +5669,7 @@ func (x *ActionSuggestionsRequest) String() string {
 func (*ActionSuggestionsRequest) ProtoMessage() {}
 
 func (x *ActionSuggestionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[37]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4945,7 +5682,7 @@ func (x *ActionSuggestionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionSuggestionsRequest.ProtoReflect.Descriptor instead.
 func (*ActionSuggestionsRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{37}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ActionSuggestionsRequest) GetMessages() []*TEEMessage {
@@ -4986,7 +5723,7 @@ type ActionSuggestionsResponse struct {
 
 func (x *ActionSuggestionsResponse) Reset() {
 	*x = ActionSuggestionsResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[38]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4998,7 +5735,7 @@ func (x *ActionSuggestionsResponse) String() string {
 func (*ActionSuggestionsResponse) ProtoMessage() {}
 
 func (x *ActionSuggestionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[38]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5011,7 +5748,7 @@ func (x *ActionSuggestionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionSuggestionsResponse.ProtoReflect.Descriptor instead.
 func (*ActionSuggestionsResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{38}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ActionSuggestionsResponse) GetStatus() TEEResponseStatus {
@@ -5042,7 +5779,7 @@ type ClientAction struct {
 
 func (x *ClientAction) Reset() {
 	*x = ClientAction{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[39]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5054,7 +5791,7 @@ func (x *ClientAction) String() string {
 func (*ClientAction) ProtoMessage() {}
 
 func (x *ClientAction) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[39]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5067,7 +5804,7 @@ func (x *ClientAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientAction.ProtoReflect.Descriptor instead.
 func (*ClientAction) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{39}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ClientAction) GetAction() isClientAction_Action {
@@ -5136,7 +5873,7 @@ type AskMetaAIAction struct {
 
 func (x *AskMetaAIAction) Reset() {
 	*x = AskMetaAIAction{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[40]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5148,7 +5885,7 @@ func (x *AskMetaAIAction) String() string {
 func (*AskMetaAIAction) ProtoMessage() {}
 
 func (x *AskMetaAIAction) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[40]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5161,7 +5898,7 @@ func (x *AskMetaAIAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskMetaAIAction.ProtoReflect.Descriptor instead.
 func (*AskMetaAIAction) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{40}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AskMetaAIAction) GetPrompt() string {
@@ -5188,7 +5925,7 @@ type CreateAPollAction struct {
 
 func (x *CreateAPollAction) Reset() {
 	*x = CreateAPollAction{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[41]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5200,7 +5937,7 @@ func (x *CreateAPollAction) String() string {
 func (*CreateAPollAction) ProtoMessage() {}
 
 func (x *CreateAPollAction) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[41]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5213,7 +5950,7 @@ func (x *CreateAPollAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAPollAction.ProtoReflect.Descriptor instead.
 func (*CreateAPollAction) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{41}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *CreateAPollAction) GetTitle() string {
@@ -5241,7 +5978,7 @@ type SummaryResponse struct {
 
 func (x *SummaryResponse) Reset() {
 	*x = SummaryResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[42]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5253,7 +5990,7 @@ func (x *SummaryResponse) String() string {
 func (*SummaryResponse) ProtoMessage() {}
 
 func (x *SummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[42]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5266,7 +6003,7 @@ func (x *SummaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SummaryResponse.ProtoReflect.Descriptor instead.
 func (*SummaryResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{42}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *SummaryResponse) GetText() string {
@@ -5300,7 +6037,7 @@ type CheckIntegrityResponse struct {
 
 func (x *CheckIntegrityResponse) Reset() {
 	*x = CheckIntegrityResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[43]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5312,7 +6049,7 @@ func (x *CheckIntegrityResponse) String() string {
 func (*CheckIntegrityResponse) ProtoMessage() {}
 
 func (x *CheckIntegrityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[43]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5325,7 +6062,7 @@ func (x *CheckIntegrityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckIntegrityResponse.ProtoReflect.Descriptor instead.
 func (*CheckIntegrityResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{43}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *CheckIntegrityResponse) GetText() string {
@@ -5353,7 +6090,7 @@ type AIConfigOverrides struct {
 
 func (x *AIConfigOverrides) Reset() {
 	*x = AIConfigOverrides{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[44]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5365,7 +6102,7 @@ func (x *AIConfigOverrides) String() string {
 func (*AIConfigOverrides) ProtoMessage() {}
 
 func (x *AIConfigOverrides) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[44]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5378,7 +6115,7 @@ func (x *AIConfigOverrides) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIConfigOverrides.ProtoReflect.Descriptor instead.
 func (*AIConfigOverrides) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{44}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *AIConfigOverrides) GetUseCase() string {
@@ -5417,7 +6154,7 @@ type AIAgentsChatRequest struct {
 
 func (x *AIAgentsChatRequest) Reset() {
 	*x = AIAgentsChatRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[45]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5429,7 +6166,7 @@ func (x *AIAgentsChatRequest) String() string {
 func (*AIAgentsChatRequest) ProtoMessage() {}
 
 func (x *AIAgentsChatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[45]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5442,7 +6179,7 @@ func (x *AIAgentsChatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIAgentsChatRequest.ProtoReflect.Descriptor instead.
 func (*AIAgentsChatRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{45}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AIAgentsChatRequest) GetMessage() string {
@@ -5504,7 +6241,7 @@ type ChatMessage struct {
 
 func (x *ChatMessage) Reset() {
 	*x = ChatMessage{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[46]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5516,7 +6253,7 @@ func (x *ChatMessage) String() string {
 func (*ChatMessage) ProtoMessage() {}
 
 func (x *ChatMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[46]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5529,7 +6266,7 @@ func (x *ChatMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChatMessage.ProtoReflect.Descriptor instead.
 func (*ChatMessage) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{46}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ChatMessage) GetRole() ChatRole {
@@ -5555,7 +6292,7 @@ type PSIToolQueryData struct {
 
 func (x *PSIToolQueryData) Reset() {
 	*x = PSIToolQueryData{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[47]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5567,7 +6304,7 @@ func (x *PSIToolQueryData) String() string {
 func (*PSIToolQueryData) ProtoMessage() {}
 
 func (x *PSIToolQueryData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[47]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5580,7 +6317,7 @@ func (x *PSIToolQueryData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIToolQueryData.ProtoReflect.Descriptor instead.
 func (*PSIToolQueryData) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{47}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *PSIToolQueryData) GetConversations() []*PSIConversation {
@@ -5599,7 +6336,7 @@ type PSIConversationContext struct {
 
 func (x *PSIConversationContext) Reset() {
 	*x = PSIConversationContext{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[48]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5611,7 +6348,7 @@ func (x *PSIConversationContext) String() string {
 func (*PSIConversationContext) ProtoMessage() {}
 
 func (x *PSIConversationContext) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[48]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5624,7 +6361,7 @@ func (x *PSIConversationContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIConversationContext.ProtoReflect.Descriptor instead.
 func (*PSIConversationContext) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{48}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *PSIConversationContext) GetMessages() []*ChatMessage {
@@ -5643,7 +6380,7 @@ type PSIToolRequest struct {
 
 func (x *PSIToolRequest) Reset() {
 	*x = PSIToolRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[49]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5655,7 +6392,7 @@ func (x *PSIToolRequest) String() string {
 func (*PSIToolRequest) ProtoMessage() {}
 
 func (x *PSIToolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[49]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5668,7 +6405,7 @@ func (x *PSIToolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIToolRequest.ProtoReflect.Descriptor instead.
 func (*PSIToolRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{49}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PSIToolRequest) GetQueryPlan() []*PSIToolQueryPlan {
@@ -5690,7 +6427,7 @@ type PSIMetadata struct {
 
 func (x *PSIMetadata) Reset() {
 	*x = PSIMetadata{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[50]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5702,7 +6439,7 @@ func (x *PSIMetadata) String() string {
 func (*PSIMetadata) ProtoMessage() {}
 
 func (x *PSIMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[50]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5715,7 +6452,7 @@ func (x *PSIMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PSIMetadata.ProtoReflect.Descriptor instead.
 func (*PSIMetadata) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{50}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PSIMetadata) GetToolRequest() *PSIToolRequest {
@@ -5756,7 +6493,7 @@ type SuggestedPrompt struct {
 
 func (x *SuggestedPrompt) Reset() {
 	*x = SuggestedPrompt{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[51]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5768,7 +6505,7 @@ func (x *SuggestedPrompt) String() string {
 func (*SuggestedPrompt) ProtoMessage() {}
 
 func (x *SuggestedPrompt) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[51]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5781,7 +6518,7 @@ func (x *SuggestedPrompt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestedPrompt.ProtoReflect.Descriptor instead.
 func (*SuggestedPrompt) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{51}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *SuggestedPrompt) GetPrompt() string {
@@ -5811,7 +6548,7 @@ type AIAgentsChatResponse struct {
 
 func (x *AIAgentsChatResponse) Reset() {
 	*x = AIAgentsChatResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[52]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5823,7 +6560,7 @@ func (x *AIAgentsChatResponse) String() string {
 func (*AIAgentsChatResponse) ProtoMessage() {}
 
 func (x *AIAgentsChatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[52]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5836,7 +6573,7 @@ func (x *AIAgentsChatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIAgentsChatResponse.ProtoReflect.Descriptor instead.
 func (*AIAgentsChatResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{52}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *AIAgentsChatResponse) GetResponse() string {
@@ -5887,7 +6624,7 @@ type WriteWithAIRequest struct {
 
 func (x *WriteWithAIRequest) Reset() {
 	*x = WriteWithAIRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[53]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5899,7 +6636,7 @@ func (x *WriteWithAIRequest) String() string {
 func (*WriteWithAIRequest) ProtoMessage() {}
 
 func (x *WriteWithAIRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[53]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5912,7 +6649,7 @@ func (x *WriteWithAIRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteWithAIRequest.ProtoReflect.Descriptor instead.
 func (*WriteWithAIRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{53}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *WriteWithAIRequest) GetText() string {
@@ -5960,7 +6697,7 @@ type WriteWithAIResponse struct {
 
 func (x *WriteWithAIResponse) Reset() {
 	*x = WriteWithAIResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[54]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5972,7 +6709,7 @@ func (x *WriteWithAIResponse) String() string {
 func (*WriteWithAIResponse) ProtoMessage() {}
 
 func (x *WriteWithAIResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[54]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5985,7 +6722,7 @@ func (x *WriteWithAIResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteWithAIResponse.ProtoReflect.Descriptor instead.
 func (*WriteWithAIResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{54}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *WriteWithAIResponse) GetSuggestions() []string {
@@ -6012,7 +6749,7 @@ type TestResponse struct {
 
 func (x *TestResponse) Reset() {
 	*x = TestResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[55]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6024,7 +6761,7 @@ func (x *TestResponse) String() string {
 func (*TestResponse) ProtoMessage() {}
 
 func (x *TestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[55]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6037,7 +6774,7 @@ func (x *TestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestResponse.ProtoReflect.Descriptor instead.
 func (*TestResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{55}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *TestResponse) GetResponse() string {
@@ -6064,7 +6801,7 @@ type TestRequest struct {
 
 func (x *TestRequest) Reset() {
 	*x = TestRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[56]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6076,7 +6813,7 @@ func (x *TestRequest) String() string {
 func (*TestRequest) ProtoMessage() {}
 
 func (x *TestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[56]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6089,7 +6826,7 @@ func (x *TestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestRequest.ProtoReflect.Descriptor instead.
 func (*TestRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{56}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *TestRequest) GetMessage() string {
@@ -6115,7 +6852,7 @@ type VoiceSessionRequest struct {
 
 func (x *VoiceSessionRequest) Reset() {
 	*x = VoiceSessionRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[57]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6127,7 +6864,7 @@ func (x *VoiceSessionRequest) String() string {
 func (*VoiceSessionRequest) ProtoMessage() {}
 
 func (x *VoiceSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[57]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6140,7 +6877,7 @@ func (x *VoiceSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceSessionRequest.ProtoReflect.Descriptor instead.
 func (*VoiceSessionRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{57}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *VoiceSessionRequest) GetRequestBytes() []byte {
@@ -6159,7 +6896,7 @@ type VoiceSessionResponse struct {
 
 func (x *VoiceSessionResponse) Reset() {
 	*x = VoiceSessionResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[58]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6171,7 +6908,7 @@ func (x *VoiceSessionResponse) String() string {
 func (*VoiceSessionResponse) ProtoMessage() {}
 
 func (x *VoiceSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[58]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6184,7 +6921,7 @@ func (x *VoiceSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceSessionResponse.ProtoReflect.Descriptor instead.
 func (*VoiceSessionResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{58}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *VoiceSessionResponse) GetResponseBytes() []byte {
@@ -6207,7 +6944,7 @@ type TeeLabRequest struct {
 
 func (x *TeeLabRequest) Reset() {
 	*x = TeeLabRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[59]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6219,7 +6956,7 @@ func (x *TeeLabRequest) String() string {
 func (*TeeLabRequest) ProtoMessage() {}
 
 func (x *TeeLabRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[59]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6232,7 +6969,7 @@ func (x *TeeLabRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeLabRequest.ProtoReflect.Descriptor instead.
 func (*TeeLabRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{59}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *TeeLabRequest) GetRequest() isTeeLabRequest_Request {
@@ -6285,7 +7022,7 @@ type AggregationRequest struct {
 
 func (x *AggregationRequest) Reset() {
 	*x = AggregationRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[60]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6297,7 +7034,7 @@ func (x *AggregationRequest) String() string {
 func (*AggregationRequest) ProtoMessage() {}
 
 func (x *AggregationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[60]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6310,7 +7047,7 @@ func (x *AggregationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AggregationRequest.ProtoReflect.Descriptor instead.
 func (*AggregationRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{60}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AggregationRequest) GetAggregationData() *AggregationData {
@@ -6330,7 +7067,7 @@ type AggregationData struct {
 
 func (x *AggregationData) Reset() {
 	*x = AggregationData{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[61]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6342,7 +7079,7 @@ func (x *AggregationData) String() string {
 func (*AggregationData) ProtoMessage() {}
 
 func (x *AggregationData) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[61]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6355,7 +7092,7 @@ func (x *AggregationData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AggregationData.ProtoReflect.Descriptor instead.
 func (*AggregationData) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{61}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AggregationData) GetKey() []byte {
@@ -6381,7 +7118,7 @@ type GenericRequest struct {
 
 func (x *GenericRequest) Reset() {
 	*x = GenericRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[62]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6393,7 +7130,7 @@ func (x *GenericRequest) String() string {
 func (*GenericRequest) ProtoMessage() {}
 
 func (x *GenericRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[62]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6406,7 +7143,7 @@ func (x *GenericRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenericRequest.ProtoReflect.Descriptor instead.
 func (*GenericRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{62}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GenericRequest) GetRequestData() []byte {
@@ -6428,7 +7165,7 @@ type TeeLabResponse struct {
 
 func (x *TeeLabResponse) Reset() {
 	*x = TeeLabResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6440,7 +7177,7 @@ func (x *TeeLabResponse) String() string {
 func (*TeeLabResponse) ProtoMessage() {}
 
 func (x *TeeLabResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6453,7 +7190,7 @@ func (x *TeeLabResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeLabResponse.ProtoReflect.Descriptor instead.
 func (*TeeLabResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{63}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *TeeLabResponse) GetResponse() isTeeLabResponse_Response {
@@ -6491,7 +7228,7 @@ type GenericResponse struct {
 
 func (x *GenericResponse) Reset() {
 	*x = GenericResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[64]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6503,7 +7240,7 @@ func (x *GenericResponse) String() string {
 func (*GenericResponse) ProtoMessage() {}
 
 func (x *GenericResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[64]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6516,7 +7253,7 @@ func (x *GenericResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenericResponse.ProtoReflect.Descriptor instead.
 func (*GenericResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{64}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GenericResponse) GetResponseData() string {
@@ -6546,7 +7283,7 @@ type TeeChatRequest struct {
 
 func (x *TeeChatRequest) Reset() {
 	*x = TeeChatRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[65]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6558,7 +7295,7 @@ func (x *TeeChatRequest) String() string {
 func (*TeeChatRequest) ProtoMessage() {}
 
 func (x *TeeChatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[65]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6571,7 +7308,7 @@ func (x *TeeChatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeChatRequest.ProtoReflect.Descriptor instead.
 func (*TeeChatRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{65}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *TeeChatRequest) GetMessage() *TEEMessage {
@@ -6654,7 +7391,7 @@ type PersonalizationInfo struct {
 
 func (x *PersonalizationInfo) Reset() {
 	*x = PersonalizationInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[66]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6666,7 +7403,7 @@ func (x *PersonalizationInfo) String() string {
 func (*PersonalizationInfo) ProtoMessage() {}
 
 func (x *PersonalizationInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[66]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6679,7 +7416,7 @@ func (x *PersonalizationInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonalizationInfo.ProtoReflect.Descriptor instead.
 func (*PersonalizationInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{66}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *PersonalizationInfo) GetIdentityToken() []byte {
@@ -6710,7 +7447,7 @@ type ConversationContext struct {
 
 func (x *ConversationContext) Reset() {
 	*x = ConversationContext{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[67]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6722,7 +7459,7 @@ func (x *ConversationContext) String() string {
 func (*ConversationContext) ProtoMessage() {}
 
 func (x *ConversationContext) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[67]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6735,7 +7472,7 @@ func (x *ConversationContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConversationContext.ProtoReflect.Descriptor instead.
 func (*ConversationContext) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{67}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ConversationContext) GetType() ConversationType {
@@ -6791,7 +7528,7 @@ type TEEChatParticipantInfo struct {
 
 func (x *TEEChatParticipantInfo) Reset() {
 	*x = TEEChatParticipantInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[68]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6803,7 +7540,7 @@ func (x *TEEChatParticipantInfo) String() string {
 func (*TEEChatParticipantInfo) ProtoMessage() {}
 
 func (x *TEEChatParticipantInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[68]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6816,7 +7553,7 @@ func (x *TEEChatParticipantInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEChatParticipantInfo.ProtoReflect.Descriptor instead.
 func (*TEEChatParticipantInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{68}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *TEEChatParticipantInfo) GetName() string {
@@ -6851,7 +7588,7 @@ type TEEChatInfo struct {
 
 func (x *TEEChatInfo) Reset() {
 	*x = TEEChatInfo{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[69]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6863,7 +7600,7 @@ func (x *TEEChatInfo) String() string {
 func (*TEEChatInfo) ProtoMessage() {}
 
 func (x *TEEChatInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[69]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6876,7 +7613,7 @@ func (x *TEEChatInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEChatInfo.ProtoReflect.Descriptor instead.
 func (*TEEChatInfo) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{69}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *TEEChatInfo) GetDescription() string {
@@ -6910,7 +7647,7 @@ type TeeChatContext struct {
 
 func (x *TeeChatContext) Reset() {
 	*x = TeeChatContext{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[70]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6922,7 +7659,7 @@ func (x *TeeChatContext) String() string {
 func (*TeeChatContext) ProtoMessage() {}
 
 func (x *TeeChatContext) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[70]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6935,7 +7672,7 @@ func (x *TeeChatContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeChatContext.ProtoReflect.Descriptor instead.
 func (*TeeChatContext) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{70}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *TeeChatContext) GetConversationContext() []*ConversationContext {
@@ -6967,7 +7704,7 @@ type ConfigOverrideValue struct {
 
 func (x *ConfigOverrideValue) Reset() {
 	*x = ConfigOverrideValue{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[71]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6979,7 +7716,7 @@ func (x *ConfigOverrideValue) String() string {
 func (*ConfigOverrideValue) ProtoMessage() {}
 
 func (x *ConfigOverrideValue) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[71]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6992,7 +7729,7 @@ func (x *ConfigOverrideValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigOverrideValue.ProtoReflect.Descriptor instead.
 func (*ConfigOverrideValue) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{71}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ConfigOverrideValue) GetValue() isConfigOverrideValue_Value {
@@ -7076,7 +7813,7 @@ type TeeChatReaction struct {
 
 func (x *TeeChatReaction) Reset() {
 	*x = TeeChatReaction{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[72]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7088,7 +7825,7 @@ func (x *TeeChatReaction) String() string {
 func (*TeeChatReaction) ProtoMessage() {}
 
 func (x *TeeChatReaction) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[72]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7101,7 +7838,7 @@ func (x *TeeChatReaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeChatReaction.ProtoReflect.Descriptor instead.
 func (*TeeChatReaction) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{72}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *TeeChatReaction) GetReaction() string {
@@ -7137,7 +7874,7 @@ type TeeChatResponse struct {
 
 func (x *TeeChatResponse) Reset() {
 	*x = TeeChatResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[73]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7149,7 +7886,7 @@ func (x *TeeChatResponse) String() string {
 func (*TeeChatResponse) ProtoMessage() {}
 
 func (x *TeeChatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[73]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7162,7 +7899,7 @@ func (x *TeeChatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeChatResponse.ProtoReflect.Descriptor instead.
 func (*TeeChatResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{73}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *TeeChatResponse) GetResponse() string {
@@ -7240,7 +7977,7 @@ type TeeClientToolRequest struct {
 
 func (x *TeeClientToolRequest) Reset() {
 	*x = TeeClientToolRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[74]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7252,7 +7989,7 @@ func (x *TeeClientToolRequest) String() string {
 func (*TeeClientToolRequest) ProtoMessage() {}
 
 func (x *TeeClientToolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[74]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7265,7 +8002,7 @@ func (x *TeeClientToolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeeClientToolRequest.ProtoReflect.Descriptor instead.
 func (*TeeClientToolRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{74}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *TeeClientToolRequest) GetPsiRequest() *PSIToolRequest {
@@ -7307,7 +8044,7 @@ type TEEClientToolSpec struct {
 
 func (x *TEEClientToolSpec) Reset() {
 	*x = TEEClientToolSpec{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[75]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7319,7 +8056,7 @@ func (x *TEEClientToolSpec) String() string {
 func (*TEEClientToolSpec) ProtoMessage() {}
 
 func (x *TEEClientToolSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[75]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7332,7 +8069,7 @@ func (x *TEEClientToolSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEClientToolSpec.ProtoReflect.Descriptor instead.
 func (*TEEClientToolSpec) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{75}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *TEEClientToolSpec) GetName() string {
@@ -7367,7 +8104,7 @@ type TEEClientSkill struct {
 
 func (x *TEEClientSkill) Reset() {
 	*x = TEEClientSkill{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[76]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7379,7 +8116,7 @@ func (x *TEEClientSkill) String() string {
 func (*TEEClientSkill) ProtoMessage() {}
 
 func (x *TEEClientSkill) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[76]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7392,7 +8129,7 @@ func (x *TEEClientSkill) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEClientSkill.ProtoReflect.Descriptor instead.
 func (*TEEClientSkill) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{76}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *TEEClientSkill) GetName() string {
@@ -7431,7 +8168,7 @@ type AISuggestedPromptsRequest struct {
 
 func (x *AISuggestedPromptsRequest) Reset() {
 	*x = AISuggestedPromptsRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[77]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7443,7 +8180,7 @@ func (x *AISuggestedPromptsRequest) String() string {
 func (*AISuggestedPromptsRequest) ProtoMessage() {}
 
 func (x *AISuggestedPromptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[77]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7456,7 +8193,7 @@ func (x *AISuggestedPromptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AISuggestedPromptsRequest.ProtoReflect.Descriptor instead.
 func (*AISuggestedPromptsRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{77}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *AISuggestedPromptsRequest) GetConversations() []*ConversationContext {
@@ -7504,7 +8241,7 @@ type AISuggestedPromptsResponse struct {
 
 func (x *AISuggestedPromptsResponse) Reset() {
 	*x = AISuggestedPromptsResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[78]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7516,7 +8253,7 @@ func (x *AISuggestedPromptsResponse) String() string {
 func (*AISuggestedPromptsResponse) ProtoMessage() {}
 
 func (x *AISuggestedPromptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[78]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7529,7 +8266,7 @@ func (x *AISuggestedPromptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AISuggestedPromptsResponse.ProtoReflect.Descriptor instead.
 func (*AISuggestedPromptsResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{78}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *AISuggestedPromptsResponse) GetSuggestedPrompts() []*SuggestedPrompt {
@@ -7555,7 +8292,7 @@ type ViolationState struct {
 
 func (x *ViolationState) Reset() {
 	*x = ViolationState{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[79]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7567,7 +8304,7 @@ func (x *ViolationState) String() string {
 func (*ViolationState) ProtoMessage() {}
 
 func (x *ViolationState) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[79]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7580,7 +8317,7 @@ func (x *ViolationState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViolationState.ProtoReflect.Descriptor instead.
 func (*ViolationState) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{79}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ViolationState) GetViolations() []*ViolationRecord {
@@ -7600,7 +8337,7 @@ type ViolationRecord struct {
 
 func (x *ViolationRecord) Reset() {
 	*x = ViolationRecord{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[80]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7612,7 +8349,7 @@ func (x *ViolationRecord) String() string {
 func (*ViolationRecord) ProtoMessage() {}
 
 func (x *ViolationRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[80]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7625,7 +8362,7 @@ func (x *ViolationRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViolationRecord.ProtoReflect.Descriptor instead.
 func (*ViolationRecord) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{80}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ViolationRecord) GetViolationTSMS() int64 {
@@ -7651,7 +8388,7 @@ type ViolationSignal struct {
 
 func (x *ViolationSignal) Reset() {
 	*x = ViolationSignal{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[81]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7663,7 +8400,7 @@ func (x *ViolationSignal) String() string {
 func (*ViolationSignal) ProtoMessage() {}
 
 func (x *ViolationSignal) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[81]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7676,7 +8413,7 @@ func (x *ViolationSignal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViolationSignal.ProtoReflect.Descriptor instead.
 func (*ViolationSignal) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{81}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ViolationSignal) GetStatus() ViolationStatus {
@@ -7710,7 +8447,7 @@ type ChatParticipationRequest struct {
 
 func (x *ChatParticipationRequest) Reset() {
 	*x = ChatParticipationRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[82]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7722,7 +8459,7 @@ func (x *ChatParticipationRequest) String() string {
 func (*ChatParticipationRequest) ProtoMessage() {}
 
 func (x *ChatParticipationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[82]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7735,7 +8472,7 @@ func (x *ChatParticipationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChatParticipationRequest.ProtoReflect.Descriptor instead.
 func (*ChatParticipationRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{82}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ChatParticipationRequest) GetTeeChatRequest() *TeeChatRequest {
@@ -7860,7 +8597,7 @@ type GaiaRequest struct {
 
 func (x *GaiaRequest) Reset() {
 	*x = GaiaRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[83]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7872,7 +8609,7 @@ func (x *GaiaRequest) String() string {
 func (*GaiaRequest) ProtoMessage() {}
 
 func (x *GaiaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[83]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7885,7 +8622,7 @@ func (x *GaiaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GaiaRequest.ProtoReflect.Descriptor instead.
 func (*GaiaRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{83}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GaiaRequest) GetChatParticipationRequest() *ChatParticipationRequest {
@@ -7928,7 +8665,7 @@ type GaiaRequestV1 struct {
 
 func (x *GaiaRequestV1) Reset() {
 	*x = GaiaRequestV1{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[84]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7940,7 +8677,7 @@ func (x *GaiaRequestV1) String() string {
 func (*GaiaRequestV1) ProtoMessage() {}
 
 func (x *GaiaRequestV1) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[84]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7953,7 +8690,7 @@ func (x *GaiaRequestV1) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GaiaRequestV1.ProtoReflect.Descriptor instead.
 func (*GaiaRequestV1) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{84}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GaiaRequestV1) GetChatJID() string {
@@ -8078,7 +8815,7 @@ type WAMessage struct {
 
 func (x *WAMessage) Reset() {
 	*x = WAMessage{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[85]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8090,7 +8827,7 @@ func (x *WAMessage) String() string {
 func (*WAMessage) ProtoMessage() {}
 
 func (x *WAMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[85]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8103,7 +8840,7 @@ func (x *WAMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WAMessage.ProtoReflect.Descriptor instead.
 func (*WAMessage) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{85}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *WAMessage) GetWebMessageInfo() []byte {
@@ -8134,7 +8871,7 @@ type WAConversation struct {
 
 func (x *WAConversation) Reset() {
 	*x = WAConversation{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[86]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8146,7 +8883,7 @@ func (x *WAConversation) String() string {
 func (*WAConversation) ProtoMessage() {}
 
 func (x *WAConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[86]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8159,7 +8896,7 @@ func (x *WAConversation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WAConversation.ProtoReflect.Descriptor instead.
 func (*WAConversation) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{86}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *WAConversation) GetType() ConversationType {
@@ -8220,7 +8957,7 @@ type GroupParticipationRequest struct {
 
 func (x *GroupParticipationRequest) Reset() {
 	*x = GroupParticipationRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[87]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8232,7 +8969,7 @@ func (x *GroupParticipationRequest) String() string {
 func (*GroupParticipationRequest) ProtoMessage() {}
 
 func (x *GroupParticipationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[87]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8245,7 +8982,7 @@ func (x *GroupParticipationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipationRequest.ProtoReflect.Descriptor instead.
 func (*GroupParticipationRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{87}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *GroupParticipationRequest) GetInferenceRequest() *GroupParticipationInferenceRequest {
@@ -8316,7 +9053,7 @@ type AIPersonaMetadata struct {
 
 func (x *AIPersonaMetadata) Reset() {
 	*x = AIPersonaMetadata{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[88]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8328,7 +9065,7 @@ func (x *AIPersonaMetadata) String() string {
 func (*AIPersonaMetadata) ProtoMessage() {}
 
 func (x *AIPersonaMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[88]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8341,7 +9078,7 @@ func (x *AIPersonaMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AIPersonaMetadata.ProtoReflect.Descriptor instead.
 func (*AIPersonaMetadata) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{88}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *AIPersonaMetadata) GetBotFbid() string {
@@ -8386,7 +9123,7 @@ type GroupParticipationInferenceRequest struct {
 
 func (x *GroupParticipationInferenceRequest) Reset() {
 	*x = GroupParticipationInferenceRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[89]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8398,7 +9135,7 @@ func (x *GroupParticipationInferenceRequest) String() string {
 func (*GroupParticipationInferenceRequest) ProtoMessage() {}
 
 func (x *GroupParticipationInferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[89]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8411,7 +9148,7 @@ func (x *GroupParticipationInferenceRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GroupParticipationInferenceRequest.ProtoReflect.Descriptor instead.
 func (*GroupParticipationInferenceRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{89}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GroupParticipationInferenceRequest) GetMessage() *TEEMessage {
@@ -8452,7 +9189,7 @@ type GroupParticipationReactionResponse struct {
 
 func (x *GroupParticipationReactionResponse) Reset() {
 	*x = GroupParticipationReactionResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[90]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8464,7 +9201,7 @@ func (x *GroupParticipationReactionResponse) String() string {
 func (*GroupParticipationReactionResponse) ProtoMessage() {}
 
 func (x *GroupParticipationReactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[90]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8477,7 +9214,7 @@ func (x *GroupParticipationReactionResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GroupParticipationReactionResponse.ProtoReflect.Descriptor instead.
 func (*GroupParticipationReactionResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{90}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *GroupParticipationReactionResponse) GetReaction() string {
@@ -8507,7 +9244,7 @@ type GroupParticipationInferenceResponse struct {
 
 func (x *GroupParticipationInferenceResponse) Reset() {
 	*x = GroupParticipationInferenceResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[91]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8519,7 +9256,7 @@ func (x *GroupParticipationInferenceResponse) String() string {
 func (*GroupParticipationInferenceResponse) ProtoMessage() {}
 
 func (x *GroupParticipationInferenceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[91]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8532,7 +9269,7 @@ func (x *GroupParticipationInferenceResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GroupParticipationInferenceResponse.ProtoReflect.Descriptor instead.
 func (*GroupParticipationInferenceResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{91}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *GroupParticipationInferenceResponse) GetResponse() string {
@@ -8582,7 +9319,7 @@ type AletheiaRequest struct {
 
 func (x *AletheiaRequest) Reset() {
 	*x = AletheiaRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[92]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8594,7 +9331,7 @@ func (x *AletheiaRequest) String() string {
 func (*AletheiaRequest) ProtoMessage() {}
 
 func (x *AletheiaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[92]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8607,7 +9344,7 @@ func (x *AletheiaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AletheiaRequest.ProtoReflect.Descriptor instead.
 func (*AletheiaRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{92}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *AletheiaRequest) GetUserRequests() []*AletheiaUserRequest {
@@ -8649,7 +9386,7 @@ type AletheiaUserRequest struct {
 
 func (x *AletheiaUserRequest) Reset() {
 	*x = AletheiaUserRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[93]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8661,7 +9398,7 @@ func (x *AletheiaUserRequest) String() string {
 func (*AletheiaUserRequest) ProtoMessage() {}
 
 func (x *AletheiaUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[93]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8674,7 +9411,7 @@ func (x *AletheiaUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AletheiaUserRequest.ProtoReflect.Descriptor instead.
 func (*AletheiaUserRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{93}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AletheiaUserRequest) GetRequestID() string {
@@ -8715,7 +9452,7 @@ type TEERoutingRT2DispatchPayload struct {
 
 func (x *TEERoutingRT2DispatchPayload) Reset() {
 	*x = TEERoutingRT2DispatchPayload{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[94]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8727,7 +9464,7 @@ func (x *TEERoutingRT2DispatchPayload) String() string {
 func (*TEERoutingRT2DispatchPayload) ProtoMessage() {}
 
 func (x *TEERoutingRT2DispatchPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[94]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8740,7 +9477,7 @@ func (x *TEERoutingRT2DispatchPayload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEERoutingRT2DispatchPayload.ProtoReflect.Descriptor instead.
 func (*TEERoutingRT2DispatchPayload) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{94}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *TEERoutingRT2DispatchPayload) GetTeeIkID() string {
@@ -8817,7 +9554,7 @@ type IdentityToken struct {
 
 func (x *IdentityToken) Reset() {
 	*x = IdentityToken{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[95]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8829,7 +9566,7 @@ func (x *IdentityToken) String() string {
 func (*IdentityToken) ProtoMessage() {}
 
 func (x *IdentityToken) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[95]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8842,7 +9579,7 @@ func (x *IdentityToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IdentityToken.ProtoReflect.Descriptor instead.
 func (*IdentityToken) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{95}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *IdentityToken) GetSenderJID() string {
@@ -8870,13 +9607,14 @@ type TEEFetchPrekeyBundleRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	IdentityToken *IdentityToken         `protobuf:"bytes,1,opt,name=identityToken" json:"identityToken,omitempty"`
 	Identifier    *string                `protobuf:"bytes,2,opt,name=identifier" json:"identifier,omitempty"`
+	PqSupport     *bool                  `protobuf:"varint,3,opt,name=pqSupport" json:"pqSupport,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TEEFetchPrekeyBundleRequest) Reset() {
 	*x = TEEFetchPrekeyBundleRequest{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[96]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8888,7 +9626,7 @@ func (x *TEEFetchPrekeyBundleRequest) String() string {
 func (*TEEFetchPrekeyBundleRequest) ProtoMessage() {}
 
 func (x *TEEFetchPrekeyBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[96]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8901,7 +9639,7 @@ func (x *TEEFetchPrekeyBundleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEFetchPrekeyBundleRequest.ProtoReflect.Descriptor instead.
 func (*TEEFetchPrekeyBundleRequest) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{96}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *TEEFetchPrekeyBundleRequest) GetIdentityToken() *IdentityToken {
@@ -8918,6 +9656,13 @@ func (x *TEEFetchPrekeyBundleRequest) GetIdentifier() string {
 	return ""
 }
 
+func (x *TEEFetchPrekeyBundleRequest) GetPqSupport() bool {
+	if x != nil && x.PqSupport != nil {
+		return *x.PqSupport
+	}
+	return false
+}
+
 type TEEFetchPrekeyBundleResponse struct {
 	state                 protoimpl.MessageState `protogen:"open.v1"`
 	IdentityKey           []byte                 `protobuf:"bytes,1,opt,name=identityKey" json:"identityKey,omitempty"`
@@ -8928,13 +9673,16 @@ type TEEFetchPrekeyBundleResponse struct {
 	DeviceID              *uint32                `protobuf:"varint,6,opt,name=deviceID" json:"deviceID,omitempty"`
 	Identifier            *string                `protobuf:"bytes,7,opt,name=identifier" json:"identifier,omitempty"`
 	Status                *TEEResponseStatus     `protobuf:"varint,8,opt,name=status,enum=WAWebProtobufsAITee.TEEResponseStatus" json:"status,omitempty"`
+	KyberPrekeyPublic     []byte                 `protobuf:"bytes,9,opt,name=kyberPrekeyPublic" json:"kyberPrekeyPublic,omitempty"`
+	KyberPrekeySignature  []byte                 `protobuf:"bytes,10,opt,name=kyberPrekeySignature" json:"kyberPrekeySignature,omitempty"`
+	KyberPrekeyID         *uint32                `protobuf:"varint,11,opt,name=kyberPrekeyID" json:"kyberPrekeyID,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
 
 func (x *TEEFetchPrekeyBundleResponse) Reset() {
 	*x = TEEFetchPrekeyBundleResponse{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[97]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8946,7 +9694,7 @@ func (x *TEEFetchPrekeyBundleResponse) String() string {
 func (*TEEFetchPrekeyBundleResponse) ProtoMessage() {}
 
 func (x *TEEFetchPrekeyBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[97]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8959,7 +9707,7 @@ func (x *TEEFetchPrekeyBundleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TEEFetchPrekeyBundleResponse.ProtoReflect.Descriptor instead.
 func (*TEEFetchPrekeyBundleResponse) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{97}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *TEEFetchPrekeyBundleResponse) GetIdentityKey() []byte {
@@ -9018,6 +9766,79 @@ func (x *TEEFetchPrekeyBundleResponse) GetStatus() TEEResponseStatus {
 	return TEEResponseStatus_SUCCESS
 }
 
+func (x *TEEFetchPrekeyBundleResponse) GetKyberPrekeyPublic() []byte {
+	if x != nil {
+		return x.KyberPrekeyPublic
+	}
+	return nil
+}
+
+func (x *TEEFetchPrekeyBundleResponse) GetKyberPrekeySignature() []byte {
+	if x != nil {
+		return x.KyberPrekeySignature
+	}
+	return nil
+}
+
+func (x *TEEFetchPrekeyBundleResponse) GetKyberPrekeyID() uint32 {
+	if x != nil && x.KyberPrekeyID != nil {
+		return *x.KyberPrekeyID
+	}
+	return 0
+}
+
+type UserDataDeletionResponse_Step struct {
+	state         protoimpl.MessageState                 `protogen:"open.v1"`
+	Kind          *UserDataDeletionResponse_Step_Kind    `protobuf:"varint,1,opt,name=kind,enum=WAWebProtobufsAITee.UserDataDeletionResponse_Step_Kind" json:"kind,omitempty"`
+	Outcome       *UserDataDeletionResponse_Step_Outcome `protobuf:"varint,2,opt,name=outcome,enum=WAWebProtobufsAITee.UserDataDeletionResponse_Step_Outcome" json:"outcome,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserDataDeletionResponse_Step) Reset() {
+	*x = UserDataDeletionResponse_Step{}
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDataDeletionResponse_Step) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDataDeletionResponse_Step) ProtoMessage() {}
+
+func (x *UserDataDeletionResponse_Step) ProtoReflect() protoreflect.Message {
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDataDeletionResponse_Step.ProtoReflect.Descriptor instead.
+func (*UserDataDeletionResponse_Step) Descriptor() ([]byte, []int) {
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{2, 0}
+}
+
+func (x *UserDataDeletionResponse_Step) GetKind() UserDataDeletionResponse_Step_Kind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return UserDataDeletionResponse_Step_KIND_UNKNOWN
+}
+
+func (x *UserDataDeletionResponse_Step) GetOutcome() UserDataDeletionResponse_Step_Outcome {
+	if x != nil && x.Outcome != nil {
+		return *x.Outcome
+	}
+	return UserDataDeletionResponse_Step_OUTCOME_UNKNOWN
+}
+
 type AletheiaResponse_ValidationResult struct {
 	state         protoimpl.MessageState                        `protogen:"open.v1"`
 	RequestID     *string                                       `protobuf:"bytes,1,opt,name=requestID" json:"requestID,omitempty"`
@@ -9031,7 +9852,7 @@ type AletheiaResponse_ValidationResult struct {
 
 func (x *AletheiaResponse_ValidationResult) Reset() {
 	*x = AletheiaResponse_ValidationResult{}
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[98]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9043,7 +9864,7 @@ func (x *AletheiaResponse_ValidationResult) String() string {
 func (*AletheiaResponse_ValidationResult) ProtoMessage() {}
 
 func (x *AletheiaResponse_ValidationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[98]
+	mi := &file_waAITee_WAWebProtobufsAITee_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9056,7 +9877,7 @@ func (x *AletheiaResponse_ValidationResult) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AletheiaResponse_ValidationResult.ProtoReflect.Descriptor instead.
 func (*AletheiaResponse_ValidationResult) Descriptor() ([]byte, []int) {
-	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{10, 0}
+	return file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *AletheiaResponse_ValidationResult) GetRequestID() string {
@@ -9098,10 +9919,12 @@ var File_waAITee_WAWebProtobufsAITee_proto protoreflect.FileDescriptor
 
 const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\n" +
-	"!waAITee/WAWebProtobufsAITee.proto\x12\x13WAWebProtobufsAITee\x1a'waAICommon/WAWebProtobufsAICommon.proto\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\"\xc6\x02\n" +
+	"!waAITee/WAWebProtobufsAITee.proto\x12\x13WAWebProtobufsAITee\x1a'waAICommon/WAWebProtobufsAICommon.proto\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\"\xe5\x03\n" +
 	"\"UserDataAccessProvisioningResponse\x12V\n" +
 	"\x06status\x18\x01 \x01(\x0e2>.WAWebProtobufsAITee.UserDataAccessProvisioningResponse.StatusR\x06status\x12s\n" +
-	"\x18agentStateRootEnrollment\x18\x02 \x01(\v27.WAWebProtobufsAITee.AgentStateRootProvisioningResponseR\x18agentStateRootEnrollment\"S\n" +
+	"\x18agentStateRootEnrollment\x18\x02 \x01(\v27.WAWebProtobufsAITee.AgentStateRootProvisioningResponseR\x18agentStateRootEnrollment\x12R\n" +
+	"\vindexStatus\x18\x03 \x01(\v20.WAWebProtobufsAITee.UserDataIndexStatusResponseR\vindexStatus\x12I\n" +
+	"\bdeletion\x18\x04 \x01(\v2-.WAWebProtobufsAITee.UserDataDeletionResponseR\bdeletion\"S\n" +
 	"\x06Status\x12\x12\n" +
 	"\x0eSTATUS_UNKNOWN\x10\x00\x12\n" +
 	"\n" +
@@ -9120,7 +9943,35 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\x11STATUS_NO_CLUSTER\x10\b\x12\x13\n" +
 	"\x0fSTATUS_CONFLICT\x10\t\x12\x10\n" +
 	"\fSTATUS_RETRY\x10\n" +
-	"\"\xaa\x01\n" +
+	"\"\x9f\x05\n" +
+	"\x18UserDataDeletionResponse\x12L\n" +
+	"\x06status\x18\x01 \x01(\x0e24.WAWebProtobufsAITee.UserDataDeletionResponse.StatusR\x06status\x12H\n" +
+	"\x05steps\x18\x02 \x03(\v22.WAWebProtobufsAITee.UserDataDeletionResponse.StepR\x05steps\x1a\x87\x03\n" +
+	"\x04Step\x12K\n" +
+	"\x04kind\x18\x01 \x01(\x0e27.WAWebProtobufsAITee.UserDataDeletionResponse.Step.KindR\x04kind\x12T\n" +
+	"\aoutcome\x18\x02 \x01(\x0e2:.WAWebProtobufsAITee.UserDataDeletionResponse.Step.OutcomeR\aoutcome\"X\n" +
+	"\aOutcome\x12\x13\n" +
+	"\x0fOUTCOME_UNKNOWN\x10\x00\x12\b\n" +
+	"\x04DONE\x10\x01\x12\x15\n" +
+	"\x11NOTHING_TO_DELETE\x10\x02\x12\n" +
+	"\n" +
+	"\x06FAILED\x10\x03\x12\v\n" +
+	"\aNOT_RUN\x10\x04\"\x81\x01\n" +
+	"\x04Kind\x12\x10\n" +
+	"\fKIND_UNKNOWN\x10\x00\x12\x11\n" +
+	"\rINDEXING_LIST\x10\x01\x12\x0f\n" +
+	"\vINDEX_STORE\x10\x02\x12\x12\n" +
+	"\x0eMETADATA_STORE\x10\x03\x12\f\n" +
+	"\bKG_STORE\x10\x04\x12\x0f\n" +
+	"\vGAIA_RECORD\x10\x05\x12\x10\n" +
+	"\fSTORAGE_KEYS\x10\x06\"a\n" +
+	"\x06Status\x12\x12\n" +
+	"\x0eSTATUS_UNKNOWN\x10\x00\x12\v\n" +
+	"\aDELETED\x10\x01\x12\v\n" +
+	"\aINVALID\x10\x02\x12\t\n" +
+	"\x05RETRY\x10\x03\x12\v\n" +
+	"\aREFUSED\x10\x04\x12\x11\n" +
+	"\rAUTH_REQUIRED\x10\x05\"\xaa\x01\n" +
 	"\x18MetadataSnapshotResponse\x12L\n" +
 	"\x06status\x18\x01 \x01(\x0e24.WAWebProtobufsAITee.MetadataSnapshotResponse.StatusR\x06status\"@\n" +
 	"\x06Status\x12\x12\n" +
@@ -9128,7 +9979,44 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\n" +
 	"\x06STORED\x10\x01\x12\v\n" +
 	"\aINVALID\x10\x02\x12\t\n" +
-	"\x05RETRY\x10\x03\"\xac\t\n" +
+	"\x05RETRY\x10\x03\"\xdb\b\n" +
+	"\x1bUserDataIndexStatusResponse\x12O\n" +
+	"\x06status\x18\x01 \x01(\x0e27.WAWebProtobufsAITee.UserDataIndexStatusResponse.StatusR\x06status\x12\x14\n" +
+	"\x05nowMS\x18\x02 \x01(\x03R\x05nowMS\x12 \n" +
+	"\vindexExists\x18\x03 \x01(\bR\vindexExists\x12&\n" +
+	"\x0eindexStartedMS\x18\x05 \x01(\x03R\x0eindexStartedMS\x12(\n" +
+	"\x0fmessagesIndexed\x18\x06 \x01(\x03R\x0fmessagesIndexed\x12(\n" +
+	"\x0fnewestMessageMS\x18\a \x01(\x03R\x0fnewestMessageMS\x12(\n" +
+	"\x0foldestMessageMS\x18\b \x01(\x03R\x0foldestMessageMS\x12\x1e\n" +
+	"\n" +
+	"chatsTotal\x18\t \x01(\x05R\n" +
+	"chatsTotal\x12$\n" +
+	"\rchatsComplete\x18\n" +
+	" \x01(\x05R\rchatsComplete\x12$\n" +
+	"\rchatsAtOldest\x18\v \x01(\x05R\rchatsAtOldest\x12*\n" +
+	"\x10chatsBackfilling\x18\f \x01(\x05R\x10chatsBackfilling\x12(\n" +
+	"\x0fchatsNotStarted\x18\r \x01(\x05R\x0fchatsNotStarted\x12\"\n" +
+	"\fchatsStopped\x18\x0e \x01(\x05R\fchatsStopped\x12\"\n" +
+	"\fchatsWithGap\x18\x0f \x01(\x05R\fchatsWithGap\x12*\n" +
+	"\x10chatsNewerUnread\x18\x10 \x01(\x05R\x10chatsNewerUnread\x12*\n" +
+	"\x10chatsOlderUnread\x18\x11 \x01(\x05R\x10chatsOlderUnread\x12*\n" +
+	"\x10backfillPausedAt\x18\x13 \x01(\x03R\x10backfillPausedAt\x12&\n" +
+	"\x0einIndexingList\x18\x18 \x01(\bR\x0einIndexingList\x12\"\n" +
+	"\fnextPassAtMS\x18\x19 \x01(\x03R\fnextPassAtMS\x12d\n" +
+	"\rlabyrinthRead\x18\x1b \x01(\x0e2>.WAWebProtobufsAITee.UserDataIndexStatusResponse.LabyrinthReadR\rlabyrinthRead\"o\n" +
+	"\rLabyrinthRead\x12\x1a\n" +
+	"\x16LABYRINTH_READ_UNKNOWN\x10\x00\x12\v\n" +
+	"\aREAD_OK\x10\x01\x12\x10\n" +
+	"\fREAD_REFUSED\x10\x02\x12\x0f\n" +
+	"\vREAD_FAILED\x10\x03\x12\x12\n" +
+	"\x0eNO_READ_BUNDLE\x10\x04\"\\\n" +
+	"\x06Status\x12\x12\n" +
+	"\x0eSTATUS_UNKNOWN\x10\x00\x12\x06\n" +
+	"\x02OK\x10\x01\x12\v\n" +
+	"\aREFUSED\x10\x02\x12\v\n" +
+	"\aINVALID\x10\x03\x12\t\n" +
+	"\x05RETRY\x10\x04\x12\x11\n" +
+	"\rAUTH_REQUIRED\x10\x05\"\xd6\t\n" +
 	"\n" +
 	"TEEMessage\x12B\n" +
 	"\x04type\x18\x01 \x01(\x0e2..WAWebProtobufsAITee.TEEMessage.TEEMessageTypeR\x04type\x12\x12\n" +
@@ -9154,7 +10042,8 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"e2EMessage\x18\x11 \x01(\fR\n" +
 	"e2EMessage\x12$\n" +
 	"\rretrievalRank\x18\x13 \x01(\x05R\rretrievalRank\x12&\n" +
-	"\x0esenderDeviceID\x18\x16 \x01(\rR\x0esenderDeviceID\"\x9b\x02\n" +
+	"\x0esenderDeviceID\x18\x16 \x01(\rR\x0esenderDeviceID\x12(\n" +
+	"\x0fsenderPrimaryIk\x18\x17 \x01(\fR\x0fsenderPrimaryIk\"\x9b\x02\n" +
 	"\x0eTEEMessageType\x12\v\n" +
 	"\aDEFAULT\x10\x00\x12\b\n" +
 	"\x04TEXT\x10\x01\x12\t\n" +
@@ -9327,7 +10216,7 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\rkvStorageKeys\x18\r \x01(\v2,.WAWebProtobufsAITee.TEERequestKVStorageKeysR\rkvStorageKeys\x12\"\n" +
 	"\ftimezoneName\x18\x13 \x01(\tR\ftimezoneName\"?\n" +
 	"\x17TEERequestKVStorageKeys\x12$\n" +
-	"\rmiStoreEncKey\x18\x01 \x01(\fR\rmiStoreEncKey\"\xcb\x02\n" +
+	"\rmiStoreEncKey\x18\x01 \x01(\fR\rmiStoreEncKey\"\xfd\x02\n" +
 	"\x16TEELabyrinthReadBundle\x12.\n" +
 	"\x12graphqlAccessToken\x18\x01 \x01(\fR\x12graphqlAccessToken\x12K\n" +
 	"\n" +
@@ -9336,7 +10225,8 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\x0ebackupDeviceID\x18\x03 \x01(\x04R\x0ebackupDeviceID\x126\n" +
 	"\x06epochs\x18\x04 \x03(\v2\x1e.WAWebProtobufsAITee.EpochRootR\x06epochs\x12\"\n" +
 	"\forfClientKey\x18\x05 \x01(\fR\forfClientKey\x120\n" +
-	"\x13waCanonicalUserFbid\x18\x06 \x01(\x04R\x13waCanonicalUserFbid\"\xb4\x01\n" +
+	"\x13waCanonicalUserFbid\x18\x06 \x01(\x04R\x13waCanonicalUserFbid\x120\n" +
+	"\x13initialEpochRootKey\x18\a \x01(\fR\x13initialEpochRootKey\"\xb4\x01\n" +
 	"\x13TEELabyrinthContext\x12]\n" +
 	"\x13labyrinthReadBundle\x18\x01 \x01(\v2+.WAWebProtobufsAITee.TEELabyrinthReadBundleR\x13labyrinthReadBundle\x12>\n" +
 	"\x1alabyrinthDeletedMessageIDs\x18\x02 \x03(\tR\x1alabyrinthDeletedMessageIDs\"r\n" +
@@ -9354,19 +10244,26 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"routingKey\"?\n" +
 	"\tEpochRoot\x12\x18\n" +
 	"\aepochID\x18\x01 \x01(\tR\aepochID\x12\x18\n" +
-	"\arootKey\x18\x02 \x01(\fR\arootKey\"\xfc\x02\n" +
+	"\arootKey\x18\x02 \x01(\fR\arootKey\"\x99\x04\n" +
 	"!UserDataAccessProvisioningRequest\x12\x18\n" +
 	"\auserJID\x18\x01 \x01(\tR\auserJID\x12]\n" +
 	"\x13labyrinthReadBundle\x18\x02 \x01(\v2+.WAWebProtobufsAITee.TEELabyrinthReadBundleR\x13labyrinthReadBundle\x12 \n" +
 	"\vuserRootKey\x18\x03 \x01(\fR\vuserRootKey\x12H\n" +
 	"\ridentityToken\x18\x04 \x01(\v2\".WAWebProtobufsAITee.IdentityTokenR\ridentityToken\x12r\n" +
-	"\x18agentStateRootEnrollment\x18\x05 \x01(\v26.WAWebProtobufsAITee.AgentStateRootProvisioningRequestR\x18agentStateRootEnrollment\"\x9b\x01\n" +
+	"\x18agentStateRootEnrollment\x18\x05 \x01(\v26.WAWebProtobufsAITee.AgentStateRootProvisioningRequestR\x18agentStateRootEnrollment\x12Q\n" +
+	"\vindexStatus\x18\a \x01(\v2/.WAWebProtobufsAITee.UserDataIndexStatusRequestR\vindexStatus\x12H\n" +
+	"\bdeletion\x18\b \x01(\v2,.WAWebProtobufsAITee.UserDataDeletionRequestR\bdeletion\"\x9b\x01\n" +
 	"!AgentStateRootProvisioningRequest\x12,\n" +
 	"\x11agentStateRootKey\x18\x01 \x01(\fR\x11agentStateRootKey\x12H\n" +
-	"\ridentityToken\x18\x02 \x01(\v2\".WAWebProtobufsAITee.IdentityTokenR\ridentityToken\"U\n" +
+	"\ridentityToken\x18\x02 \x01(\v2\".WAWebProtobufsAITee.IdentityTokenR\ridentityToken\"\x19\n" +
+	"\x17UserDataDeletionRequest\"U\n" +
 	"\x17MetadataSnapshotRequest\x12 \n" +
 	"\vhistorySync\x18\x01 \x01(\fR\vhistorySync\x12\x18\n" +
-	"\auserJID\x18\x02 \x01(\tR\auserJID\"\xa7\x0e\n" +
+	"\auserJID\x18\x02 \x01(\tR\auserJID\"\x8e\x01\n" +
+	"\x1aUserDataIndexStatusRequest\x12\x18\n" +
+	"\auserJID\x18\x01 \x01(\tR\auserJID\x12.\n" +
+	"\x12graphqlAccessToken\x18\x02 \x01(\fR\x12graphqlAccessToken\x12&\n" +
+	"\x0ebackupDeviceID\x18\x03 \x01(\x04R\x0ebackupDeviceID\"\xa7\x0e\n" +
 	"\n" +
 	"TEERequest\x12M\n" +
 	"\x0esummaryRequest\x18\x02 \x01(\v2#.WAWebProtobufsAITee.SummaryRequestH\x00R\x0esummaryRequest\x12L\n" +
@@ -9407,13 +10304,14 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\visLastChunk\x18\b \x01(\bR\visLastChunk\x12f\n" +
 	"\x16admissionRefusalReason\x18\t \x01(\x0e2..WAWebProtobufsAITee.TEEAdmissionRefusalReasonR\x16admissionRefusalReason\x12r\n" +
 	"\x14agentStateRootStatus\x18\n" +
-	" \x01(\x0e2>.WAWebProtobufsAITee.AgentStateRootProvisioningResponse.StatusR\x14agentStateRootStatus\"\xdd\x01\n" +
+	" \x01(\x0e2>.WAWebProtobufsAITee.AgentStateRootProvisioningResponse.StatusR\x14agentStateRootStatus\"\x87\x02\n" +
 	"\x1dTEEServerInitiatedSendRequest\x12\x1c\n" +
 	"\tsenderJID\x18\x01 \x01(\tR\tsenderJID\x12\x18\n" +
 	"\achatJID\x18\x02 \x01(\tR\achatJID\x12\x1c\n" +
 	"\tthreadKey\x18\x03 \x01(\tR\tthreadKey\x12&\n" +
 	"\x0esenderDeviceID\x18\x04 \x01(\rR\x0esenderDeviceID\x12>\n" +
-	"\tresponses\x18\x05 \x03(\v2 .WAWebProtobufsAITee.TEEResponseR\tresponses\"l\n" +
+	"\tresponses\x18\x05 \x03(\v2 .WAWebProtobufsAITee.TEEResponseR\tresponses\x12(\n" +
+	"\x0fsenderPrimaryIk\x18\x06 \x01(\fR\x0fsenderPrimaryIk\"l\n" +
 	"\x1eTEEServerInitiatedSendResponse\x12J\n" +
 	"\boutcomes\x18\x01 \x03(\v2..WAWebProtobufsAITee.TEEServerInitiatedOutcomeR\boutcomes\"\xb4\x01\n" +
 	"\x19TEEServerInitiatedOutcome\x12\x1c\n" +
@@ -9780,12 +10678,13 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\rIdentityToken\x12\x1c\n" +
 	"\tsenderJID\x18\x01 \x01(\tR\tsenderJID\x120\n" +
 	"\x13deviceIdentityToken\x18\x02 \x01(\fR\x13deviceIdentityToken\x12&\n" +
-	"\x0esenderDeviceID\x18\x03 \x01(\rR\x0esenderDeviceID\"\x87\x01\n" +
+	"\x0esenderDeviceID\x18\x03 \x01(\rR\x0esenderDeviceID\"\xa5\x01\n" +
 	"\x1bTEEFetchPrekeyBundleRequest\x12H\n" +
 	"\ridentityToken\x18\x01 \x01(\v2\".WAWebProtobufsAITee.IdentityTokenR\ridentityToken\x12\x1e\n" +
 	"\n" +
 	"identifier\x18\x02 \x01(\tR\n" +
-	"identifier\"\xf2\x02\n" +
+	"identifier\x12\x1c\n" +
+	"\tpqSupport\x18\x03 \x01(\bR\tpqSupport\"\xfa\x03\n" +
 	"\x1cTEEFetchPrekeyBundleResponse\x12 \n" +
 	"\videntityKey\x18\x01 \x01(\fR\videntityKey\x12.\n" +
 	"\x12signedPrekeyPublic\x18\x02 \x01(\fR\x12signedPrekeyPublic\x124\n" +
@@ -9796,7 +10695,11 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\n" +
 	"identifier\x18\a \x01(\tR\n" +
 	"identifier\x12>\n" +
-	"\x06status\x18\b \x01(\x0e2&.WAWebProtobufsAITee.TEEResponseStatusR\x06status*\x94\x01\n" +
+	"\x06status\x18\b \x01(\x0e2&.WAWebProtobufsAITee.TEEResponseStatusR\x06status\x12,\n" +
+	"\x11kyberPrekeyPublic\x18\t \x01(\fR\x11kyberPrekeyPublic\x122\n" +
+	"\x14kyberPrekeySignature\x18\n" +
+	" \x01(\fR\x14kyberPrekeySignature\x12$\n" +
+	"\rkyberPrekeyID\x18\v \x01(\rR\rkyberPrekeyID*\x94\x01\n" +
 	"\x10TEEClientSurface\x12\x16\n" +
 	"\x12TEE_CLIENT_UNKNOWN\x10\x00\x12\x11\n" +
 	"\rTEE_CLIENT_WA\x10\x01\x12\x13\n" +
@@ -9873,8 +10776,8 @@ func file_waAITee_WAWebProtobufsAITee_proto_rawDescGZIP() []byte {
 	return file_waAITee_WAWebProtobufsAITee_proto_rawDescData
 }
 
-var file_waAITee_WAWebProtobufsAITee_proto_enumTypes = make([]protoimpl.EnumInfo, 25)
-var file_waAITee_WAWebProtobufsAITee_proto_msgTypes = make([]protoimpl.MessageInfo, 99)
+var file_waAITee_WAWebProtobufsAITee_proto_enumTypes = make([]protoimpl.EnumInfo, 30)
+var file_waAITee_WAWebProtobufsAITee_proto_msgTypes = make([]protoimpl.MessageInfo, 104)
 var file_waAITee_WAWebProtobufsAITee_proto_goTypes = []any{
 	(TEEClientSurface)(0),                                // 0: WAWebProtobufsAITee.TEEClientSurface
 	(TEEAdmissionRefusalReason)(0),                       // 1: WAWebProtobufsAITee.TEEAdmissionRefusalReason
@@ -9889,312 +10792,332 @@ var file_waAITee_WAWebProtobufsAITee_proto_goTypes = []any{
 	(AgeStatus)(0),                                       // 10: WAWebProtobufsAITee.AgeStatus
 	(UserDataAccessProvisioningResponse_Status)(0),       // 11: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.Status
 	(AgentStateRootProvisioningResponse_Status)(0),       // 12: WAWebProtobufsAITee.AgentStateRootProvisioningResponse.Status
-	(MetadataSnapshotResponse_Status)(0),                 // 13: WAWebProtobufsAITee.MetadataSnapshotResponse.Status
-	(TEEMessage_TEEMessageType)(0),                       // 14: WAWebProtobufsAITee.TEEMessage.TEEMessageType
-	(CreateATaskAction_Repeat)(0),                        // 15: WAWebProtobufsAITee.CreateATaskAction.Repeat
-	(PSIConversation_PSIConversationType)(0),             // 16: WAWebProtobufsAITee.PSIConversation.PSIConversationType
-	(PSIToolQueryPlan_PSIToolQueryPlanLastNScope)(0),     // 17: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanLastNScope
-	(PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy)(0), // 18: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy
-	(PSIToolQueryPlan_PSIToolQueryPlanScope)(0),          // 19: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanScope
-	(TEEClientToolResponse_PlanStatus)(0),                // 20: WAWebProtobufsAITee.TEEClientToolResponse.PlanStatus
-	(WAMessageAdditionalInfo_MediaDigestSource)(0),       // 21: WAWebProtobufsAITee.WAMessageAdditionalInfo.MediaDigestSource
-	(GroupParticipationResponse_NotTriggeredReason)(0),   // 22: WAWebProtobufsAITee.GroupParticipationResponse.NotTriggeredReason
-	(GroupParticipationResponse_TriggeredReason)(0),      // 23: WAWebProtobufsAITee.GroupParticipationResponse.TriggeredReason
-	(AletheiaResponse_ValidationResult_ResultCode)(0),    // 24: WAWebProtobufsAITee.AletheiaResponse.ValidationResult.ResultCode
-	(*UserDataAccessProvisioningResponse)(nil),           // 25: WAWebProtobufsAITee.UserDataAccessProvisioningResponse
-	(*AgentStateRootProvisioningResponse)(nil),           // 26: WAWebProtobufsAITee.AgentStateRootProvisioningResponse
-	(*MetadataSnapshotResponse)(nil),                     // 27: WAWebProtobufsAITee.MetadataSnapshotResponse
-	(*TEEMessage)(nil),                                   // 28: WAWebProtobufsAITee.TEEMessage
-	(*CreateATaskAction)(nil),                            // 29: WAWebProtobufsAITee.CreateATaskAction
-	(*PSIConversation)(nil),                              // 30: WAWebProtobufsAITee.PSIConversation
-	(*PSIToolQueryPlan)(nil),                             // 31: WAWebProtobufsAITee.PSIToolQueryPlan
-	(*TEEClientToolResponse)(nil),                        // 32: WAWebProtobufsAITee.TEEClientToolResponse
-	(*WAMessageAdditionalInfo)(nil),                      // 33: WAWebProtobufsAITee.WAMessageAdditionalInfo
-	(*GroupParticipationResponse)(nil),                   // 34: WAWebProtobufsAITee.GroupParticipationResponse
-	(*AletheiaResponse)(nil),                             // 35: WAWebProtobufsAITee.AletheiaResponse
-	(*TEERequestMetadata)(nil),                           // 36: WAWebProtobufsAITee.TEERequestMetadata
-	(*TEERequestKVStorageKeys)(nil),                      // 37: WAWebProtobufsAITee.TEERequestKVStorageKeys
-	(*TEELabyrinthReadBundle)(nil),                       // 38: WAWebProtobufsAITee.TEELabyrinthReadBundle
-	(*TEELabyrinthContext)(nil),                          // 39: WAWebProtobufsAITee.TEELabyrinthContext
-	(*TEELabyrinthThreadKeys)(nil),                       // 40: WAWebProtobufsAITee.TEELabyrinthThreadKeys
-	(*TEEModelConfig)(nil),                               // 41: WAWebProtobufsAITee.TEEModelConfig
-	(*TEEPrefixCacheContext)(nil),                        // 42: WAWebProtobufsAITee.TEEPrefixCacheContext
-	(*EpochRoot)(nil),                                    // 43: WAWebProtobufsAITee.EpochRoot
-	(*UserDataAccessProvisioningRequest)(nil),            // 44: WAWebProtobufsAITee.UserDataAccessProvisioningRequest
-	(*AgentStateRootProvisioningRequest)(nil),            // 45: WAWebProtobufsAITee.AgentStateRootProvisioningRequest
-	(*MetadataSnapshotRequest)(nil),                      // 46: WAWebProtobufsAITee.MetadataSnapshotRequest
-	(*TEERequest)(nil),                                   // 47: WAWebProtobufsAITee.TEERequest
-	(*TEEToolCallInfo)(nil),                              // 48: WAWebProtobufsAITee.TEEToolCallInfo
-	(*TEETelemetry)(nil),                                 // 49: WAWebProtobufsAITee.TEETelemetry
-	(*TEEResponseMetadata)(nil),                          // 50: WAWebProtobufsAITee.TEEResponseMetadata
-	(*TEEServerInitiatedSendRequest)(nil),                // 51: WAWebProtobufsAITee.TEEServerInitiatedSendRequest
-	(*TEEServerInitiatedSendResponse)(nil),               // 52: WAWebProtobufsAITee.TEEServerInitiatedSendResponse
-	(*TEEServerInitiatedOutcome)(nil),                    // 53: WAWebProtobufsAITee.TEEServerInitiatedOutcome
-	(*DynamicArtifactDigest)(nil),                        // 54: WAWebProtobufsAITee.DynamicArtifactDigest
-	(*TEEResponse)(nil),                                  // 55: WAWebProtobufsAITee.TEEResponse
-	(*TEEEncryptedMediaInfo)(nil),                        // 56: WAWebProtobufsAITee.TEEEncryptedMediaInfo
-	(*MediaDigestsResponse)(nil),                         // 57: WAWebProtobufsAITee.MediaDigestsResponse
-	(*TEEMediaInfo)(nil),                                 // 58: WAWebProtobufsAITee.TEEMediaInfo
-	(*TEEMessageAddon)(nil),                              // 59: WAWebProtobufsAITee.TEEMessageAddon
-	(*SummaryRequest)(nil),                               // 60: WAWebProtobufsAITee.SummaryRequest
-	(*CheckIntegrityRequest)(nil),                        // 61: WAWebProtobufsAITee.CheckIntegrityRequest
-	(*ActionSuggestionsRequest)(nil),                     // 62: WAWebProtobufsAITee.ActionSuggestionsRequest
-	(*ActionSuggestionsResponse)(nil),                    // 63: WAWebProtobufsAITee.ActionSuggestionsResponse
-	(*ClientAction)(nil),                                 // 64: WAWebProtobufsAITee.ClientAction
-	(*AskMetaAIAction)(nil),                              // 65: WAWebProtobufsAITee.AskMetaAIAction
-	(*CreateAPollAction)(nil),                            // 66: WAWebProtobufsAITee.CreateAPollAction
-	(*SummaryResponse)(nil),                              // 67: WAWebProtobufsAITee.SummaryResponse
-	(*CheckIntegrityResponse)(nil),                       // 68: WAWebProtobufsAITee.CheckIntegrityResponse
-	(*AIConfigOverrides)(nil),                            // 69: WAWebProtobufsAITee.AIConfigOverrides
-	(*AIAgentsChatRequest)(nil),                          // 70: WAWebProtobufsAITee.AIAgentsChatRequest
-	(*ChatMessage)(nil),                                  // 71: WAWebProtobufsAITee.ChatMessage
-	(*PSIToolQueryData)(nil),                             // 72: WAWebProtobufsAITee.PSIToolQueryData
-	(*PSIConversationContext)(nil),                       // 73: WAWebProtobufsAITee.PSIConversationContext
-	(*PSIToolRequest)(nil),                               // 74: WAWebProtobufsAITee.PSIToolRequest
-	(*PSIMetadata)(nil),                                  // 75: WAWebProtobufsAITee.PSIMetadata
-	(*SuggestedPrompt)(nil),                              // 76: WAWebProtobufsAITee.SuggestedPrompt
-	(*AIAgentsChatResponse)(nil),                         // 77: WAWebProtobufsAITee.AIAgentsChatResponse
-	(*WriteWithAIRequest)(nil),                           // 78: WAWebProtobufsAITee.WriteWithAIRequest
-	(*WriteWithAIResponse)(nil),                          // 79: WAWebProtobufsAITee.WriteWithAIResponse
-	(*TestResponse)(nil),                                 // 80: WAWebProtobufsAITee.TestResponse
-	(*TestRequest)(nil),                                  // 81: WAWebProtobufsAITee.TestRequest
-	(*VoiceSessionRequest)(nil),                          // 82: WAWebProtobufsAITee.VoiceSessionRequest
-	(*VoiceSessionResponse)(nil),                         // 83: WAWebProtobufsAITee.VoiceSessionResponse
-	(*TeeLabRequest)(nil),                                // 84: WAWebProtobufsAITee.TeeLabRequest
-	(*AggregationRequest)(nil),                           // 85: WAWebProtobufsAITee.AggregationRequest
-	(*AggregationData)(nil),                              // 86: WAWebProtobufsAITee.AggregationData
-	(*GenericRequest)(nil),                               // 87: WAWebProtobufsAITee.GenericRequest
-	(*TeeLabResponse)(nil),                               // 88: WAWebProtobufsAITee.TeeLabResponse
-	(*GenericResponse)(nil),                              // 89: WAWebProtobufsAITee.GenericResponse
-	(*TeeChatRequest)(nil),                               // 90: WAWebProtobufsAITee.TeeChatRequest
-	(*PersonalizationInfo)(nil),                          // 91: WAWebProtobufsAITee.PersonalizationInfo
-	(*ConversationContext)(nil),                          // 92: WAWebProtobufsAITee.ConversationContext
-	(*TEEChatParticipantInfo)(nil),                       // 93: WAWebProtobufsAITee.TEEChatParticipantInfo
-	(*TEEChatInfo)(nil),                                  // 94: WAWebProtobufsAITee.TEEChatInfo
-	(*TeeChatContext)(nil),                               // 95: WAWebProtobufsAITee.TeeChatContext
-	(*ConfigOverrideValue)(nil),                          // 96: WAWebProtobufsAITee.ConfigOverrideValue
-	(*TeeChatReaction)(nil),                              // 97: WAWebProtobufsAITee.TeeChatReaction
-	(*TeeChatResponse)(nil),                              // 98: WAWebProtobufsAITee.TeeChatResponse
-	(*TeeClientToolRequest)(nil),                         // 99: WAWebProtobufsAITee.TeeClientToolRequest
-	(*TEEClientToolSpec)(nil),                            // 100: WAWebProtobufsAITee.TEEClientToolSpec
-	(*TEEClientSkill)(nil),                               // 101: WAWebProtobufsAITee.TEEClientSkill
-	(*AISuggestedPromptsRequest)(nil),                    // 102: WAWebProtobufsAITee.AISuggestedPromptsRequest
-	(*AISuggestedPromptsResponse)(nil),                   // 103: WAWebProtobufsAITee.AISuggestedPromptsResponse
-	(*ViolationState)(nil),                               // 104: WAWebProtobufsAITee.ViolationState
-	(*ViolationRecord)(nil),                              // 105: WAWebProtobufsAITee.ViolationRecord
-	(*ViolationSignal)(nil),                              // 106: WAWebProtobufsAITee.ViolationSignal
-	(*ChatParticipationRequest)(nil),                     // 107: WAWebProtobufsAITee.ChatParticipationRequest
-	(*GaiaRequest)(nil),                                  // 108: WAWebProtobufsAITee.GaiaRequest
-	(*GaiaRequestV1)(nil),                                // 109: WAWebProtobufsAITee.GaiaRequestV1
-	(*WAMessage)(nil),                                    // 110: WAWebProtobufsAITee.WAMessage
-	(*WAConversation)(nil),                               // 111: WAWebProtobufsAITee.WAConversation
-	(*GroupParticipationRequest)(nil),                    // 112: WAWebProtobufsAITee.GroupParticipationRequest
-	(*AIPersonaMetadata)(nil),                            // 113: WAWebProtobufsAITee.AIPersonaMetadata
-	(*GroupParticipationInferenceRequest)(nil),           // 114: WAWebProtobufsAITee.GroupParticipationInferenceRequest
-	(*GroupParticipationReactionResponse)(nil),           // 115: WAWebProtobufsAITee.GroupParticipationReactionResponse
-	(*GroupParticipationInferenceResponse)(nil),          // 116: WAWebProtobufsAITee.GroupParticipationInferenceResponse
-	(*AletheiaRequest)(nil),                              // 117: WAWebProtobufsAITee.AletheiaRequest
-	(*AletheiaUserRequest)(nil),                          // 118: WAWebProtobufsAITee.AletheiaUserRequest
-	(*TEERoutingRT2DispatchPayload)(nil),                 // 119: WAWebProtobufsAITee.TEERoutingRT2DispatchPayload
-	(*IdentityToken)(nil),                                // 120: WAWebProtobufsAITee.IdentityToken
-	(*TEEFetchPrekeyBundleRequest)(nil),                  // 121: WAWebProtobufsAITee.TEEFetchPrekeyBundleRequest
-	(*TEEFetchPrekeyBundleResponse)(nil),                 // 122: WAWebProtobufsAITee.TEEFetchPrekeyBundleResponse
-	(*AletheiaResponse_ValidationResult)(nil),            // 123: WAWebProtobufsAITee.AletheiaResponse.ValidationResult
-	(*waAICommon.AIRichResponseUnifiedResponse)(nil),     // 124: WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	(*waE2E.DisappearingMode)(nil),                       // 125: WAWebProtobufsE2E.DisappearingMode
-	(*waAICommon.AIThreadInfo)(nil),                      // 126: WAWebProtobufsAICommon.AIThreadInfo
+	(UserDataDeletionResponse_Status)(0),                 // 13: WAWebProtobufsAITee.UserDataDeletionResponse.Status
+	(UserDataDeletionResponse_Step_Outcome)(0),           // 14: WAWebProtobufsAITee.UserDataDeletionResponse.Step.Outcome
+	(UserDataDeletionResponse_Step_Kind)(0),              // 15: WAWebProtobufsAITee.UserDataDeletionResponse.Step.Kind
+	(MetadataSnapshotResponse_Status)(0),                 // 16: WAWebProtobufsAITee.MetadataSnapshotResponse.Status
+	(UserDataIndexStatusResponse_LabyrinthRead)(0),       // 17: WAWebProtobufsAITee.UserDataIndexStatusResponse.LabyrinthRead
+	(UserDataIndexStatusResponse_Status)(0),              // 18: WAWebProtobufsAITee.UserDataIndexStatusResponse.Status
+	(TEEMessage_TEEMessageType)(0),                       // 19: WAWebProtobufsAITee.TEEMessage.TEEMessageType
+	(CreateATaskAction_Repeat)(0),                        // 20: WAWebProtobufsAITee.CreateATaskAction.Repeat
+	(PSIConversation_PSIConversationType)(0),             // 21: WAWebProtobufsAITee.PSIConversation.PSIConversationType
+	(PSIToolQueryPlan_PSIToolQueryPlanLastNScope)(0),     // 22: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanLastNScope
+	(PSIToolQueryPlan_PSIToolQueryPlanSearchStrategy)(0), // 23: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy
+	(PSIToolQueryPlan_PSIToolQueryPlanScope)(0),          // 24: WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanScope
+	(TEEClientToolResponse_PlanStatus)(0),                // 25: WAWebProtobufsAITee.TEEClientToolResponse.PlanStatus
+	(WAMessageAdditionalInfo_MediaDigestSource)(0),       // 26: WAWebProtobufsAITee.WAMessageAdditionalInfo.MediaDigestSource
+	(GroupParticipationResponse_NotTriggeredReason)(0),   // 27: WAWebProtobufsAITee.GroupParticipationResponse.NotTriggeredReason
+	(GroupParticipationResponse_TriggeredReason)(0),      // 28: WAWebProtobufsAITee.GroupParticipationResponse.TriggeredReason
+	(AletheiaResponse_ValidationResult_ResultCode)(0),    // 29: WAWebProtobufsAITee.AletheiaResponse.ValidationResult.ResultCode
+	(*UserDataAccessProvisioningResponse)(nil),           // 30: WAWebProtobufsAITee.UserDataAccessProvisioningResponse
+	(*AgentStateRootProvisioningResponse)(nil),           // 31: WAWebProtobufsAITee.AgentStateRootProvisioningResponse
+	(*UserDataDeletionResponse)(nil),                     // 32: WAWebProtobufsAITee.UserDataDeletionResponse
+	(*MetadataSnapshotResponse)(nil),                     // 33: WAWebProtobufsAITee.MetadataSnapshotResponse
+	(*UserDataIndexStatusResponse)(nil),                  // 34: WAWebProtobufsAITee.UserDataIndexStatusResponse
+	(*TEEMessage)(nil),                                   // 35: WAWebProtobufsAITee.TEEMessage
+	(*CreateATaskAction)(nil),                            // 36: WAWebProtobufsAITee.CreateATaskAction
+	(*PSIConversation)(nil),                              // 37: WAWebProtobufsAITee.PSIConversation
+	(*PSIToolQueryPlan)(nil),                             // 38: WAWebProtobufsAITee.PSIToolQueryPlan
+	(*TEEClientToolResponse)(nil),                        // 39: WAWebProtobufsAITee.TEEClientToolResponse
+	(*WAMessageAdditionalInfo)(nil),                      // 40: WAWebProtobufsAITee.WAMessageAdditionalInfo
+	(*GroupParticipationResponse)(nil),                   // 41: WAWebProtobufsAITee.GroupParticipationResponse
+	(*AletheiaResponse)(nil),                             // 42: WAWebProtobufsAITee.AletheiaResponse
+	(*TEERequestMetadata)(nil),                           // 43: WAWebProtobufsAITee.TEERequestMetadata
+	(*TEERequestKVStorageKeys)(nil),                      // 44: WAWebProtobufsAITee.TEERequestKVStorageKeys
+	(*TEELabyrinthReadBundle)(nil),                       // 45: WAWebProtobufsAITee.TEELabyrinthReadBundle
+	(*TEELabyrinthContext)(nil),                          // 46: WAWebProtobufsAITee.TEELabyrinthContext
+	(*TEELabyrinthThreadKeys)(nil),                       // 47: WAWebProtobufsAITee.TEELabyrinthThreadKeys
+	(*TEEModelConfig)(nil),                               // 48: WAWebProtobufsAITee.TEEModelConfig
+	(*TEEPrefixCacheContext)(nil),                        // 49: WAWebProtobufsAITee.TEEPrefixCacheContext
+	(*EpochRoot)(nil),                                    // 50: WAWebProtobufsAITee.EpochRoot
+	(*UserDataAccessProvisioningRequest)(nil),            // 51: WAWebProtobufsAITee.UserDataAccessProvisioningRequest
+	(*AgentStateRootProvisioningRequest)(nil),            // 52: WAWebProtobufsAITee.AgentStateRootProvisioningRequest
+	(*UserDataDeletionRequest)(nil),                      // 53: WAWebProtobufsAITee.UserDataDeletionRequest
+	(*MetadataSnapshotRequest)(nil),                      // 54: WAWebProtobufsAITee.MetadataSnapshotRequest
+	(*UserDataIndexStatusRequest)(nil),                   // 55: WAWebProtobufsAITee.UserDataIndexStatusRequest
+	(*TEERequest)(nil),                                   // 56: WAWebProtobufsAITee.TEERequest
+	(*TEEToolCallInfo)(nil),                              // 57: WAWebProtobufsAITee.TEEToolCallInfo
+	(*TEETelemetry)(nil),                                 // 58: WAWebProtobufsAITee.TEETelemetry
+	(*TEEResponseMetadata)(nil),                          // 59: WAWebProtobufsAITee.TEEResponseMetadata
+	(*TEEServerInitiatedSendRequest)(nil),                // 60: WAWebProtobufsAITee.TEEServerInitiatedSendRequest
+	(*TEEServerInitiatedSendResponse)(nil),               // 61: WAWebProtobufsAITee.TEEServerInitiatedSendResponse
+	(*TEEServerInitiatedOutcome)(nil),                    // 62: WAWebProtobufsAITee.TEEServerInitiatedOutcome
+	(*DynamicArtifactDigest)(nil),                        // 63: WAWebProtobufsAITee.DynamicArtifactDigest
+	(*TEEResponse)(nil),                                  // 64: WAWebProtobufsAITee.TEEResponse
+	(*TEEEncryptedMediaInfo)(nil),                        // 65: WAWebProtobufsAITee.TEEEncryptedMediaInfo
+	(*MediaDigestsResponse)(nil),                         // 66: WAWebProtobufsAITee.MediaDigestsResponse
+	(*TEEMediaInfo)(nil),                                 // 67: WAWebProtobufsAITee.TEEMediaInfo
+	(*TEEMessageAddon)(nil),                              // 68: WAWebProtobufsAITee.TEEMessageAddon
+	(*SummaryRequest)(nil),                               // 69: WAWebProtobufsAITee.SummaryRequest
+	(*CheckIntegrityRequest)(nil),                        // 70: WAWebProtobufsAITee.CheckIntegrityRequest
+	(*ActionSuggestionsRequest)(nil),                     // 71: WAWebProtobufsAITee.ActionSuggestionsRequest
+	(*ActionSuggestionsResponse)(nil),                    // 72: WAWebProtobufsAITee.ActionSuggestionsResponse
+	(*ClientAction)(nil),                                 // 73: WAWebProtobufsAITee.ClientAction
+	(*AskMetaAIAction)(nil),                              // 74: WAWebProtobufsAITee.AskMetaAIAction
+	(*CreateAPollAction)(nil),                            // 75: WAWebProtobufsAITee.CreateAPollAction
+	(*SummaryResponse)(nil),                              // 76: WAWebProtobufsAITee.SummaryResponse
+	(*CheckIntegrityResponse)(nil),                       // 77: WAWebProtobufsAITee.CheckIntegrityResponse
+	(*AIConfigOverrides)(nil),                            // 78: WAWebProtobufsAITee.AIConfigOverrides
+	(*AIAgentsChatRequest)(nil),                          // 79: WAWebProtobufsAITee.AIAgentsChatRequest
+	(*ChatMessage)(nil),                                  // 80: WAWebProtobufsAITee.ChatMessage
+	(*PSIToolQueryData)(nil),                             // 81: WAWebProtobufsAITee.PSIToolQueryData
+	(*PSIConversationContext)(nil),                       // 82: WAWebProtobufsAITee.PSIConversationContext
+	(*PSIToolRequest)(nil),                               // 83: WAWebProtobufsAITee.PSIToolRequest
+	(*PSIMetadata)(nil),                                  // 84: WAWebProtobufsAITee.PSIMetadata
+	(*SuggestedPrompt)(nil),                              // 85: WAWebProtobufsAITee.SuggestedPrompt
+	(*AIAgentsChatResponse)(nil),                         // 86: WAWebProtobufsAITee.AIAgentsChatResponse
+	(*WriteWithAIRequest)(nil),                           // 87: WAWebProtobufsAITee.WriteWithAIRequest
+	(*WriteWithAIResponse)(nil),                          // 88: WAWebProtobufsAITee.WriteWithAIResponse
+	(*TestResponse)(nil),                                 // 89: WAWebProtobufsAITee.TestResponse
+	(*TestRequest)(nil),                                  // 90: WAWebProtobufsAITee.TestRequest
+	(*VoiceSessionRequest)(nil),                          // 91: WAWebProtobufsAITee.VoiceSessionRequest
+	(*VoiceSessionResponse)(nil),                         // 92: WAWebProtobufsAITee.VoiceSessionResponse
+	(*TeeLabRequest)(nil),                                // 93: WAWebProtobufsAITee.TeeLabRequest
+	(*AggregationRequest)(nil),                           // 94: WAWebProtobufsAITee.AggregationRequest
+	(*AggregationData)(nil),                              // 95: WAWebProtobufsAITee.AggregationData
+	(*GenericRequest)(nil),                               // 96: WAWebProtobufsAITee.GenericRequest
+	(*TeeLabResponse)(nil),                               // 97: WAWebProtobufsAITee.TeeLabResponse
+	(*GenericResponse)(nil),                              // 98: WAWebProtobufsAITee.GenericResponse
+	(*TeeChatRequest)(nil),                               // 99: WAWebProtobufsAITee.TeeChatRequest
+	(*PersonalizationInfo)(nil),                          // 100: WAWebProtobufsAITee.PersonalizationInfo
+	(*ConversationContext)(nil),                          // 101: WAWebProtobufsAITee.ConversationContext
+	(*TEEChatParticipantInfo)(nil),                       // 102: WAWebProtobufsAITee.TEEChatParticipantInfo
+	(*TEEChatInfo)(nil),                                  // 103: WAWebProtobufsAITee.TEEChatInfo
+	(*TeeChatContext)(nil),                               // 104: WAWebProtobufsAITee.TeeChatContext
+	(*ConfigOverrideValue)(nil),                          // 105: WAWebProtobufsAITee.ConfigOverrideValue
+	(*TeeChatReaction)(nil),                              // 106: WAWebProtobufsAITee.TeeChatReaction
+	(*TeeChatResponse)(nil),                              // 107: WAWebProtobufsAITee.TeeChatResponse
+	(*TeeClientToolRequest)(nil),                         // 108: WAWebProtobufsAITee.TeeClientToolRequest
+	(*TEEClientToolSpec)(nil),                            // 109: WAWebProtobufsAITee.TEEClientToolSpec
+	(*TEEClientSkill)(nil),                               // 110: WAWebProtobufsAITee.TEEClientSkill
+	(*AISuggestedPromptsRequest)(nil),                    // 111: WAWebProtobufsAITee.AISuggestedPromptsRequest
+	(*AISuggestedPromptsResponse)(nil),                   // 112: WAWebProtobufsAITee.AISuggestedPromptsResponse
+	(*ViolationState)(nil),                               // 113: WAWebProtobufsAITee.ViolationState
+	(*ViolationRecord)(nil),                              // 114: WAWebProtobufsAITee.ViolationRecord
+	(*ViolationSignal)(nil),                              // 115: WAWebProtobufsAITee.ViolationSignal
+	(*ChatParticipationRequest)(nil),                     // 116: WAWebProtobufsAITee.ChatParticipationRequest
+	(*GaiaRequest)(nil),                                  // 117: WAWebProtobufsAITee.GaiaRequest
+	(*GaiaRequestV1)(nil),                                // 118: WAWebProtobufsAITee.GaiaRequestV1
+	(*WAMessage)(nil),                                    // 119: WAWebProtobufsAITee.WAMessage
+	(*WAConversation)(nil),                               // 120: WAWebProtobufsAITee.WAConversation
+	(*GroupParticipationRequest)(nil),                    // 121: WAWebProtobufsAITee.GroupParticipationRequest
+	(*AIPersonaMetadata)(nil),                            // 122: WAWebProtobufsAITee.AIPersonaMetadata
+	(*GroupParticipationInferenceRequest)(nil),           // 123: WAWebProtobufsAITee.GroupParticipationInferenceRequest
+	(*GroupParticipationReactionResponse)(nil),           // 124: WAWebProtobufsAITee.GroupParticipationReactionResponse
+	(*GroupParticipationInferenceResponse)(nil),          // 125: WAWebProtobufsAITee.GroupParticipationInferenceResponse
+	(*AletheiaRequest)(nil),                              // 126: WAWebProtobufsAITee.AletheiaRequest
+	(*AletheiaUserRequest)(nil),                          // 127: WAWebProtobufsAITee.AletheiaUserRequest
+	(*TEERoutingRT2DispatchPayload)(nil),                 // 128: WAWebProtobufsAITee.TEERoutingRT2DispatchPayload
+	(*IdentityToken)(nil),                                // 129: WAWebProtobufsAITee.IdentityToken
+	(*TEEFetchPrekeyBundleRequest)(nil),                  // 130: WAWebProtobufsAITee.TEEFetchPrekeyBundleRequest
+	(*TEEFetchPrekeyBundleResponse)(nil),                 // 131: WAWebProtobufsAITee.TEEFetchPrekeyBundleResponse
+	(*UserDataDeletionResponse_Step)(nil),                // 132: WAWebProtobufsAITee.UserDataDeletionResponse.Step
+	(*AletheiaResponse_ValidationResult)(nil),            // 133: WAWebProtobufsAITee.AletheiaResponse.ValidationResult
+	(*waAICommon.AIRichResponseUnifiedResponse)(nil),     // 134: WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	(*waE2E.DisappearingMode)(nil),                       // 135: WAWebProtobufsE2E.DisappearingMode
+	(*waAICommon.AIThreadInfo)(nil),                      // 136: WAWebProtobufsAICommon.AIThreadInfo
 }
 var file_waAITee_WAWebProtobufsAITee_proto_depIdxs = []int32{
 	11,  // 0: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.status:type_name -> WAWebProtobufsAITee.UserDataAccessProvisioningResponse.Status
-	26,  // 1: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.agentStateRootEnrollment:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse
-	12,  // 2: WAWebProtobufsAITee.AgentStateRootProvisioningResponse.status:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse.Status
-	13,  // 3: WAWebProtobufsAITee.MetadataSnapshotResponse.status:type_name -> WAWebProtobufsAITee.MetadataSnapshotResponse.Status
-	14,  // 4: WAWebProtobufsAITee.TEEMessage.type:type_name -> WAWebProtobufsAITee.TEEMessage.TEEMessageType
-	5,   // 5: WAWebProtobufsAITee.TEEMessage.role:type_name -> WAWebProtobufsAITee.ChatRole
-	59,  // 6: WAWebProtobufsAITee.TEEMessage.messageAddOns:type_name -> WAWebProtobufsAITee.TEEMessageAddon
-	56,  // 7: WAWebProtobufsAITee.TEEMessage.mediaInfo:type_name -> WAWebProtobufsAITee.TEEEncryptedMediaInfo
-	58,  // 8: WAWebProtobufsAITee.TEEMessage.teeMediaInfo:type_name -> WAWebProtobufsAITee.TEEMediaInfo
-	48,  // 9: WAWebProtobufsAITee.TEEMessage.toolCallInfo:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
-	15,  // 10: WAWebProtobufsAITee.CreateATaskAction.repeat:type_name -> WAWebProtobufsAITee.CreateATaskAction.Repeat
-	28,  // 11: WAWebProtobufsAITee.PSIConversation.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	16,  // 12: WAWebProtobufsAITee.PSIConversation.conversationType:type_name -> WAWebProtobufsAITee.PSIConversation.PSIConversationType
-	19,  // 13: WAWebProtobufsAITee.PSIToolQueryPlan.queryScope:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanScope
-	18,  // 14: WAWebProtobufsAITee.PSIToolQueryPlan.searchStrategy:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy
-	17,  // 15: WAWebProtobufsAITee.PSIToolQueryPlan.includeLastNScope:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanLastNScope
-	20,  // 16: WAWebProtobufsAITee.TEEClientToolResponse.planStatuses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse.PlanStatus
-	48,  // 17: WAWebProtobufsAITee.WAMessageAdditionalInfo.toolCallInfo:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
-	5,   // 18: WAWebProtobufsAITee.WAMessageAdditionalInfo.role:type_name -> WAWebProtobufsAITee.ChatRole
-	21,  // 19: WAWebProtobufsAITee.WAMessageAdditionalInfo.mediaDigestSource:type_name -> WAWebProtobufsAITee.WAMessageAdditionalInfo.MediaDigestSource
-	23,  // 20: WAWebProtobufsAITee.GroupParticipationResponse.triggeredReason:type_name -> WAWebProtobufsAITee.GroupParticipationResponse.TriggeredReason
-	22,  // 21: WAWebProtobufsAITee.GroupParticipationResponse.notTriggeredReason:type_name -> WAWebProtobufsAITee.GroupParticipationResponse.NotTriggeredReason
-	123, // 22: WAWebProtobufsAITee.AletheiaResponse.results:type_name -> WAWebProtobufsAITee.AletheiaResponse.ValidationResult
-	0,   // 23: WAWebProtobufsAITee.TEERequestMetadata.clientSurface:type_name -> WAWebProtobufsAITee.TEEClientSurface
-	104, // 24: WAWebProtobufsAITee.TEERequestMetadata.violationState:type_name -> WAWebProtobufsAITee.ViolationState
-	10,  // 25: WAWebProtobufsAITee.TEERequestMetadata.ageStatus:type_name -> WAWebProtobufsAITee.AgeStatus
-	37,  // 26: WAWebProtobufsAITee.TEERequestMetadata.kvStorageKeys:type_name -> WAWebProtobufsAITee.TEERequestKVStorageKeys
-	40,  // 27: WAWebProtobufsAITee.TEELabyrinthReadBundle.threadKeys:type_name -> WAWebProtobufsAITee.TEELabyrinthThreadKeys
-	43,  // 28: WAWebProtobufsAITee.TEELabyrinthReadBundle.epochs:type_name -> WAWebProtobufsAITee.EpochRoot
-	38,  // 29: WAWebProtobufsAITee.TEELabyrinthContext.labyrinthReadBundle:type_name -> WAWebProtobufsAITee.TEELabyrinthReadBundle
-	38,  // 30: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.labyrinthReadBundle:type_name -> WAWebProtobufsAITee.TEELabyrinthReadBundle
-	120, // 31: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
-	45,  // 32: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.agentStateRootEnrollment:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningRequest
-	120, // 33: WAWebProtobufsAITee.AgentStateRootProvisioningRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
-	60,  // 34: WAWebProtobufsAITee.TEERequest.summaryRequest:type_name -> WAWebProtobufsAITee.SummaryRequest
-	70,  // 35: WAWebProtobufsAITee.TEERequest.chatRequest:type_name -> WAWebProtobufsAITee.AIAgentsChatRequest
-	78,  // 36: WAWebProtobufsAITee.TEERequest.wwaiRequest:type_name -> WAWebProtobufsAITee.WriteWithAIRequest
-	81,  // 37: WAWebProtobufsAITee.TEERequest.testRequest:type_name -> WAWebProtobufsAITee.TestRequest
-	82,  // 38: WAWebProtobufsAITee.TEERequest.voiceSessionRequest:type_name -> WAWebProtobufsAITee.VoiceSessionRequest
-	62,  // 39: WAWebProtobufsAITee.TEERequest.actionSuggestionsRequest:type_name -> WAWebProtobufsAITee.ActionSuggestionsRequest
-	61,  // 40: WAWebProtobufsAITee.TEERequest.checkIntegrityRequest:type_name -> WAWebProtobufsAITee.CheckIntegrityRequest
-	84,  // 41: WAWebProtobufsAITee.TEERequest.teeLabRequest:type_name -> WAWebProtobufsAITee.TeeLabRequest
-	90,  // 42: WAWebProtobufsAITee.TEERequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
-	102, // 43: WAWebProtobufsAITee.TEERequest.suggestedPromptsRequest:type_name -> WAWebProtobufsAITee.AISuggestedPromptsRequest
-	112, // 44: WAWebProtobufsAITee.TEERequest.groupParticipationRequest:type_name -> WAWebProtobufsAITee.GroupParticipationRequest
-	114, // 45: WAWebProtobufsAITee.TEERequest.groupParticipationInferenceRequest:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceRequest
-	117, // 46: WAWebProtobufsAITee.TEERequest.aletheiaRequest:type_name -> WAWebProtobufsAITee.AletheiaRequest
-	107, // 47: WAWebProtobufsAITee.TEERequest.chatParticipationRequest:type_name -> WAWebProtobufsAITee.ChatParticipationRequest
-	60,  // 48: WAWebProtobufsAITee.TEERequest.attributionSummaryRequest:type_name -> WAWebProtobufsAITee.SummaryRequest
-	108, // 49: WAWebProtobufsAITee.TEERequest.gaiaRequest:type_name -> WAWebProtobufsAITee.GaiaRequest
-	44,  // 50: WAWebProtobufsAITee.TEERequest.userDataAccessProvisioningRequest:type_name -> WAWebProtobufsAITee.UserDataAccessProvisioningRequest
-	46,  // 51: WAWebProtobufsAITee.TEERequest.metadataSnapshotRequest:type_name -> WAWebProtobufsAITee.MetadataSnapshotRequest
-	36,  // 52: WAWebProtobufsAITee.TEERequest.commonMetadata:type_name -> WAWebProtobufsAITee.TEERequestMetadata
-	48,  // 53: WAWebProtobufsAITee.TEETelemetry.toolCalls:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
-	41,  // 54: WAWebProtobufsAITee.TEEResponseMetadata.teeModelConfig:type_name -> WAWebProtobufsAITee.TEEModelConfig
-	4,   // 55: WAWebProtobufsAITee.TEEResponseMetadata.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	54,  // 56: WAWebProtobufsAITee.TEEResponseMetadata.dynamicArtifactDigests:type_name -> WAWebProtobufsAITee.DynamicArtifactDigest
-	106, // 57: WAWebProtobufsAITee.TEEResponseMetadata.violationSignal:type_name -> WAWebProtobufsAITee.ViolationSignal
-	49,  // 58: WAWebProtobufsAITee.TEEResponseMetadata.telemetry:type_name -> WAWebProtobufsAITee.TEETelemetry
-	1,   // 59: WAWebProtobufsAITee.TEEResponseMetadata.admissionRefusalReason:type_name -> WAWebProtobufsAITee.TEEAdmissionRefusalReason
-	12,  // 60: WAWebProtobufsAITee.TEEResponseMetadata.agentStateRootStatus:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse.Status
-	55,  // 61: WAWebProtobufsAITee.TEEServerInitiatedSendRequest.responses:type_name -> WAWebProtobufsAITee.TEEResponse
-	53,  // 62: WAWebProtobufsAITee.TEEServerInitiatedSendResponse.outcomes:type_name -> WAWebProtobufsAITee.TEEServerInitiatedOutcome
-	2,   // 63: WAWebProtobufsAITee.TEEServerInitiatedOutcome.outcome:type_name -> WAWebProtobufsAITee.TEESendOutcome
-	3,   // 64: WAWebProtobufsAITee.TEEServerInitiatedOutcome.reason:type_name -> WAWebProtobufsAITee.TEESendReason
-	67,  // 65: WAWebProtobufsAITee.TEEResponse.summaryResponse:type_name -> WAWebProtobufsAITee.SummaryResponse
-	77,  // 66: WAWebProtobufsAITee.TEEResponse.chatResponse:type_name -> WAWebProtobufsAITee.AIAgentsChatResponse
-	79,  // 67: WAWebProtobufsAITee.TEEResponse.wwaiResponse:type_name -> WAWebProtobufsAITee.WriteWithAIResponse
-	80,  // 68: WAWebProtobufsAITee.TEEResponse.testResponse:type_name -> WAWebProtobufsAITee.TestResponse
-	83,  // 69: WAWebProtobufsAITee.TEEResponse.voiceSessionResponse:type_name -> WAWebProtobufsAITee.VoiceSessionResponse
-	63,  // 70: WAWebProtobufsAITee.TEEResponse.actionSuggestionsResponse:type_name -> WAWebProtobufsAITee.ActionSuggestionsResponse
-	68,  // 71: WAWebProtobufsAITee.TEEResponse.checkIntegrityResponse:type_name -> WAWebProtobufsAITee.CheckIntegrityResponse
-	88,  // 72: WAWebProtobufsAITee.TEEResponse.teeLabResponse:type_name -> WAWebProtobufsAITee.TeeLabResponse
-	98,  // 73: WAWebProtobufsAITee.TEEResponse.teeChatResponse:type_name -> WAWebProtobufsAITee.TeeChatResponse
-	103, // 74: WAWebProtobufsAITee.TEEResponse.suggestedPromptsResponse:type_name -> WAWebProtobufsAITee.AISuggestedPromptsResponse
-	34,  // 75: WAWebProtobufsAITee.TEEResponse.groupParticipationResponse:type_name -> WAWebProtobufsAITee.GroupParticipationResponse
-	116, // 76: WAWebProtobufsAITee.TEEResponse.groupParticipationInferenceResponse:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceResponse
-	35,  // 77: WAWebProtobufsAITee.TEEResponse.aletheiaResponse:type_name -> WAWebProtobufsAITee.AletheiaResponse
-	25,  // 78: WAWebProtobufsAITee.TEEResponse.userDataAccessProvisioningResponse:type_name -> WAWebProtobufsAITee.UserDataAccessProvisioningResponse
-	27,  // 79: WAWebProtobufsAITee.TEEResponse.metadataSnapshotResponse:type_name -> WAWebProtobufsAITee.MetadataSnapshotResponse
-	50,  // 80: WAWebProtobufsAITee.TEEResponse.commonMetadata:type_name -> WAWebProtobufsAITee.TEEResponseMetadata
-	57,  // 81: WAWebProtobufsAITee.TEEResponse.mediaDigestsResponse:type_name -> WAWebProtobufsAITee.MediaDigestsResponse
-	14,  // 82: WAWebProtobufsAITee.TEEEncryptedMediaInfo.type:type_name -> WAWebProtobufsAITee.TEEMessage.TEEMessageType
-	28,  // 83: WAWebProtobufsAITee.MediaDigestsResponse.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	97,  // 84: WAWebProtobufsAITee.TEEMessageAddon.reaction:type_name -> WAWebProtobufsAITee.TeeChatReaction
-	28,  // 85: WAWebProtobufsAITee.SummaryRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	92,  // 86: WAWebProtobufsAITee.SummaryRequest.conversations:type_name -> WAWebProtobufsAITee.ConversationContext
-	28,  // 87: WAWebProtobufsAITee.CheckIntegrityRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	28,  // 88: WAWebProtobufsAITee.ActionSuggestionsRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	64,  // 89: WAWebProtobufsAITee.ActionSuggestionsRequest.actionsShown:type_name -> WAWebProtobufsAITee.ClientAction
-	4,   // 90: WAWebProtobufsAITee.ActionSuggestionsResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	64,  // 91: WAWebProtobufsAITee.ActionSuggestionsResponse.actions:type_name -> WAWebProtobufsAITee.ClientAction
-	65,  // 92: WAWebProtobufsAITee.ClientAction.askMetaAiAction:type_name -> WAWebProtobufsAITee.AskMetaAIAction
-	29,  // 93: WAWebProtobufsAITee.ClientAction.createATaskAction:type_name -> WAWebProtobufsAITee.CreateATaskAction
-	66,  // 94: WAWebProtobufsAITee.ClientAction.createAPollAction:type_name -> WAWebProtobufsAITee.CreateAPollAction
-	4,   // 95: WAWebProtobufsAITee.SummaryResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	124, // 96: WAWebProtobufsAITee.SummaryResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	4,   // 97: WAWebProtobufsAITee.CheckIntegrityResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	73,  // 98: WAWebProtobufsAITee.AIAgentsChatRequest.conversationContext:type_name -> WAWebProtobufsAITee.PSIConversationContext
-	72,  // 99: WAWebProtobufsAITee.AIAgentsChatRequest.toolResponse:type_name -> WAWebProtobufsAITee.PSIToolQueryData
-	6,   // 100: WAWebProtobufsAITee.AIAgentsChatRequest.previousTurnDestination:type_name -> WAWebProtobufsAITee.AIAgentsChatDestination
-	69,  // 101: WAWebProtobufsAITee.AIAgentsChatRequest.configOverrides:type_name -> WAWebProtobufsAITee.AIConfigOverrides
-	5,   // 102: WAWebProtobufsAITee.ChatMessage.role:type_name -> WAWebProtobufsAITee.ChatRole
-	30,  // 103: WAWebProtobufsAITee.PSIToolQueryData.conversations:type_name -> WAWebProtobufsAITee.PSIConversation
-	71,  // 104: WAWebProtobufsAITee.PSIConversationContext.messages:type_name -> WAWebProtobufsAITee.ChatMessage
-	31,  // 105: WAWebProtobufsAITee.PSIToolRequest.queryPlan:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan
-	74,  // 106: WAWebProtobufsAITee.PSIMetadata.toolRequest:type_name -> WAWebProtobufsAITee.PSIToolRequest
-	6,   // 107: WAWebProtobufsAITee.PSIMetadata.nextTurnDestination:type_name -> WAWebProtobufsAITee.AIAgentsChatDestination
-	76,  // 108: WAWebProtobufsAITee.PSIMetadata.suggestedPrompts:type_name -> WAWebProtobufsAITee.SuggestedPrompt
-	7,   // 109: WAWebProtobufsAITee.SuggestedPrompt.category:type_name -> WAWebProtobufsAITee.SuggestedPromptAction
-	75,  // 110: WAWebProtobufsAITee.AIAgentsChatResponse.psiMetadata:type_name -> WAWebProtobufsAITee.PSIMetadata
-	4,   // 111: WAWebProtobufsAITee.AIAgentsChatResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	124, // 112: WAWebProtobufsAITee.AIAgentsChatResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	28,  // 113: WAWebProtobufsAITee.WriteWithAIRequest.quotedMessage:type_name -> WAWebProtobufsAITee.TEEMessage
-	92,  // 114: WAWebProtobufsAITee.WriteWithAIRequest.conversationContext:type_name -> WAWebProtobufsAITee.ConversationContext
-	4,   // 115: WAWebProtobufsAITee.WriteWithAIResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	4,   // 116: WAWebProtobufsAITee.TestResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	87,  // 117: WAWebProtobufsAITee.TeeLabRequest.genericRequest:type_name -> WAWebProtobufsAITee.GenericRequest
-	85,  // 118: WAWebProtobufsAITee.TeeLabRequest.aggregationRequest:type_name -> WAWebProtobufsAITee.AggregationRequest
-	86,  // 119: WAWebProtobufsAITee.AggregationRequest.aggregationData:type_name -> WAWebProtobufsAITee.AggregationData
-	89,  // 120: WAWebProtobufsAITee.TeeLabResponse.genericResponse:type_name -> WAWebProtobufsAITee.GenericResponse
-	28,  // 121: WAWebProtobufsAITee.TeeChatRequest.message:type_name -> WAWebProtobufsAITee.TEEMessage
-	92,  // 122: WAWebProtobufsAITee.TeeChatRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
-	95,  // 123: WAWebProtobufsAITee.TeeChatRequest.additionalContext:type_name -> WAWebProtobufsAITee.TeeChatContext
-	113, // 124: WAWebProtobufsAITee.TeeChatRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
-	100, // 125: WAWebProtobufsAITee.TeeChatRequest.clientToolSpecs:type_name -> WAWebProtobufsAITee.TEEClientToolSpec
-	101, // 126: WAWebProtobufsAITee.TeeChatRequest.clientSkills:type_name -> WAWebProtobufsAITee.TEEClientSkill
-	32,  // 127: WAWebProtobufsAITee.TeeChatRequest.clientToolResponses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse
-	91,  // 128: WAWebProtobufsAITee.TeeChatRequest.personalizationInfo:type_name -> WAWebProtobufsAITee.PersonalizationInfo
-	42,  // 129: WAWebProtobufsAITee.TeeChatRequest.prefixCacheContext:type_name -> WAWebProtobufsAITee.TEEPrefixCacheContext
-	8,   // 130: WAWebProtobufsAITee.ConversationContext.type:type_name -> WAWebProtobufsAITee.ConversationType
-	28,  // 131: WAWebProtobufsAITee.ConversationContext.messages:type_name -> WAWebProtobufsAITee.TEEMessage
-	94,  // 132: WAWebProtobufsAITee.ConversationContext.chatInfo:type_name -> WAWebProtobufsAITee.TEEChatInfo
-	93,  // 133: WAWebProtobufsAITee.TEEChatInfo.participants:type_name -> WAWebProtobufsAITee.TEEChatParticipantInfo
-	92,  // 134: WAWebProtobufsAITee.TeeChatContext.conversationContext:type_name -> WAWebProtobufsAITee.ConversationContext
-	124, // 135: WAWebProtobufsAITee.TeeChatResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	99,  // 136: WAWebProtobufsAITee.TeeChatResponse.clientToolRequest:type_name -> WAWebProtobufsAITee.TeeClientToolRequest
-	99,  // 137: WAWebProtobufsAITee.TeeChatResponse.clientToolRequests:type_name -> WAWebProtobufsAITee.TeeClientToolRequest
-	97,  // 138: WAWebProtobufsAITee.TeeChatResponse.reaction:type_name -> WAWebProtobufsAITee.TeeChatReaction
-	59,  // 139: WAWebProtobufsAITee.TeeChatResponse.messageAddOns:type_name -> WAWebProtobufsAITee.TEEMessageAddon
-	48,  // 140: WAWebProtobufsAITee.TeeChatResponse.toolCalls:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
-	101, // 141: WAWebProtobufsAITee.TeeChatResponse.skillUpdates:type_name -> WAWebProtobufsAITee.TEEClientSkill
-	74,  // 142: WAWebProtobufsAITee.TeeClientToolRequest.psiRequest:type_name -> WAWebProtobufsAITee.PSIToolRequest
-	92,  // 143: WAWebProtobufsAITee.AISuggestedPromptsRequest.conversations:type_name -> WAWebProtobufsAITee.ConversationContext
-	92,  // 144: WAWebProtobufsAITee.AISuggestedPromptsRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
-	95,  // 145: WAWebProtobufsAITee.AISuggestedPromptsRequest.additionalContext:type_name -> WAWebProtobufsAITee.TeeChatContext
-	76,  // 146: WAWebProtobufsAITee.AISuggestedPromptsResponse.suggestedPrompts:type_name -> WAWebProtobufsAITee.SuggestedPrompt
-	124, // 147: WAWebProtobufsAITee.AISuggestedPromptsResponse.additionalResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	105, // 148: WAWebProtobufsAITee.ViolationState.violations:type_name -> WAWebProtobufsAITee.ViolationRecord
-	9,   // 149: WAWebProtobufsAITee.ViolationRecord.status:type_name -> WAWebProtobufsAITee.ViolationStatus
-	9,   // 150: WAWebProtobufsAITee.ViolationSignal.status:type_name -> WAWebProtobufsAITee.ViolationStatus
-	90,  // 151: WAWebProtobufsAITee.ChatParticipationRequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
-	113, // 152: WAWebProtobufsAITee.ChatParticipationRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
-	125, // 153: WAWebProtobufsAITee.ChatParticipationRequest.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
-	126, // 154: WAWebProtobufsAITee.ChatParticipationRequest.aiThreadInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo
-	39,  // 155: WAWebProtobufsAITee.ChatParticipationRequest.labyrinthContext:type_name -> WAWebProtobufsAITee.TEELabyrinthContext
-	107, // 156: WAWebProtobufsAITee.GaiaRequest.chatParticipationRequest:type_name -> WAWebProtobufsAITee.ChatParticipationRequest
-	109, // 157: WAWebProtobufsAITee.GaiaRequest.gaiaRequestV1:type_name -> WAWebProtobufsAITee.GaiaRequestV1
-	110, // 158: WAWebProtobufsAITee.GaiaRequestV1.messages:type_name -> WAWebProtobufsAITee.WAMessage
-	111, // 159: WAWebProtobufsAITee.GaiaRequestV1.conversation:type_name -> WAWebProtobufsAITee.WAConversation
-	111, // 160: WAWebProtobufsAITee.GaiaRequestV1.additionalConversations:type_name -> WAWebProtobufsAITee.WAConversation
-	113, // 161: WAWebProtobufsAITee.GaiaRequestV1.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
-	100, // 162: WAWebProtobufsAITee.GaiaRequestV1.clientToolSpecs:type_name -> WAWebProtobufsAITee.TEEClientToolSpec
-	101, // 163: WAWebProtobufsAITee.GaiaRequestV1.clientSkills:type_name -> WAWebProtobufsAITee.TEEClientSkill
-	32,  // 164: WAWebProtobufsAITee.GaiaRequestV1.clientToolResponses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse
-	91,  // 165: WAWebProtobufsAITee.GaiaRequestV1.personalizationInfo:type_name -> WAWebProtobufsAITee.PersonalizationInfo
-	39,  // 166: WAWebProtobufsAITee.GaiaRequestV1.labyrinthContext:type_name -> WAWebProtobufsAITee.TEELabyrinthContext
-	33,  // 167: WAWebProtobufsAITee.WAMessage.additionalInfo:type_name -> WAWebProtobufsAITee.WAMessageAdditionalInfo
-	8,   // 168: WAWebProtobufsAITee.WAConversation.type:type_name -> WAWebProtobufsAITee.ConversationType
-	94,  // 169: WAWebProtobufsAITee.WAConversation.chatInfo:type_name -> WAWebProtobufsAITee.TEEChatInfo
-	110, // 170: WAWebProtobufsAITee.WAConversation.messages:type_name -> WAWebProtobufsAITee.WAMessage
-	114, // 171: WAWebProtobufsAITee.GroupParticipationRequest.inferenceRequest:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceRequest
-	125, // 172: WAWebProtobufsAITee.GroupParticipationRequest.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
-	28,  // 173: WAWebProtobufsAITee.GroupParticipationInferenceRequest.message:type_name -> WAWebProtobufsAITee.TEEMessage
-	92,  // 174: WAWebProtobufsAITee.GroupParticipationInferenceRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
-	113, // 175: WAWebProtobufsAITee.GroupParticipationInferenceRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
-	90,  // 176: WAWebProtobufsAITee.GroupParticipationInferenceRequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
-	124, // 177: WAWebProtobufsAITee.GroupParticipationInferenceResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
-	34,  // 178: WAWebProtobufsAITee.GroupParticipationInferenceResponse.groupParticipationResponse:type_name -> WAWebProtobufsAITee.GroupParticipationResponse
-	115, // 179: WAWebProtobufsAITee.GroupParticipationInferenceResponse.reaction:type_name -> WAWebProtobufsAITee.GroupParticipationReactionResponse
-	98,  // 180: WAWebProtobufsAITee.GroupParticipationInferenceResponse.teeChatResponse:type_name -> WAWebProtobufsAITee.TeeChatResponse
-	118, // 181: WAWebProtobufsAITee.AletheiaRequest.userRequests:type_name -> WAWebProtobufsAITee.AletheiaUserRequest
-	120, // 182: WAWebProtobufsAITee.TEEFetchPrekeyBundleRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
-	4,   // 183: WAWebProtobufsAITee.TEEFetchPrekeyBundleResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
-	24,  // 184: WAWebProtobufsAITee.AletheiaResponse.ValidationResult.resultCode:type_name -> WAWebProtobufsAITee.AletheiaResponse.ValidationResult.ResultCode
-	185, // [185:185] is the sub-list for method output_type
-	185, // [185:185] is the sub-list for method input_type
-	185, // [185:185] is the sub-list for extension type_name
-	185, // [185:185] is the sub-list for extension extendee
-	0,   // [0:185] is the sub-list for field type_name
+	31,  // 1: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.agentStateRootEnrollment:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse
+	34,  // 2: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.indexStatus:type_name -> WAWebProtobufsAITee.UserDataIndexStatusResponse
+	32,  // 3: WAWebProtobufsAITee.UserDataAccessProvisioningResponse.deletion:type_name -> WAWebProtobufsAITee.UserDataDeletionResponse
+	12,  // 4: WAWebProtobufsAITee.AgentStateRootProvisioningResponse.status:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse.Status
+	13,  // 5: WAWebProtobufsAITee.UserDataDeletionResponse.status:type_name -> WAWebProtobufsAITee.UserDataDeletionResponse.Status
+	132, // 6: WAWebProtobufsAITee.UserDataDeletionResponse.steps:type_name -> WAWebProtobufsAITee.UserDataDeletionResponse.Step
+	16,  // 7: WAWebProtobufsAITee.MetadataSnapshotResponse.status:type_name -> WAWebProtobufsAITee.MetadataSnapshotResponse.Status
+	18,  // 8: WAWebProtobufsAITee.UserDataIndexStatusResponse.status:type_name -> WAWebProtobufsAITee.UserDataIndexStatusResponse.Status
+	17,  // 9: WAWebProtobufsAITee.UserDataIndexStatusResponse.labyrinthRead:type_name -> WAWebProtobufsAITee.UserDataIndexStatusResponse.LabyrinthRead
+	19,  // 10: WAWebProtobufsAITee.TEEMessage.type:type_name -> WAWebProtobufsAITee.TEEMessage.TEEMessageType
+	5,   // 11: WAWebProtobufsAITee.TEEMessage.role:type_name -> WAWebProtobufsAITee.ChatRole
+	68,  // 12: WAWebProtobufsAITee.TEEMessage.messageAddOns:type_name -> WAWebProtobufsAITee.TEEMessageAddon
+	65,  // 13: WAWebProtobufsAITee.TEEMessage.mediaInfo:type_name -> WAWebProtobufsAITee.TEEEncryptedMediaInfo
+	67,  // 14: WAWebProtobufsAITee.TEEMessage.teeMediaInfo:type_name -> WAWebProtobufsAITee.TEEMediaInfo
+	57,  // 15: WAWebProtobufsAITee.TEEMessage.toolCallInfo:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
+	20,  // 16: WAWebProtobufsAITee.CreateATaskAction.repeat:type_name -> WAWebProtobufsAITee.CreateATaskAction.Repeat
+	35,  // 17: WAWebProtobufsAITee.PSIConversation.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	21,  // 18: WAWebProtobufsAITee.PSIConversation.conversationType:type_name -> WAWebProtobufsAITee.PSIConversation.PSIConversationType
+	24,  // 19: WAWebProtobufsAITee.PSIToolQueryPlan.queryScope:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanScope
+	23,  // 20: WAWebProtobufsAITee.PSIToolQueryPlan.searchStrategy:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy
+	22,  // 21: WAWebProtobufsAITee.PSIToolQueryPlan.includeLastNScope:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan.PSIToolQueryPlanLastNScope
+	25,  // 22: WAWebProtobufsAITee.TEEClientToolResponse.planStatuses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse.PlanStatus
+	57,  // 23: WAWebProtobufsAITee.WAMessageAdditionalInfo.toolCallInfo:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
+	5,   // 24: WAWebProtobufsAITee.WAMessageAdditionalInfo.role:type_name -> WAWebProtobufsAITee.ChatRole
+	26,  // 25: WAWebProtobufsAITee.WAMessageAdditionalInfo.mediaDigestSource:type_name -> WAWebProtobufsAITee.WAMessageAdditionalInfo.MediaDigestSource
+	28,  // 26: WAWebProtobufsAITee.GroupParticipationResponse.triggeredReason:type_name -> WAWebProtobufsAITee.GroupParticipationResponse.TriggeredReason
+	27,  // 27: WAWebProtobufsAITee.GroupParticipationResponse.notTriggeredReason:type_name -> WAWebProtobufsAITee.GroupParticipationResponse.NotTriggeredReason
+	133, // 28: WAWebProtobufsAITee.AletheiaResponse.results:type_name -> WAWebProtobufsAITee.AletheiaResponse.ValidationResult
+	0,   // 29: WAWebProtobufsAITee.TEERequestMetadata.clientSurface:type_name -> WAWebProtobufsAITee.TEEClientSurface
+	113, // 30: WAWebProtobufsAITee.TEERequestMetadata.violationState:type_name -> WAWebProtobufsAITee.ViolationState
+	10,  // 31: WAWebProtobufsAITee.TEERequestMetadata.ageStatus:type_name -> WAWebProtobufsAITee.AgeStatus
+	44,  // 32: WAWebProtobufsAITee.TEERequestMetadata.kvStorageKeys:type_name -> WAWebProtobufsAITee.TEERequestKVStorageKeys
+	47,  // 33: WAWebProtobufsAITee.TEELabyrinthReadBundle.threadKeys:type_name -> WAWebProtobufsAITee.TEELabyrinthThreadKeys
+	50,  // 34: WAWebProtobufsAITee.TEELabyrinthReadBundle.epochs:type_name -> WAWebProtobufsAITee.EpochRoot
+	45,  // 35: WAWebProtobufsAITee.TEELabyrinthContext.labyrinthReadBundle:type_name -> WAWebProtobufsAITee.TEELabyrinthReadBundle
+	45,  // 36: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.labyrinthReadBundle:type_name -> WAWebProtobufsAITee.TEELabyrinthReadBundle
+	129, // 37: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
+	52,  // 38: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.agentStateRootEnrollment:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningRequest
+	55,  // 39: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.indexStatus:type_name -> WAWebProtobufsAITee.UserDataIndexStatusRequest
+	53,  // 40: WAWebProtobufsAITee.UserDataAccessProvisioningRequest.deletion:type_name -> WAWebProtobufsAITee.UserDataDeletionRequest
+	129, // 41: WAWebProtobufsAITee.AgentStateRootProvisioningRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
+	69,  // 42: WAWebProtobufsAITee.TEERequest.summaryRequest:type_name -> WAWebProtobufsAITee.SummaryRequest
+	79,  // 43: WAWebProtobufsAITee.TEERequest.chatRequest:type_name -> WAWebProtobufsAITee.AIAgentsChatRequest
+	87,  // 44: WAWebProtobufsAITee.TEERequest.wwaiRequest:type_name -> WAWebProtobufsAITee.WriteWithAIRequest
+	90,  // 45: WAWebProtobufsAITee.TEERequest.testRequest:type_name -> WAWebProtobufsAITee.TestRequest
+	91,  // 46: WAWebProtobufsAITee.TEERequest.voiceSessionRequest:type_name -> WAWebProtobufsAITee.VoiceSessionRequest
+	71,  // 47: WAWebProtobufsAITee.TEERequest.actionSuggestionsRequest:type_name -> WAWebProtobufsAITee.ActionSuggestionsRequest
+	70,  // 48: WAWebProtobufsAITee.TEERequest.checkIntegrityRequest:type_name -> WAWebProtobufsAITee.CheckIntegrityRequest
+	93,  // 49: WAWebProtobufsAITee.TEERequest.teeLabRequest:type_name -> WAWebProtobufsAITee.TeeLabRequest
+	99,  // 50: WAWebProtobufsAITee.TEERequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
+	111, // 51: WAWebProtobufsAITee.TEERequest.suggestedPromptsRequest:type_name -> WAWebProtobufsAITee.AISuggestedPromptsRequest
+	121, // 52: WAWebProtobufsAITee.TEERequest.groupParticipationRequest:type_name -> WAWebProtobufsAITee.GroupParticipationRequest
+	123, // 53: WAWebProtobufsAITee.TEERequest.groupParticipationInferenceRequest:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceRequest
+	126, // 54: WAWebProtobufsAITee.TEERequest.aletheiaRequest:type_name -> WAWebProtobufsAITee.AletheiaRequest
+	116, // 55: WAWebProtobufsAITee.TEERequest.chatParticipationRequest:type_name -> WAWebProtobufsAITee.ChatParticipationRequest
+	69,  // 56: WAWebProtobufsAITee.TEERequest.attributionSummaryRequest:type_name -> WAWebProtobufsAITee.SummaryRequest
+	117, // 57: WAWebProtobufsAITee.TEERequest.gaiaRequest:type_name -> WAWebProtobufsAITee.GaiaRequest
+	51,  // 58: WAWebProtobufsAITee.TEERequest.userDataAccessProvisioningRequest:type_name -> WAWebProtobufsAITee.UserDataAccessProvisioningRequest
+	54,  // 59: WAWebProtobufsAITee.TEERequest.metadataSnapshotRequest:type_name -> WAWebProtobufsAITee.MetadataSnapshotRequest
+	43,  // 60: WAWebProtobufsAITee.TEERequest.commonMetadata:type_name -> WAWebProtobufsAITee.TEERequestMetadata
+	57,  // 61: WAWebProtobufsAITee.TEETelemetry.toolCalls:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
+	48,  // 62: WAWebProtobufsAITee.TEEResponseMetadata.teeModelConfig:type_name -> WAWebProtobufsAITee.TEEModelConfig
+	4,   // 63: WAWebProtobufsAITee.TEEResponseMetadata.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	63,  // 64: WAWebProtobufsAITee.TEEResponseMetadata.dynamicArtifactDigests:type_name -> WAWebProtobufsAITee.DynamicArtifactDigest
+	115, // 65: WAWebProtobufsAITee.TEEResponseMetadata.violationSignal:type_name -> WAWebProtobufsAITee.ViolationSignal
+	58,  // 66: WAWebProtobufsAITee.TEEResponseMetadata.telemetry:type_name -> WAWebProtobufsAITee.TEETelemetry
+	1,   // 67: WAWebProtobufsAITee.TEEResponseMetadata.admissionRefusalReason:type_name -> WAWebProtobufsAITee.TEEAdmissionRefusalReason
+	12,  // 68: WAWebProtobufsAITee.TEEResponseMetadata.agentStateRootStatus:type_name -> WAWebProtobufsAITee.AgentStateRootProvisioningResponse.Status
+	64,  // 69: WAWebProtobufsAITee.TEEServerInitiatedSendRequest.responses:type_name -> WAWebProtobufsAITee.TEEResponse
+	62,  // 70: WAWebProtobufsAITee.TEEServerInitiatedSendResponse.outcomes:type_name -> WAWebProtobufsAITee.TEEServerInitiatedOutcome
+	2,   // 71: WAWebProtobufsAITee.TEEServerInitiatedOutcome.outcome:type_name -> WAWebProtobufsAITee.TEESendOutcome
+	3,   // 72: WAWebProtobufsAITee.TEEServerInitiatedOutcome.reason:type_name -> WAWebProtobufsAITee.TEESendReason
+	76,  // 73: WAWebProtobufsAITee.TEEResponse.summaryResponse:type_name -> WAWebProtobufsAITee.SummaryResponse
+	86,  // 74: WAWebProtobufsAITee.TEEResponse.chatResponse:type_name -> WAWebProtobufsAITee.AIAgentsChatResponse
+	88,  // 75: WAWebProtobufsAITee.TEEResponse.wwaiResponse:type_name -> WAWebProtobufsAITee.WriteWithAIResponse
+	89,  // 76: WAWebProtobufsAITee.TEEResponse.testResponse:type_name -> WAWebProtobufsAITee.TestResponse
+	92,  // 77: WAWebProtobufsAITee.TEEResponse.voiceSessionResponse:type_name -> WAWebProtobufsAITee.VoiceSessionResponse
+	72,  // 78: WAWebProtobufsAITee.TEEResponse.actionSuggestionsResponse:type_name -> WAWebProtobufsAITee.ActionSuggestionsResponse
+	77,  // 79: WAWebProtobufsAITee.TEEResponse.checkIntegrityResponse:type_name -> WAWebProtobufsAITee.CheckIntegrityResponse
+	97,  // 80: WAWebProtobufsAITee.TEEResponse.teeLabResponse:type_name -> WAWebProtobufsAITee.TeeLabResponse
+	107, // 81: WAWebProtobufsAITee.TEEResponse.teeChatResponse:type_name -> WAWebProtobufsAITee.TeeChatResponse
+	112, // 82: WAWebProtobufsAITee.TEEResponse.suggestedPromptsResponse:type_name -> WAWebProtobufsAITee.AISuggestedPromptsResponse
+	41,  // 83: WAWebProtobufsAITee.TEEResponse.groupParticipationResponse:type_name -> WAWebProtobufsAITee.GroupParticipationResponse
+	125, // 84: WAWebProtobufsAITee.TEEResponse.groupParticipationInferenceResponse:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceResponse
+	42,  // 85: WAWebProtobufsAITee.TEEResponse.aletheiaResponse:type_name -> WAWebProtobufsAITee.AletheiaResponse
+	30,  // 86: WAWebProtobufsAITee.TEEResponse.userDataAccessProvisioningResponse:type_name -> WAWebProtobufsAITee.UserDataAccessProvisioningResponse
+	33,  // 87: WAWebProtobufsAITee.TEEResponse.metadataSnapshotResponse:type_name -> WAWebProtobufsAITee.MetadataSnapshotResponse
+	59,  // 88: WAWebProtobufsAITee.TEEResponse.commonMetadata:type_name -> WAWebProtobufsAITee.TEEResponseMetadata
+	66,  // 89: WAWebProtobufsAITee.TEEResponse.mediaDigestsResponse:type_name -> WAWebProtobufsAITee.MediaDigestsResponse
+	19,  // 90: WAWebProtobufsAITee.TEEEncryptedMediaInfo.type:type_name -> WAWebProtobufsAITee.TEEMessage.TEEMessageType
+	35,  // 91: WAWebProtobufsAITee.MediaDigestsResponse.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	106, // 92: WAWebProtobufsAITee.TEEMessageAddon.reaction:type_name -> WAWebProtobufsAITee.TeeChatReaction
+	35,  // 93: WAWebProtobufsAITee.SummaryRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	101, // 94: WAWebProtobufsAITee.SummaryRequest.conversations:type_name -> WAWebProtobufsAITee.ConversationContext
+	35,  // 95: WAWebProtobufsAITee.CheckIntegrityRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	35,  // 96: WAWebProtobufsAITee.ActionSuggestionsRequest.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	73,  // 97: WAWebProtobufsAITee.ActionSuggestionsRequest.actionsShown:type_name -> WAWebProtobufsAITee.ClientAction
+	4,   // 98: WAWebProtobufsAITee.ActionSuggestionsResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	73,  // 99: WAWebProtobufsAITee.ActionSuggestionsResponse.actions:type_name -> WAWebProtobufsAITee.ClientAction
+	74,  // 100: WAWebProtobufsAITee.ClientAction.askMetaAiAction:type_name -> WAWebProtobufsAITee.AskMetaAIAction
+	36,  // 101: WAWebProtobufsAITee.ClientAction.createATaskAction:type_name -> WAWebProtobufsAITee.CreateATaskAction
+	75,  // 102: WAWebProtobufsAITee.ClientAction.createAPollAction:type_name -> WAWebProtobufsAITee.CreateAPollAction
+	4,   // 103: WAWebProtobufsAITee.SummaryResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	134, // 104: WAWebProtobufsAITee.SummaryResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	4,   // 105: WAWebProtobufsAITee.CheckIntegrityResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	82,  // 106: WAWebProtobufsAITee.AIAgentsChatRequest.conversationContext:type_name -> WAWebProtobufsAITee.PSIConversationContext
+	81,  // 107: WAWebProtobufsAITee.AIAgentsChatRequest.toolResponse:type_name -> WAWebProtobufsAITee.PSIToolQueryData
+	6,   // 108: WAWebProtobufsAITee.AIAgentsChatRequest.previousTurnDestination:type_name -> WAWebProtobufsAITee.AIAgentsChatDestination
+	78,  // 109: WAWebProtobufsAITee.AIAgentsChatRequest.configOverrides:type_name -> WAWebProtobufsAITee.AIConfigOverrides
+	5,   // 110: WAWebProtobufsAITee.ChatMessage.role:type_name -> WAWebProtobufsAITee.ChatRole
+	37,  // 111: WAWebProtobufsAITee.PSIToolQueryData.conversations:type_name -> WAWebProtobufsAITee.PSIConversation
+	80,  // 112: WAWebProtobufsAITee.PSIConversationContext.messages:type_name -> WAWebProtobufsAITee.ChatMessage
+	38,  // 113: WAWebProtobufsAITee.PSIToolRequest.queryPlan:type_name -> WAWebProtobufsAITee.PSIToolQueryPlan
+	83,  // 114: WAWebProtobufsAITee.PSIMetadata.toolRequest:type_name -> WAWebProtobufsAITee.PSIToolRequest
+	6,   // 115: WAWebProtobufsAITee.PSIMetadata.nextTurnDestination:type_name -> WAWebProtobufsAITee.AIAgentsChatDestination
+	85,  // 116: WAWebProtobufsAITee.PSIMetadata.suggestedPrompts:type_name -> WAWebProtobufsAITee.SuggestedPrompt
+	7,   // 117: WAWebProtobufsAITee.SuggestedPrompt.category:type_name -> WAWebProtobufsAITee.SuggestedPromptAction
+	84,  // 118: WAWebProtobufsAITee.AIAgentsChatResponse.psiMetadata:type_name -> WAWebProtobufsAITee.PSIMetadata
+	4,   // 119: WAWebProtobufsAITee.AIAgentsChatResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	134, // 120: WAWebProtobufsAITee.AIAgentsChatResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	35,  // 121: WAWebProtobufsAITee.WriteWithAIRequest.quotedMessage:type_name -> WAWebProtobufsAITee.TEEMessage
+	101, // 122: WAWebProtobufsAITee.WriteWithAIRequest.conversationContext:type_name -> WAWebProtobufsAITee.ConversationContext
+	4,   // 123: WAWebProtobufsAITee.WriteWithAIResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	4,   // 124: WAWebProtobufsAITee.TestResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	96,  // 125: WAWebProtobufsAITee.TeeLabRequest.genericRequest:type_name -> WAWebProtobufsAITee.GenericRequest
+	94,  // 126: WAWebProtobufsAITee.TeeLabRequest.aggregationRequest:type_name -> WAWebProtobufsAITee.AggregationRequest
+	95,  // 127: WAWebProtobufsAITee.AggregationRequest.aggregationData:type_name -> WAWebProtobufsAITee.AggregationData
+	98,  // 128: WAWebProtobufsAITee.TeeLabResponse.genericResponse:type_name -> WAWebProtobufsAITee.GenericResponse
+	35,  // 129: WAWebProtobufsAITee.TeeChatRequest.message:type_name -> WAWebProtobufsAITee.TEEMessage
+	101, // 130: WAWebProtobufsAITee.TeeChatRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
+	104, // 131: WAWebProtobufsAITee.TeeChatRequest.additionalContext:type_name -> WAWebProtobufsAITee.TeeChatContext
+	122, // 132: WAWebProtobufsAITee.TeeChatRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
+	109, // 133: WAWebProtobufsAITee.TeeChatRequest.clientToolSpecs:type_name -> WAWebProtobufsAITee.TEEClientToolSpec
+	110, // 134: WAWebProtobufsAITee.TeeChatRequest.clientSkills:type_name -> WAWebProtobufsAITee.TEEClientSkill
+	39,  // 135: WAWebProtobufsAITee.TeeChatRequest.clientToolResponses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse
+	100, // 136: WAWebProtobufsAITee.TeeChatRequest.personalizationInfo:type_name -> WAWebProtobufsAITee.PersonalizationInfo
+	49,  // 137: WAWebProtobufsAITee.TeeChatRequest.prefixCacheContext:type_name -> WAWebProtobufsAITee.TEEPrefixCacheContext
+	8,   // 138: WAWebProtobufsAITee.ConversationContext.type:type_name -> WAWebProtobufsAITee.ConversationType
+	35,  // 139: WAWebProtobufsAITee.ConversationContext.messages:type_name -> WAWebProtobufsAITee.TEEMessage
+	103, // 140: WAWebProtobufsAITee.ConversationContext.chatInfo:type_name -> WAWebProtobufsAITee.TEEChatInfo
+	102, // 141: WAWebProtobufsAITee.TEEChatInfo.participants:type_name -> WAWebProtobufsAITee.TEEChatParticipantInfo
+	101, // 142: WAWebProtobufsAITee.TeeChatContext.conversationContext:type_name -> WAWebProtobufsAITee.ConversationContext
+	134, // 143: WAWebProtobufsAITee.TeeChatResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	108, // 144: WAWebProtobufsAITee.TeeChatResponse.clientToolRequest:type_name -> WAWebProtobufsAITee.TeeClientToolRequest
+	108, // 145: WAWebProtobufsAITee.TeeChatResponse.clientToolRequests:type_name -> WAWebProtobufsAITee.TeeClientToolRequest
+	106, // 146: WAWebProtobufsAITee.TeeChatResponse.reaction:type_name -> WAWebProtobufsAITee.TeeChatReaction
+	68,  // 147: WAWebProtobufsAITee.TeeChatResponse.messageAddOns:type_name -> WAWebProtobufsAITee.TEEMessageAddon
+	57,  // 148: WAWebProtobufsAITee.TeeChatResponse.toolCalls:type_name -> WAWebProtobufsAITee.TEEToolCallInfo
+	110, // 149: WAWebProtobufsAITee.TeeChatResponse.skillUpdates:type_name -> WAWebProtobufsAITee.TEEClientSkill
+	83,  // 150: WAWebProtobufsAITee.TeeClientToolRequest.psiRequest:type_name -> WAWebProtobufsAITee.PSIToolRequest
+	101, // 151: WAWebProtobufsAITee.AISuggestedPromptsRequest.conversations:type_name -> WAWebProtobufsAITee.ConversationContext
+	101, // 152: WAWebProtobufsAITee.AISuggestedPromptsRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
+	104, // 153: WAWebProtobufsAITee.AISuggestedPromptsRequest.additionalContext:type_name -> WAWebProtobufsAITee.TeeChatContext
+	85,  // 154: WAWebProtobufsAITee.AISuggestedPromptsResponse.suggestedPrompts:type_name -> WAWebProtobufsAITee.SuggestedPrompt
+	134, // 155: WAWebProtobufsAITee.AISuggestedPromptsResponse.additionalResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	114, // 156: WAWebProtobufsAITee.ViolationState.violations:type_name -> WAWebProtobufsAITee.ViolationRecord
+	9,   // 157: WAWebProtobufsAITee.ViolationRecord.status:type_name -> WAWebProtobufsAITee.ViolationStatus
+	9,   // 158: WAWebProtobufsAITee.ViolationSignal.status:type_name -> WAWebProtobufsAITee.ViolationStatus
+	99,  // 159: WAWebProtobufsAITee.ChatParticipationRequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
+	122, // 160: WAWebProtobufsAITee.ChatParticipationRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
+	135, // 161: WAWebProtobufsAITee.ChatParticipationRequest.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
+	136, // 162: WAWebProtobufsAITee.ChatParticipationRequest.aiThreadInfo:type_name -> WAWebProtobufsAICommon.AIThreadInfo
+	46,  // 163: WAWebProtobufsAITee.ChatParticipationRequest.labyrinthContext:type_name -> WAWebProtobufsAITee.TEELabyrinthContext
+	116, // 164: WAWebProtobufsAITee.GaiaRequest.chatParticipationRequest:type_name -> WAWebProtobufsAITee.ChatParticipationRequest
+	118, // 165: WAWebProtobufsAITee.GaiaRequest.gaiaRequestV1:type_name -> WAWebProtobufsAITee.GaiaRequestV1
+	119, // 166: WAWebProtobufsAITee.GaiaRequestV1.messages:type_name -> WAWebProtobufsAITee.WAMessage
+	120, // 167: WAWebProtobufsAITee.GaiaRequestV1.conversation:type_name -> WAWebProtobufsAITee.WAConversation
+	120, // 168: WAWebProtobufsAITee.GaiaRequestV1.additionalConversations:type_name -> WAWebProtobufsAITee.WAConversation
+	122, // 169: WAWebProtobufsAITee.GaiaRequestV1.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
+	109, // 170: WAWebProtobufsAITee.GaiaRequestV1.clientToolSpecs:type_name -> WAWebProtobufsAITee.TEEClientToolSpec
+	110, // 171: WAWebProtobufsAITee.GaiaRequestV1.clientSkills:type_name -> WAWebProtobufsAITee.TEEClientSkill
+	39,  // 172: WAWebProtobufsAITee.GaiaRequestV1.clientToolResponses:type_name -> WAWebProtobufsAITee.TEEClientToolResponse
+	100, // 173: WAWebProtobufsAITee.GaiaRequestV1.personalizationInfo:type_name -> WAWebProtobufsAITee.PersonalizationInfo
+	46,  // 174: WAWebProtobufsAITee.GaiaRequestV1.labyrinthContext:type_name -> WAWebProtobufsAITee.TEELabyrinthContext
+	40,  // 175: WAWebProtobufsAITee.WAMessage.additionalInfo:type_name -> WAWebProtobufsAITee.WAMessageAdditionalInfo
+	8,   // 176: WAWebProtobufsAITee.WAConversation.type:type_name -> WAWebProtobufsAITee.ConversationType
+	103, // 177: WAWebProtobufsAITee.WAConversation.chatInfo:type_name -> WAWebProtobufsAITee.TEEChatInfo
+	119, // 178: WAWebProtobufsAITee.WAConversation.messages:type_name -> WAWebProtobufsAITee.WAMessage
+	123, // 179: WAWebProtobufsAITee.GroupParticipationRequest.inferenceRequest:type_name -> WAWebProtobufsAITee.GroupParticipationInferenceRequest
+	135, // 180: WAWebProtobufsAITee.GroupParticipationRequest.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
+	35,  // 181: WAWebProtobufsAITee.GroupParticipationInferenceRequest.message:type_name -> WAWebProtobufsAITee.TEEMessage
+	101, // 182: WAWebProtobufsAITee.GroupParticipationInferenceRequest.conversationHistory:type_name -> WAWebProtobufsAITee.ConversationContext
+	122, // 183: WAWebProtobufsAITee.GroupParticipationInferenceRequest.aiPersonaMetadata:type_name -> WAWebProtobufsAITee.AIPersonaMetadata
+	99,  // 184: WAWebProtobufsAITee.GroupParticipationInferenceRequest.teeChatRequest:type_name -> WAWebProtobufsAITee.TeeChatRequest
+	134, // 185: WAWebProtobufsAITee.GroupParticipationInferenceResponse.unifiedResponse:type_name -> WAWebProtobufsAICommon.AIRichResponseUnifiedResponse
+	41,  // 186: WAWebProtobufsAITee.GroupParticipationInferenceResponse.groupParticipationResponse:type_name -> WAWebProtobufsAITee.GroupParticipationResponse
+	124, // 187: WAWebProtobufsAITee.GroupParticipationInferenceResponse.reaction:type_name -> WAWebProtobufsAITee.GroupParticipationReactionResponse
+	107, // 188: WAWebProtobufsAITee.GroupParticipationInferenceResponse.teeChatResponse:type_name -> WAWebProtobufsAITee.TeeChatResponse
+	127, // 189: WAWebProtobufsAITee.AletheiaRequest.userRequests:type_name -> WAWebProtobufsAITee.AletheiaUserRequest
+	129, // 190: WAWebProtobufsAITee.TEEFetchPrekeyBundleRequest.identityToken:type_name -> WAWebProtobufsAITee.IdentityToken
+	4,   // 191: WAWebProtobufsAITee.TEEFetchPrekeyBundleResponse.status:type_name -> WAWebProtobufsAITee.TEEResponseStatus
+	15,  // 192: WAWebProtobufsAITee.UserDataDeletionResponse.Step.kind:type_name -> WAWebProtobufsAITee.UserDataDeletionResponse.Step.Kind
+	14,  // 193: WAWebProtobufsAITee.UserDataDeletionResponse.Step.outcome:type_name -> WAWebProtobufsAITee.UserDataDeletionResponse.Step.Outcome
+	29,  // 194: WAWebProtobufsAITee.AletheiaResponse.ValidationResult.resultCode:type_name -> WAWebProtobufsAITee.AletheiaResponse.ValidationResult.ResultCode
+	195, // [195:195] is the sub-list for method output_type
+	195, // [195:195] is the sub-list for method input_type
+	195, // [195:195] is the sub-list for extension type_name
+	195, // [195:195] is the sub-list for extension extendee
+	0,   // [0:195] is the sub-list for field type_name
 }
 
 func init() { file_waAITee_WAWebProtobufsAITee_proto_init() }
@@ -10202,11 +11125,11 @@ func file_waAITee_WAWebProtobufsAITee_proto_init() {
 	if File_waAITee_WAWebProtobufsAITee_proto != nil {
 		return
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[9].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[11].OneofWrappers = []any{
 		(*GroupParticipationResponse_TriggeredReason_)(nil),
 		(*GroupParticipationResponse_NotTriggeredReason_)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[22].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[26].OneofWrappers = []any{
 		(*TEERequest_SummaryRequest)(nil),
 		(*TEERequest_ChatRequest)(nil),
 		(*TEERequest_WwaiRequest)(nil),
@@ -10226,7 +11149,7 @@ func file_waAITee_WAWebProtobufsAITee_proto_init() {
 		(*TEERequest_UserDataAccessProvisioningRequest)(nil),
 		(*TEERequest_MetadataSnapshotRequest)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[30].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34].OneofWrappers = []any{
 		(*TEEResponse_SummaryResponse)(nil),
 		(*TEEResponse_ChatResponse)(nil),
 		(*TEEResponse_WwaiResponse)(nil),
@@ -10243,22 +11166,22 @@ func file_waAITee_WAWebProtobufsAITee_proto_init() {
 		(*TEEResponse_UserDataAccessProvisioningResponse)(nil),
 		(*TEEResponse_MetadataSnapshotResponse)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[34].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[38].OneofWrappers = []any{
 		(*TEEMessageAddon_Reaction)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[39].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[43].OneofWrappers = []any{
 		(*ClientAction_AskMetaAiAction)(nil),
 		(*ClientAction_CreateATaskAction)(nil),
 		(*ClientAction_CreateAPollAction)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[59].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63].OneofWrappers = []any{
 		(*TeeLabRequest_GenericRequest)(nil),
 		(*TeeLabRequest_AggregationRequest)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[63].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[67].OneofWrappers = []any{
 		(*TeeLabResponse_GenericResponse)(nil),
 	}
-	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[71].OneofWrappers = []any{
+	file_waAITee_WAWebProtobufsAITee_proto_msgTypes[75].OneofWrappers = []any{
 		(*ConfigOverrideValue_LongConfigValue)(nil),
 		(*ConfigOverrideValue_BoolConfigValue)(nil),
 		(*ConfigOverrideValue_StringConfigValue)(nil),
@@ -10269,8 +11192,8 @@ func file_waAITee_WAWebProtobufsAITee_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waAITee_WAWebProtobufsAITee_proto_rawDesc), len(file_waAITee_WAWebProtobufsAITee_proto_rawDesc)),
-			NumEnums:      25,
-			NumMessages:   99,
+			NumEnums:      30,
+			NumMessages:   104,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
