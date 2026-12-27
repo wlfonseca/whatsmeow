@@ -100,6 +100,8 @@ message UserDataAccessProvisioningResponse {
 
 	optional Status status = 1;
 	optional AgentStateRootProvisioningResponse agentStateRootEnrollment = 2;
+	optional UserDataIndexStatusResponse indexStatus = 3;
+	optional UserDataDeletionResponse deletion = 4;
 }
 
 message AgentStateRootProvisioningResponse {
@@ -117,6 +119,43 @@ message AgentStateRootProvisioningResponse {
 	optional Status status = 1;
 }
 
+message UserDataDeletionResponse {
+	enum Status {
+		STATUS_UNKNOWN = 0;
+		DELETED = 1;
+		INVALID = 2;
+		RETRY = 3;
+		REFUSED = 4;
+		AUTH_REQUIRED = 5;
+	}
+
+	message Step {
+		enum Outcome {
+			OUTCOME_UNKNOWN = 0;
+			DONE = 1;
+			NOTHING_TO_DELETE = 2;
+			FAILED = 3;
+			NOT_RUN = 4;
+		}
+
+		enum Kind {
+			KIND_UNKNOWN = 0;
+			INDEXING_LIST = 1;
+			INDEX_STORE = 2;
+			METADATA_STORE = 3;
+			KG_STORE = 4;
+			GAIA_RECORD = 5;
+			STORAGE_KEYS = 6;
+		}
+
+		optional Kind kind = 1;
+		optional Outcome outcome = 2;
+	}
+
+	optional Status status = 1;
+	repeated Step steps = 2;
+}
+
 message MetadataSnapshotResponse {
 	enum Status {
 		STATUS_UNKNOWN = 0;
@@ -126,6 +165,46 @@ message MetadataSnapshotResponse {
 	}
 
 	optional Status status = 1;
+}
+
+message UserDataIndexStatusResponse {
+	enum LabyrinthRead {
+		LABYRINTH_READ_UNKNOWN = 0;
+		READ_OK = 1;
+		READ_REFUSED = 2;
+		READ_FAILED = 3;
+		NO_READ_BUNDLE = 4;
+	}
+
+	enum Status {
+		STATUS_UNKNOWN = 0;
+		OK = 1;
+		REFUSED = 2;
+		INVALID = 3;
+		RETRY = 4;
+		AUTH_REQUIRED = 5;
+	}
+
+	optional Status status = 1;
+	optional int64 nowMS = 2;
+	optional bool indexExists = 3;
+	optional int64 indexStartedMS = 5;
+	optional int64 messagesIndexed = 6;
+	optional int64 newestMessageMS = 7;
+	optional int64 oldestMessageMS = 8;
+	optional int32 chatsTotal = 9;
+	optional int32 chatsComplete = 10;
+	optional int32 chatsAtOldest = 11;
+	optional int32 chatsBackfilling = 12;
+	optional int32 chatsNotStarted = 13;
+	optional int32 chatsStopped = 14;
+	optional int32 chatsWithGap = 15;
+	optional int32 chatsNewerUnread = 16;
+	optional int32 chatsOlderUnread = 17;
+	optional int64 backfillPausedAt = 19;
+	optional bool inIndexingList = 24;
+	optional int64 nextPassAtMS = 25;
+	optional LabyrinthRead labyrinthRead = 27;
 }
 
 message TEEMessage {
@@ -171,6 +250,7 @@ message TEEMessage {
 	optional bytes e2EMessage = 17;
 	optional int32 retrievalRank = 19;
 	optional uint32 senderDeviceID = 22;
+	optional bytes senderPrimaryIk = 23;
 }
 
 message CreateATaskAction {
@@ -352,6 +432,7 @@ message TEELabyrinthReadBundle {
 	repeated EpochRoot epochs = 4;
 	optional bytes orfClientKey = 5;
 	optional uint64 waCanonicalUserFbid = 6;
+	optional bytes initialEpochRootKey = 7;
 }
 
 message TEELabyrinthContext {
@@ -388,6 +469,8 @@ message UserDataAccessProvisioningRequest {
 	optional bytes userRootKey = 3;
 	optional IdentityToken identityToken = 4;
 	optional AgentStateRootProvisioningRequest agentStateRootEnrollment = 5;
+	optional UserDataIndexStatusRequest indexStatus = 7;
+	optional UserDataDeletionRequest deletion = 8;
 }
 
 message AgentStateRootProvisioningRequest {
@@ -395,9 +478,18 @@ message AgentStateRootProvisioningRequest {
 	optional IdentityToken identityToken = 2;
 }
 
+message UserDataDeletionRequest {
+}
+
 message MetadataSnapshotRequest {
 	optional bytes historySync = 1;
 	optional string userJID = 2;
+}
+
+message UserDataIndexStatusRequest {
+	optional string userJID = 1;
+	optional bytes graphqlAccessToken = 2;
+	optional uint64 backupDeviceID = 3;
 }
 
 message TEERequest {
@@ -456,6 +548,7 @@ message TEEServerInitiatedSendRequest {
 	optional string threadKey = 3;
 	optional uint32 senderDeviceID = 4;
 	repeated TEEResponse responses = 5;
+	optional bytes senderPrimaryIk = 6;
 }
 
 message TEEServerInitiatedSendResponse {
@@ -959,6 +1052,7 @@ message IdentityToken {
 message TEEFetchPrekeyBundleRequest {
 	optional IdentityToken identityToken = 1;
 	optional string identifier = 2;
+	optional bool pqSupport = 3;
 }
 
 message TEEFetchPrekeyBundleResponse {
@@ -970,4 +1064,7 @@ message TEEFetchPrekeyBundleResponse {
 	optional uint32 deviceID = 6;
 	optional string identifier = 7;
 	optional TEEResponseStatus status = 8;
+	optional bytes kyberPrekeyPublic = 9;
+	optional bytes kyberPrekeySignature = 10;
+	optional uint32 kyberPrekeyID = 11;
 }
