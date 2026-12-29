@@ -100,6 +100,13 @@ type Client struct {
 	// even when re-syncing the whole state.
 	EmitAppStateEventsOnFullSync bool
 	AppStateDebugLogs            bool
+	// ResyncAppStateOnNotFound makes a 404 from the server on an app state collection download the
+	// collection snapshot again (at most once per collection per appStateResyncCooldown) instead of being ignored.
+	// WhatsApp Web treats that 404 as fatal and logs the device out.
+	ResyncAppStateOnNotFound bool
+	appStateResyncAt         map[appstate.WAPatchName]time.Time
+	appStateResyncLock       sync.Mutex
+	appStateIQ               func(context.Context, infoQuery) (*waBinary.Node, error)
 
 	AutomaticMessageRerequestFromPhone bool
 	pendingPhoneRerequests             map[types.MessageID]context.CancelFunc
@@ -308,6 +315,7 @@ func NewClient(deviceStore *store.Device, log waLog.Logger) *Client {
 		GetMessageForRetry:     func(requester, to types.JID, id types.MessageID) *waE2E.Message { return nil },
 		appStateKeyRequests:    make(map[string]time.Time),
 		appStateBackoff:        make(map[appstate.WAPatchName]time.Time),
+		appStateResyncAt:       make(map[appstate.WAPatchName]time.Time),
 
 		pendingPhoneRerequests: make(map[types.MessageID]context.CancelFunc),
 

@@ -75,6 +75,17 @@ func (cli *Client) fetchAppState(ctx context.Context, name appstate.WAPatchName,
 	}
 	for hasMore {
 		patches, err := cli.fetchAppStatePatches(ctx, name, state.Version, wantSnapshot)
+		if !fullSync && isAppStateNotFound(err) && cli.claimAppStateResync(name) {
+			cli.Log.Warnf("App state %s v%d not found on server, downloading snapshot", name, state.Version)
+			if err = cli.Store.AppState.DeleteAppStateVersion(ctx, string(name)); err != nil {
+				return nil, fmt.Errorf("failed to reset app state %s version: %w", name, err)
+			}
+			fullSync, wantSnapshot, state = true, true, appstate.HashState{}
+			if !cli.EmitAppStateEventsOnFullSync {
+				eventsToDispatchPtr = nil
+			}
+			continue
+		}
 		var iqErr *IQError
 		if errors.As(err, &iqErr) && iqErr.Code == 429 && iqErr.ErrorNode != nil {
 			if backoff := iqErr.ErrorNode.AttrGetter().OptionalInt("backoff"); backoff > 0 {
@@ -484,7 +495,7 @@ func (cli *Client) fetchAppStatePatches(ctx context.Context, name appstate.WAPat
 	if !snapshot {
 		attrs["version"] = fromVersion
 	}
-	resp, err := cli.sendIQ(ctx, infoQuery{
+	resp, err := cli.sendAppStateIQ(ctx, infoQuery{
 		Namespace: "w:sync:app:state",
 		Type:      "set",
 		To:        types.ServerJID,
@@ -502,6 +513,9 @@ func (cli *Client) fetchAppStatePatches(ctx context.Context, name appstate.WAPat
 	collection, ok := resp.GetOptionalChildByTag("sync", "collection")
 	if !ok {
 		return nil, &ElementMissingError{Tag: "collection", In: "app state patch response"}
+	}
+	if err = cli.appStateCollectionError(name, &collection); err != nil {
+		return nil, err
 	}
 	return appstate.ParsePatchList(ctx, &collection, cli.downloadExternalAppStateBlob)
 }
@@ -581,7 +595,7 @@ func (cli *Client) sendAppState(ctx context.Context, patch appstate.PatchInfo, a
 		return err
 	}
 
-	resp, err := cli.sendIQ(ctx, infoQuery{
+	resp, err := cli.sendAppStateIQ(ctx, infoQuery{
 		Namespace: "w:sync:app:state",
 		Type:      iqSet,
 		To:        types.ServerJID,
@@ -634,6 +648,9 @@ func (cli *Client) sendAppState(ctx context.Context, patch appstate.PatchInfo, a
 				}()
 				return cli.sendAppState(ctx, patch, false)
 			}
+		}
+		if ok && errorTag.AttrGetter().Int("code") == 404 && allowRetry && cli.ResyncAppStateOnNotFound {
+			return cli.retryAppStateAfterNotFound(ctx, patch, version, mainErr)
 		}
 		return mainErr
 	}
