@@ -48,40 +48,71 @@ func (cli *Client) sendAppStateIQ(ctx context.Context, query infoQuery) (*waBina
 	return cli.sendIQ(ctx, query)
 }
 
-func (cli *Client) claimAppStateResync(name appstate.WAPatchName) bool {
+type appStateResync struct {
+	at   time.Time
+	done chan struct{}
+}
+
+// claimAppStateResync returns a release func if the caller may resync the collection now,
+// otherwise the channel of the resync in progress (nil if none).
+func (cli *Client) claimAppStateResync(name appstate.WAPatchName) (release func(), inProgress <-chan struct{}) {
 	if !cli.ResyncAppStateOnNotFound {
-		return false
+		return nil, nil
 	}
 	cli.appStateResyncLock.Lock()
 	defer cli.appStateResyncLock.Unlock()
-	if time.Since(cli.appStateResyncAt[name]) < appStateResyncCooldown {
-		return false
+	if prev := cli.appStateResyncs[name]; prev != nil && time.Since(prev.at) < appStateResyncCooldown {
+		return nil, prev.done
 	}
-	cli.appStateResyncAt[name] = time.Now()
-	return true
+	cur := &appStateResync{at: time.Now(), done: make(chan struct{})}
+	cli.appStateResyncs[name] = cur
+	return func() { close(cur.done) }, nil
 }
 
-// retryAppStateAfterNotFound downloads the snapshot of the collection and sends the patch once more.
-// If another call already resynced recently, it only retries when the local version moved since sentVersion.
-func (cli *Client) retryAppStateAfterNotFound(ctx context.Context, patch appstate.PatchInfo, sentVersion uint64, mainErr error) error {
-	if !cli.claimAppStateResync(patch.Type) {
-		cli.appStateSyncLock.Lock()
-		current, _, err := cli.Store.AppState.GetAppStateVersion(ctx, string(patch.Type))
-		cli.appStateSyncLock.Unlock()
-		if err != nil || current == sentVersion {
-			return mainErr
-		}
-		return cli.sendAppState(ctx, patch, false)
-	}
-	cli.Log.Warnf("App state %s v%d not found on server when sending, downloading snapshot", patch.Type, sentVersion)
-	eventsToDispatch, err := cli.fetchAppState(ctx, patch.Type, true, false)
+func (cli *Client) syncAppState(ctx context.Context, name appstate.WAPatchName, fullSync bool) error {
+	eventsToDispatch, err := cli.fetchAppState(ctx, name, fullSync, false)
 	if err != nil {
-		return fmt.Errorf("%w (also, resyncing failed: %w)", mainErr, err)
+		return err
 	}
 	go func() {
 		for _, evt := range eventsToDispatch {
 			cli.dispatchEvent(evt)
 		}
 	}()
+	return nil
+}
+
+// syncAppStateBeforeSend downloads a collection that has no local version before patching it,
+// like WhatsApp Web, which doesn't upload mutations until the initial sync of the collection is done.
+func (cli *Client) syncAppStateBeforeSend(ctx context.Context, name appstate.WAPatchName) error {
+	if err := cli.syncAppState(ctx, name, false); err != nil {
+		return fmt.Errorf("failed to sync app state %s before sending: %w", name, err)
+	}
+	return nil
+}
+
+// retryAppStateAfterNotFound downloads the snapshot of the collection and sends the patch once more.
+// If the collection was resynced recently, it waits for that resync and only retries if the version moved.
+func (cli *Client) retryAppStateAfterNotFound(ctx context.Context, patch appstate.PatchInfo, sentVersion uint64, mainErr error) error {
+	release, inProgress := cli.claimAppStateResync(patch.Type)
+	if release == nil {
+		if inProgress != nil {
+			select {
+			case <-inProgress:
+			case <-ctx.Done():
+				return mainErr
+			}
+		}
+		current, _, err := cli.Store.AppState.GetAppStateVersion(ctx, string(patch.Type))
+		if err != nil || current == sentVersion || current == 0 {
+			return mainErr
+		}
+		return cli.sendAppState(ctx, patch, false)
+	}
+	defer release()
+	cli.Log.Warnf("App state %s v%d not found on server when sending, downloading snapshot", patch.Type, sentVersion)
+	if err := cli.syncAppState(ctx, patch.Type, true); err != nil {
+		return fmt.Errorf("%w (also, resyncing failed: %w)", mainErr, err)
+	}
 	return cli.sendAppState(ctx, patch, false)
 }

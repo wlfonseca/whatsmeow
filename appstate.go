@@ -75,16 +75,19 @@ func (cli *Client) fetchAppState(ctx context.Context, name appstate.WAPatchName,
 	}
 	for hasMore {
 		patches, err := cli.fetchAppStatePatches(ctx, name, state.Version, wantSnapshot)
-		if !fullSync && isAppStateNotFound(err) && cli.claimAppStateResync(name) {
-			cli.Log.Warnf("App state %s v%d not found on server, downloading snapshot", name, state.Version)
-			if err = cli.Store.AppState.DeleteAppStateVersion(ctx, string(name)); err != nil {
-				return nil, fmt.Errorf("failed to reset app state %s version: %w", name, err)
+		if !fullSync && isAppStateNotFound(err) {
+			if release, _ := cli.claimAppStateResync(name); release != nil {
+				defer release()
+				cli.Log.Warnf("App state %s v%d not found on server, downloading snapshot", name, state.Version)
+				if err = cli.Store.AppState.DeleteAppStateVersion(ctx, string(name)); err != nil {
+					return nil, fmt.Errorf("failed to reset app state %s version: %w", name, err)
+				}
+				fullSync, wantSnapshot, state = true, true, appstate.HashState{}
+				if !cli.EmitAppStateEventsOnFullSync {
+					eventsToDispatchPtr = nil
+				}
+				continue
 			}
-			fullSync, wantSnapshot, state = true, true, appstate.HashState{}
-			if !cli.EmitAppStateEventsOnFullSync {
-				eventsToDispatchPtr = nil
-			}
-			continue
 		}
 		var iqErr *IQError
 		if errors.As(err, &iqErr) && iqErr.Code == 429 && iqErr.ErrorNode != nil {
@@ -586,6 +589,15 @@ func (cli *Client) sendAppState(ctx context.Context, patch appstate.PatchInfo, a
 		return fmt.Errorf("failed to get latest app state key ID: %w", err)
 	} else if latestKeyID == nil {
 		return fmt.Errorf("no app state keys found, creating app state keys is not yet supported")
+	}
+
+	if version == 0 && cli.ResyncAppStateOnNotFound {
+		if err = cli.syncAppStateBeforeSend(ctx, patch.Type); err != nil {
+			return err
+		}
+		if version, hash, err = cli.Store.AppState.GetAppStateVersion(ctx, string(patch.Type)); err != nil {
+			return err
+		}
 	}
 
 	state := appstate.HashState{Version: version, Hash: hash}

@@ -110,6 +110,7 @@ type asServer struct {
 	lock      sync.Mutex
 	uploads   []int
 	fetch404  bool
+	snap404   int
 	snapshot  []byte
 	calls     []string
 	snapshots int
@@ -139,6 +140,11 @@ func (srv *asServer) iq(_ context.Context, query infoQuery) (*waBinary.Node, err
 		srv.calls = append(srv.calls, "snapshot")
 		if version != nil {
 			srv.t.Errorf("snapshot request carried a version")
+		}
+		if srv.snap404 > 0 {
+			srv.snap404--
+			reply.Attrs["type"], reply.Content = "error", notFound
+			break
 		}
 		reply.Content = []waBinary.Node{{Tag: "patches", Content: []waBinary.Node{{Tag: "patch", Content: srv.snapshot}}}}
 	default:
@@ -235,14 +241,21 @@ func TestSendAppStateNotFoundWithoutOption(t *testing.T) {
 func TestSendAppStateConcurrentNotFoundResyncsOnce(t *testing.T) {
 	cli, _, srv := newASClient(t, true, 404, 404, 0, 0)
 	var wg sync.WaitGroup
+	errs := make(chan error, 2)
 	for range 2 {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			_ = markRead(cli)
+			errs <- markRead(cli)
 		}()
 	}
 	wg.Wait()
+	close(errs)
+	for err := range errs {
+		if err != nil {
+			t.Errorf("err = %v (calls %v)", err, srv.calls)
+		}
+	}
 	if srv.snapshots != 1 {
 		t.Fatalf("snapshots = %d, want 1 (calls %v)", srv.snapshots, srv.calls)
 	}
@@ -269,5 +282,20 @@ func TestFetchAppStateNotFoundWithoutOptionIsIgnored(t *testing.T) {
 	assertCalls(t, srv, "fetch v1283")
 	if v, _, _ := st.GetAppStateVersion(context.Background(), string(appstate.WAPatchRegularLow)); v != 1283 {
 		t.Fatalf("version = %d, want 1283", v)
+	}
+}
+
+func TestSendAppStateAfterFailedResyncSyncsBeforeUploading(t *testing.T) {
+	cli, st, srv := newASClient(t, true, 404, 0)
+	srv.snap404 = 1
+	if err := markRead(cli); !errors.Is(err, ErrAppStateUpdate) {
+		t.Fatalf("err = %v", err)
+	}
+	if err := markRead(cli); err != nil {
+		t.Fatal(err)
+	}
+	assertCalls(t, srv, "upload v1283", "snapshot", "snapshot", "upload v1", "fetch v1")
+	if v, _, _ := st.GetAppStateVersion(context.Background(), string(appstate.WAPatchRegularLow)); v != 1 {
+		t.Fatalf("version = %d, want 1", v)
 	}
 }
