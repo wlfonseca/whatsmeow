@@ -663,6 +663,11 @@ func (cli *Client) sendAppState(ctx context.Context, patch appstate.PatchInfo, a
 					cli.dispatchEvent(evt)
 				}
 			}()
+			if newVersion, _, err := cli.Store.AppState.GetAppStateVersion(ctx, string(patch.Type)); err != nil {
+				return fmt.Errorf("%w (also, getting app state version after resync failed: %w)", mainErr, err)
+			} else if newVersion == 0 {
+				return mainErr
+			}
 			return cli.sendAppState(ctx, patch, false)
 		}
 		return mainErr
