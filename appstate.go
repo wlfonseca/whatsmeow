@@ -75,6 +75,17 @@ func (cli *Client) fetchAppState(ctx context.Context, name appstate.WAPatchName,
 	}
 	for hasMore {
 		patches, err := cli.fetchAppStatePatches(ctx, name, state.Version, wantSnapshot)
+		if errors.Is(err, ErrAppStateNotFound) && !fullSync {
+			cli.Log.Warnf("App state %s v%d not found on server, resyncing from snapshot", name, state.Version)
+			if err = cli.Store.AppState.DeleteAppStateVersion(ctx, string(name)); err != nil {
+				return nil, fmt.Errorf("failed to reset app state %s version: %w", name, err)
+			}
+			fullSync, wantSnapshot, state = true, true, appstate.HashState{}
+			if !cli.EmitAppStateEventsOnFullSync {
+				eventsToDispatchPtr = nil
+			}
+			continue
+		}
 		var iqErr *IQError
 		if errors.As(err, &iqErr) && iqErr.Code == 429 && iqErr.ErrorNode != nil {
 			if backoff := iqErr.ErrorNode.AttrGetter().OptionalInt("backoff"); backoff > 0 {
@@ -503,6 +514,12 @@ func (cli *Client) fetchAppStatePatches(ctx context.Context, name appstate.WAPat
 	if !ok {
 		return nil, &ElementMissingError{Tag: "collection", In: "app state patch response"}
 	}
+	if !snapshot && collection.AttrGetter().OptionalString("type") == "error" {
+		errorTag, ok := collection.GetOptionalChildByTag("error")
+		if ok && errorTag.AttrGetter().OptionalInt("code") == 404 {
+			return nil, fmt.Errorf("%w: %s", ErrAppStateNotFound, &errorTag)
+		}
+	}
 	return appstate.ParsePatchList(ctx, &collection, cli.downloadExternalAppStateBlob)
 }
 
@@ -634,6 +651,19 @@ func (cli *Client) sendAppState(ctx context.Context, patch appstate.PatchInfo, a
 				}()
 				return cli.sendAppState(ctx, patch, false)
 			}
+		}
+		if ok && errorTag.AttrGetter().Int("code") == 404 && allowRetry {
+			zerolog.Ctx(ctx).Warn().Err(mainErr).Msg("App state collection not found on server, resyncing from snapshot and retrying")
+			eventsToDispatch, err := cli.fetchAppState(ctx, patch.Type, true, false)
+			if err != nil {
+				return fmt.Errorf("%w (also, resyncing app state failed: %w)", mainErr, err)
+			}
+			go func() {
+				for _, evt := range eventsToDispatch {
+					cli.dispatchEvent(evt)
+				}
+			}()
+			return cli.sendAppState(ctx, patch, false)
 		}
 		return mainErr
 	}

@@ -37,6 +37,7 @@ var (
 
 	ErrAppStateUpdate      = errors.New("server returned error updating app state")
 	ErrAppStateRateLimited = errors.New("app state fetch is rate limited by the server")
+	ErrAppStateNotFound    = errors.New("app state collection not found on server")
 )
 
 // Errors that happen while confirming device pairing
