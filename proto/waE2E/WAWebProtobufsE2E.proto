@@ -385,6 +385,13 @@ message RequestLocationUpdateMessage {
 }
 
 message EventInviteMessage {
+	enum CoverImageOrigin {
+		COVER_IMAGE_ORIGIN_UNKNOWN = 0;
+		COVER_IMAGE_ORIGIN_USER_IMAGE = 1;
+		COVER_IMAGE_ORIGIN_AI_GENERATED = 2;
+		COVER_IMAGE_ORIGIN_PRESET_LIBRARY = 3;
+	}
+
 	enum EventStatus {
 		UNKNOWN = 0;
 		ACTIVE = 1;
@@ -408,6 +415,7 @@ message EventInviteMessage {
 	optional string locationName = 11;
 	optional int64 lastUpdatedTSUsec = 12;
 	optional EventStatus status = 13;
+	optional CoverImageOrigin coverImageOrigin = 14;
 }
 
 message GroupInviteMessage {
@@ -1685,6 +1693,7 @@ message ContextInfo {
 
 	message BusinessMessageForwardInfo {
 		optional string businessOwnerJID = 1;
+		optional string originalMessageID = 2;
 	}
 
 	optional string stanzaID = 1;
@@ -2134,6 +2143,7 @@ message Message {
 	optional PaymentDetailsMessage paymentDetailsMessage = 141;
 	optional FutureProofMessage audioStickerPackMessage = 142;
 	optional UpiQrImageMessage upiQrImageMessage = 143;
+	optional FutureProofMessage forwardedInteractiveA2UiMessage = 144;
 }
 
 message AlbumMessage {
